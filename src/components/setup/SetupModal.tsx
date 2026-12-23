@@ -449,7 +449,7 @@ export default function SetupModal({
         <div className="px-4 sm:px-7 py-2 sm:py-2.5 bg-[var(--surface-elevated)]/50 border-b border-[var(--surface-border)] flex items-center justify-between gap-1.5 sm:gap-2.5 shrink-0 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Department Select Dropdown */}
-            <DropdownMenu.Root>
+            <DropdownMenu.Root modal={false}>
               <DropdownMenu.Trigger asChild>
                 <button
                   type="button"
@@ -464,7 +464,7 @@ export default function SetupModal({
                 <DropdownMenu.Content
                   align="start"
                   sideOffset={6}
-                  className="z-[70] min-w-[200px] bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
+                  className="z-[120] pointer-events-auto min-w-[200px] bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
                 >
                   <DropdownMenu.Label className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                     Academic Department
@@ -516,7 +516,7 @@ export default function SetupModal({
             </DropdownMenu.Root>
 
             {/* Batch Select Dropdown */}
-            <DropdownMenu.Root>
+            <DropdownMenu.Root modal={false}>
               <DropdownMenu.Trigger asChild>
                 <button
                   type="button"
@@ -532,7 +532,7 @@ export default function SetupModal({
                 <DropdownMenu.Content
                   align="start"
                   sideOffset={6}
-                  className="z-[70] min-w-[150px] max-h-60 overflow-y-auto bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
+                  className="z-[120] pointer-events-auto min-w-[150px] max-h-60 overflow-y-auto bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
                 >
                   <DropdownMenu.Label className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                     Select Batch
@@ -575,7 +575,7 @@ export default function SetupModal({
             </DropdownMenu.Root>
 
             {/* Section Select Dropdown */}
-            <DropdownMenu.Root>
+            <DropdownMenu.Root modal={false}>
               <DropdownMenu.Trigger asChild disabled={batch === "none"}>
                 <button
                   type="button"
@@ -592,7 +592,7 @@ export default function SetupModal({
                 <DropdownMenu.Content
                   align="start"
                   sideOffset={6}
-                  className="z-[70] min-w-[150px] max-h-60 overflow-y-auto bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
+                  className="z-[120] pointer-events-auto min-w-[150px] max-h-60 overflow-y-auto bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
                 >
                   <DropdownMenu.Label className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                     Sections (Batch {batch})
@@ -1165,7 +1165,7 @@ export default function SetupModal({
 
       {/* Reset All Confirmation Pop-up Dialog */}
       {isResetConfirmOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
           <div
             className="bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl p-5 sm:p-6 max-w-sm w-full shadow-2xl space-y-4 animate-in zoom-in-95 duration-150"
             role="alertdialog"

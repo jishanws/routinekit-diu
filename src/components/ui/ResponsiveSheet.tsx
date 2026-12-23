@@ -78,10 +78,22 @@ export default function ResponsiveSheet({
     return (
       <Drawer.Root open={open} onOpenChange={onOpenChange} shouldScaleBackground={false}>
         <Drawer.Portal>
-          <Drawer.Overlay className="fixed inset-0 z-[90] bg-black/55 backdrop-blur-[2px]" />
+          <Drawer.Overlay className="fixed inset-0 z-[55] bg-black/55 backdrop-blur-[2px]" />
           <Drawer.Content
             aria-label={title}
-            className={`fixed inset-x-0 bottom-0 z-[100] flex flex-col rounded-t-[24px] border-t border-[var(--surface-border)] bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xl outline-hidden ${mobileHeightClass}`}
+            onPointerDownOutside={(e) => {
+              const target = e.target as HTMLElement | null;
+              if (target?.closest("[data-radix-popper-content-wrapper]")) {
+                e.preventDefault();
+              }
+            }}
+            onInteractOutside={(e) => {
+              const target = e.target as HTMLElement | null;
+              if (target?.closest("[data-radix-popper-content-wrapper]")) {
+                e.preventDefault();
+              }
+            }}
+            className={`fixed inset-x-0 bottom-0 z-[60] flex flex-col rounded-t-[24px] border-t border-[var(--surface-border)] bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xl outline-hidden ${mobileHeightClass}`}
           >
             <Drawer.Title className="sr-only">{title}</Drawer.Title>
             {/* Native swipe grab handle */}
@@ -101,7 +113,7 @@ export default function ResponsiveSheet({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px] overscroll-contain transition-opacity"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px] overscroll-contain transition-opacity"
       onClick={(e) => {
         if (e.target === e.currentTarget) onOpenChange(false);
       }}
