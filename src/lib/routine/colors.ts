@@ -1,53 +1,72 @@
 /**
- * Deterministic course color assignments for high-contrast, editorial calendar styling.
- * Used for course identity rails, badges, and accents (Campus Fieldnotes visual language).
+ * Deterministic course color assignments for RoutineKit's Swiss Academic Timetable.
+ * Desaturated editorial hues (Teal, Slate-Blue, Ochre, Sage, Clay, Plum) used as
+ * subtle 3px left identity rails across Agenda rows and Grid blocks.
  */
 
 export interface CourseColorTheme {
-  rail: string;       // Distinct accent rail for left edge of card
-  bg: string;         // Subtle card tint if needed
-  border: string;     // Border color
-  text: string;       // Primary text / header accent
-  badgeBg: string;    // Badge background
-  badgeText: string;  // Badge text
+  rail: string;       // Distinct 3px left accent rail
+  bg: string;         // Ultra-subtle tint overlay
+  border: string;     // Subtle tinted border
+  text: string;       // Accent ink
+  badgeBg: string;    // Soft badge fill
+  badgeText: string;  // Badge ink
 }
 
 const PALETTE: CourseColorTheme[] = [
   {
-    // Slate 900
-    rail: "#0f172a",
-    bg: "rgba(15, 23, 42, 0.04)",
-    border: "rgba(15, 23, 42, 0.2)",
-    text: "#0f172a",
-    badgeBg: "rgba(15, 23, 42, 0.08)",
-    badgeText: "#0f172a",
+    // Academic Teal
+    rail: "#0F766E",
+    bg: "rgba(15, 118, 110, 0.06)",
+    border: "rgba(15, 118, 110, 0.22)",
+    text: "#0F766E",
+    badgeBg: "rgba(15, 118, 110, 0.10)",
+    badgeText: "#0F766E",
   },
   {
-    // Slate 700
-    rail: "#334155",
-    bg: "rgba(51, 65, 85, 0.04)",
-    border: "rgba(51, 65, 85, 0.2)",
-    text: "#334155",
-    badgeBg: "rgba(51, 65, 85, 0.08)",
-    badgeText: "#1e293b",
+    // Steel Blue
+    rail: "#2563EB",
+    bg: "rgba(37, 99, 235, 0.06)",
+    border: "rgba(37, 99, 235, 0.22)",
+    text: "#1D4ED8",
+    badgeBg: "rgba(37, 99, 235, 0.10)",
+    badgeText: "#1D4ED8",
   },
   {
-    // Slate 600
-    rail: "#475569",
-    bg: "rgba(71, 85, 105, 0.04)",
-    border: "rgba(71, 85, 105, 0.2)",
-    text: "#475569",
-    badgeBg: "rgba(71, 85, 105, 0.08)",
-    badgeText: "#334155",
+    // Warm Ochre
+    rail: "#D97706",
+    bg: "rgba(217, 119, 6, 0.06)",
+    border: "rgba(217, 119, 6, 0.22)",
+    text: "#B45309",
+    badgeBg: "rgba(217, 119, 6, 0.10)",
+    badgeText: "#B45309",
   },
   {
-    // Slate 800
-    rail: "#1e293b",
-    bg: "rgba(30, 41, 59, 0.04)",
-    border: "rgba(30, 41, 59, 0.2)",
-    text: "#1e293b",
-    badgeBg: "rgba(30, 41, 59, 0.08)",
-    badgeText: "#0f172a",
+    // Sage Emerald
+    rail: "#059669",
+    bg: "rgba(5, 150, 105, 0.06)",
+    border: "rgba(5, 150, 105, 0.22)",
+    text: "#047857",
+    badgeBg: "rgba(5, 150, 105, 0.10)",
+    badgeText: "#047857",
+  },
+  {
+    // Muted Rose-Clay
+    rail: "#BE123C",
+    bg: "rgba(190, 18, 60, 0.05)",
+    border: "rgba(190, 18, 60, 0.20)",
+    text: "#9F1239",
+    badgeBg: "rgba(190, 18, 60, 0.09)",
+    badgeText: "#9F1239",
+  },
+  {
+    // Deep Slate-Plum
+    rail: "#7E22CE",
+    bg: "rgba(126, 34, 206, 0.05)",
+    border: "rgba(126, 34, 206, 0.20)",
+    text: "#6B21A8",
+    badgeBg: "rgba(126, 34, 206, 0.09)",
+    badgeText: "#6B21A8",
   },
 ];
 

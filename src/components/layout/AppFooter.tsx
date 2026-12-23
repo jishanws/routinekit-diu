@@ -18,7 +18,7 @@ export default function AppFooter() {
             href="https://github.com/jishanws/routinekit-diu"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors group cursor-pointer font-medium shrink-0"
+            className="inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--accent-text)] transition-colors group cursor-pointer font-medium shrink-0"
             title="Star RoutineKit on GitHub"
           >
             <GithubIcon className="w-3.5 h-3.5 text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)] transition-colors shrink-0" />
@@ -37,7 +37,7 @@ export default function AppFooter() {
               href="https://jishan.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[var(--ink-primary)] hover:underline underline-offset-2 transition-colors"
+              className="font-medium text-[var(--ink-primary)] hover:text-[var(--accent-text)] hover:underline underline-offset-2 transition-colors"
             >
               Jishan
             </a>

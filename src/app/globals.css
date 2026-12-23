@@ -3,57 +3,62 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Surface Canvas (Page Backdrop & Levels - "Clean Modern Light") */
-  --surface-page: #FFFFFF;             /* Pure clean white backdrop */
-  --surface-ground: #F8FAFC;           /* Clean subtle workspace / recessed wells (Slate 50) */
-  --surface-card: #FFFFFF;             /* Pure crisp white - cards pop cleanly */
-  --surface-elevated: #F1F5F9;         /* Clean Slate 100 - micro-containers, badge backgrounds */
-  --surface-muted: #E2E8F0;            /* Clean Slate 200 - secondary buttons, track lines */
-  --surface-border: #E2E8F0;           /* Clean Slate 200 - crisp geometric border */
-  --surface-border-subtle: #F1F5F9;    /* Clean Slate 100 - subtle card dividers */
+  /* Surface Canvas (Editorial Cool-Neutral Paper) */
+  --surface-page: #F7F7F5;             /* Soft alabaster paper backdrop */
+  --surface-ground: #EFEFED;           /* Subtle recessed well */
+  --surface-card: #FFFFFF;             /* Pure crisp card surface */
+  --surface-elevated: #F3F4F3;         /* Subtle micro-containers */
+  --surface-muted: #E5E7E6;            /* Secondary buttons, track lines */
+  --surface-border: #E5E7E6;           /* Crisp hairline border */
+  --surface-border-subtle: #EFEFEF;    /* Soft internal dividers */
 
-  /* Ink Typography Hierarchy (Contrast > 7:1) */
-  --ink-primary: #0F172A;              /* Slate 900 - crisp deep text */
-  --ink-secondary: #334155;            /* Slate 700 - readable secondary */
-  --ink-muted: #64748B;                /* Slate 500 - informational metadata */
-  --ink-faint: #94A3B8;                /* Slate 400 - timetable ruler hour labels */
+  /* Ink Typography Hierarchy */
+  --ink-primary: #111315;              /* Deep charcoal ink */
+  --ink-secondary: #374151;            /* Readable secondary */
+  --ink-muted: #6B7280;                /* Metadata & building labels */
+  --ink-faint: #9CA3AF;                /* Ruler labels & separators */
 
-  /* Signature Natural Slate Brand */
-  --brand-primary: #0F172A;            /* Slate 900 - Natural timeless dark neutral */
-  --brand-primary-hover: #1E293B;      /* Slate 800 */
-  --brand-surface: #F1F5F9;            /* Slate 100 soft natural neutral */
-  --brand-border: #E2E8F0;             /* Slate 200 clean border */
-  --brand-accent: #334155;             /* Slate 700 */
-  --brand-accent-hover: #1E293B;
-  --brand-accent-surface: #F8FAFC;
-  --brand-accent-border: #E2E8F0;
+  /* Brand & Signature Academic Pine / Teal Accent */
+  --brand-primary: #111315;
+  --brand-primary-hover: #1F2937;
+  --brand-surface: #F3F4F3;
+  --brand-border: #D1D5D3;
+  --brand-accent: #0F766E;             /* Teal 700 - calm academic pine */
+  --brand-accent-hover: #115E59;
+  --brand-accent-surface: #F0FDFA;     /* Teal 50 */
+  --brand-accent-border: #99F6E4;      /* Teal 200 */
 
-  /* Class Status Signaling - Natural Slate Editorial */
-  --status-live: #0F172A;              /* Slate 900 */
-  --status-live-surface: #F1F5F9;
-  --status-live-border: #E2E8F0;
+  --accent-primary: #0F766E;           /* Active ribbon bar & Today marker */
+  --accent-surface: #F0FDFA;           /* Soft teal surface */
+  --accent-border: #99F6E4;            /* Soft teal hairline */
+  --accent-text: #0F766E;              /* Crisp teal text */
 
-  --status-retake: #334155;            /* Natural Slate Neutral */
-  --status-retake-surface: #F8FAFC;
-  --status-retake-border: #E2E8F0;
+  /* Functional Semantic Status Signaling */
+  --status-live: #059669;              /* Emerald 600 */
+  --status-live-surface: #ECFDF5;
+  --status-live-border: #A7F3D0;
 
-  --status-conflict: #475569;          /* Slate 600 - Polished informational neutral */
-  --status-conflict-surface: #F8FAFC;  /* Slate 50 subtle paper well */
-  --status-conflict-border: #E2E8F0;   /* Slate 200 clean border */
+  --status-retake: #B45309;            /* Amber 700 */
+  --status-retake-surface: #FFFBEB;
+  --status-retake-border: #FDE68A;
 
-  --status-custom: #334155;            /* Slate 700 */
-  --status-custom-surface: #F1F5F9;
-  --status-custom-border: #E2E8F0;
+  --status-conflict: #DC2626;          /* Red 600 */
+  --status-conflict-surface: #FEF2F2;
+  --status-conflict-border: #FECACA;
 
-  --status-success: #334155;
-  --status-success-surface: #F8FAFC;
-  --status-success-border: #E2E8F0;
+  --status-custom: #B45309;            /* Amber 700 */
+  --status-custom-surface: #FFFBEB;
+  --status-custom-border: #FDE68A;
+
+  --status-success: #059669;
+  --status-success-surface: #ECFDF5;
+  --status-success-border: #A7F3D0;
 
   /* Elevation Shadows */
-  --shadow-paper: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
-  --shadow-popover: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-paper: 0 1px 2px rgba(17, 19, 21, 0.04);
+  --shadow-card: 0 1px 2px rgba(17, 19, 21, 0.03), 0 3px 10px rgba(17, 19, 21, 0.025);
+  --shadow-card-hover: 0 6px 18px -4px rgba(17, 19, 21, 0.07);
+  --shadow-popover: 0 10px 25px -5px rgba(17, 19, 21, 0.08), 0 8px 10px -6px rgba(17, 19, 21, 0.04);
 
   /* Layout & Radii */
   --radius-xs: 4px;
@@ -63,73 +68,80 @@
   --radius-pill: 9999px;
 
   /* Focus & Grid Lines */
-  --brand-focus-ring: rgba(15, 23, 42, 0.15);
-  --calendar-grid-line: #F1F5F9;
+  --brand-focus-ring: rgba(15, 118, 110, 0.25);
+  --calendar-grid-line: #EFEFEF;
+  --break-stripe: rgba(17, 19, 21, 0.04);
 
   /* Logo Monogram */
-  --logo-bg: #09090b;
-  --logo-ink: #ffffff;
+  --logo-bg: #0F766E;
+  --logo-ink: #FFFFFF;
 }
 
 .dark {
-  /* Surface Palette ("Warm Neutral Charcoal") */
-  --surface-page: #121214;             /* Soft, deep charcoal backdrop */
-  --surface-ground: #18181B;           /* Neutral charcoal workspace */
-  --surface-card: #1E1E22;             /* Comfortable charcoal cards */
-  --surface-elevated: #26262B;         /* Micro-containers, badge backgrounds */
-  --surface-muted: #303036;            /* Secondary buttons, track lines */
-  --surface-border: #333339;           /* Subtle tactile charcoal border */
-  --surface-border-subtle: #25252A;    /* Soft card dividers */
+  /* Surface Palette (Deep Slate-Obsidian) */
+  --surface-page: #0D0F10;             /* Deep calm obsidian canvas */
+  --surface-ground: #121517;           /* Recessed workspace */
+  --surface-card: #15181A;             /* Crisp elevated card */
+  --surface-elevated: #1D2124;         /* Micro-containers, subtle wells */
+  --surface-muted: #262B2F;            /* Track lines, secondary fills */
+  --surface-border: #24282B;           /* Hairline border */
+  --surface-border-subtle: #1C2023;    /* Soft internal dividers */
 
-  /* Ink Typography Palette (Human-balanced contrast) */
-  --ink-primary: #E4E4E7;              /* Soft balanced white (Zinc 200) - comfortable reading */
-  --ink-secondary: #A1A1AA;            /* Readable neutral gray (Zinc 400) */
-  --ink-muted: #71717A;                /* Informational metadata (Zinc 500) */
-  --ink-faint: #52525B;                /* Subtle ruler numbers (Zinc 600) */
+  /* Ink Typography Palette (Restful contrast) */
+  --ink-primary: #ECEEEB;              /* Soft bone-white ink */
+  --ink-secondary: #A5AEB5;            /* Readable secondary */
+  --ink-muted: #8B949E;                /* Metadata & building labels */
+  --ink-faint: #57606A;                /* Subtle ruler numbers */
 
-  /* Signature Brands - Natural Neutral */
-  --brand-primary: #F4F4F5;            /* Zinc 100 crisp natural in dark mode */
+  /* Brand & Signature Academic Pine / Teal Accent */
+  --brand-primary: #ECEEEB;
   --brand-primary-hover: #FFFFFF;
-  --brand-surface: rgba(255, 255, 255, 0.08);
-  --brand-border: rgba(255, 255, 255, 0.16);
-  --brand-accent: #E4E4E7;
-  --brand-accent-hover: #F4F4F5;
-  --brand-accent-surface: rgba(255, 255, 255, 0.08);
-  --brand-accent-border: rgba(255, 255, 255, 0.16);
+  --brand-surface: rgba(255, 255, 255, 0.06);
+  --brand-border: rgba(255, 255, 255, 0.14);
+  --brand-accent: #2DD4BF;             /* Teal 400 */
+  --brand-accent-hover: #5EEAD4;
+  --brand-accent-surface: rgba(45, 212, 191, 0.12);
+  --brand-accent-border: rgba(45, 212, 191, 0.26);
 
-  /* Class Status Signaling - Natural Neutral */
-  --status-live: #F4F4F5;
-  --status-live-surface: rgba(255, 255, 255, 0.08);
-  --status-live-border: rgba(255, 255, 255, 0.16);
+  --accent-primary: #14B8A6;           /* Active ribbon bar & Today marker */
+  --accent-surface: rgba(45, 212, 191, 0.12);
+  --accent-border: rgba(45, 212, 191, 0.24);
+  --accent-text: #5EEAD4;              /* Crisp teal text */
 
-  --status-retake: #E4E4E7;
-  --status-retake-surface: rgba(255, 255, 255, 0.08);
-  --status-retake-border: rgba(255, 255, 255, 0.16);
+  /* Functional Semantic Status Signaling */
+  --status-live: #34D399;              /* Emerald 400 */
+  --status-live-surface: rgba(16, 185, 129, 0.12);
+  --status-live-border: rgba(52, 211, 153, 0.28);
 
-  --status-conflict: #A1A1AA;          /* Slate 400 neutral in dark mode */
-  --status-conflict-surface: rgba(148, 163, 184, 0.08);
-  --status-conflict-border: rgba(148, 163, 184, 0.22);
+  --status-retake: #FBBF24;            /* Amber 400 */
+  --status-retake-surface: rgba(245, 158, 11, 0.12);
+  --status-retake-border: rgba(251, 191, 36, 0.26);
 
-  --status-custom: #A1A1AA;            /* Slate 400 neutral in dark mode */
-  --status-custom-surface: rgba(148, 163, 184, 0.12);
-  --status-custom-border: rgba(148, 163, 184, 0.28);
+  --status-conflict: #F87171;          /* Red 400 */
+  --status-conflict-surface: rgba(239, 68, 68, 0.10);
+  --status-conflict-border: rgba(248, 113, 113, 0.28);
 
-  --status-success: #E4E4E7;
-  --status-success-surface: rgba(255, 255, 255, 0.08);
-  --status-success-border: rgba(255, 255, 255, 0.16);
+  --status-custom: #FBBF24;
+  --status-custom-surface: rgba(245, 158, 11, 0.12);
+  --status-custom-border: rgba(251, 191, 36, 0.26);
+
+  --status-success: #34D399;
+  --status-success-surface: rgba(16, 185, 129, 0.12);
+  --status-success-border: rgba(52, 211, 153, 0.28);
 
   /* Elevation Shadows */
-  --shadow-paper: 0 1px 3px rgba(0, 0, 0, 0.25);
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.2), 0 4px 14px rgba(0, 0, 0, 0.25);
-  --shadow-card-hover: 0 8px 24px -2px rgba(0, 0, 0, 0.35);
-  --shadow-popover: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --shadow-paper: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.22);
+  --shadow-card-hover: 0 8px 20px -4px rgba(0, 0, 0, 0.42);
+  --shadow-popover: 0 12px 28px -6px rgba(0, 0, 0, 0.52), 0 8px 12px -6px rgba(0, 0, 0, 0.35);
 
-  --brand-focus-ring: rgba(255, 255, 255, 0.2);
-  --calendar-grid-line: #232328;
+  --brand-focus-ring: rgba(45, 212, 191, 0.28);
+  --calendar-grid-line: #1E2226;
+  --break-stripe: rgba(255, 255, 255, 0.035);
 
   /* Logo Monogram */
-  --logo-bg: #f4f4f5;
-  --logo-ink: #09090b;
+  --logo-bg: #0F766E;
+  --logo-ink: #FFFFFF;
 }
 
 @theme inline {
@@ -280,9 +292,9 @@ html.theme-transitioning *::after {
   background-image: repeating-linear-gradient(
     -45deg,
     transparent,
-    transparent 8px,
-    var(--surface-muted) 8px,
-    var(--surface-muted) 16px
+    transparent 9px,
+    var(--break-stripe) 9px,
+    var(--break-stripe) 18px
   );
 }
 

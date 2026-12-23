@@ -12,6 +12,7 @@ import {
   CheckIcon,
   XIcon,
 } from "@/components/ui/Icons";
+import ResponsiveSheet from "@/components/ui/ResponsiveSheet";
 
 interface ShareModalProps {
   setup: StudentSetup;
@@ -104,40 +105,40 @@ export default function ShareModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs overscroll-contain transition-opacity">
-      <div className="bg-[var(--surface-card)] border-t sm:border border-[var(--surface-border)] rounded-t-2xl sm:rounded-2xl w-full max-w-md flex flex-col shadow-xl overflow-hidden animate-in fade-in slide-in-from-bottom sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-200">
-        {/* Mobile Drag Handle */}
-        <div className="sm:hidden pt-3 pb-1 flex justify-center shrink-0 cursor-grab">
-          <div className="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full" />
-        </div>
-
-        {/* Modal Header */}
-        <div className="px-5 py-4 border-b border-[var(--surface-border)] flex items-start justify-between gap-3">
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+      title="Share Timetable"
+      maxWidthClass="max-w-md"
+    >
+      {/* Modal Header */}
+      <div className="px-5 py-3.5 sm:py-4 border-b border-[var(--surface-border)] flex items-start justify-between gap-3 shrink-0">
           <div className="space-y-0.5 min-w-0">
-            <h2 className="text-base font-bold font-sans text-[var(--ink-primary)] tracking-tight flex items-center gap-2">
-              <ShareIcon className="w-4 h-4 text-[var(--ink-secondary)] shrink-0" />
-              <span>Share Timetable</span>
+            <h2 className="text-base font-semibold font-sans text-[var(--ink-primary)] tracking-tight">
+              Share Timetable
             </h2>
-            <p className="text-xs text-[var(--ink-secondary)] truncate">
+            <p className="text-xs text-[var(--ink-muted)] truncate">
               {headline} · {items.length} {items.length === 1 ? "class" : "classes"} / week
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-lg bg-[var(--surface-elevated)] border border-[var(--surface-border)] flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-ground)] transition-all cursor-pointer active:scale-95 shrink-0"
+            className="w-8 h-8 rounded-xl hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer active:scale-95 shrink-0"
             aria-label="Close"
           >
-            <XIcon className="w-3.5 h-3.5" />
+            <XIcon className="w-4 h-4" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-5 space-y-4">
+        <div className="p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-5 space-y-4 overflow-y-auto">
           {/* Share Link Field with 1-Click Copy */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-[var(--ink-muted)] uppercase tracking-wider block">
-              1-Click Share Link
+            <label className="text-xs font-medium text-[var(--ink-muted)] block">
+              Share link
             </label>
             <div className="flex items-center gap-2">
               <div className="flex-1 bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-xl px-3 py-2 text-xs font-mono text-[var(--ink-primary)] truncate select-all">
@@ -146,10 +147,10 @@ export default function ShareModal({
               <button
                 type="button"
                 onClick={handleCopy}
-                className={`h-9 px-3 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0 shadow-2xs ${
+                className={`h-9 px-3 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95 shrink-0 ${
                   copied
-                    ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950 border-zinc-950 dark:border-zinc-100"
-                    : "bg-[var(--surface-elevated)] hover:bg-[var(--surface-muted)] text-[var(--ink-primary)] border-[var(--surface-border)] hover:border-[var(--brand-border)]"
+                    ? "bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]"
+                    : "bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)] border-[var(--surface-border)] hover:border-[var(--brand-border)]"
                 }`}
                 title="Copy share link to clipboard"
               >
@@ -173,7 +174,7 @@ export default function ShareModal({
             <button
               type="button"
               onClick={handleNativeShare}
-              className="w-full py-2.5 px-4 bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-950 text-xs font-semibold rounded-xl active:scale-95 shadow-2xs transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 bg-[var(--accent-primary)] hover:bg-[var(--brand-accent-hover)] text-white text-xs font-medium rounded-xl active:scale-[0.99] transition-colors cursor-pointer flex items-center justify-center gap-2"
             >
               <ShareIcon className="w-3.5 h-3.5 shrink-0" />
               <span>Share via WhatsApp, Messages, or Apps</span>
@@ -209,7 +210,6 @@ export default function ShareModal({
             Shared links contain only cohort and course selections. No personal data or accounts required.
           </p>
         </div>
-      </div>
-    </div>
+    </ResponsiveSheet>
   );
 }

@@ -8,9 +8,6 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ClockIcon,
-  CoffeeIcon,
-  MapPinIcon,
-  UserIcon,
 } from "@/components/ui/Icons";
 import {
   timeToMinutes,
@@ -23,6 +20,9 @@ import {
   formatAcademicWeekRange,
 } from "@/lib/routine/calendarLayout";
 import { formatBatchSectionBadge } from "@/lib/routine/schedule";
+import { getCourseTitle } from "@/lib/routine/courseCatalog";
+import { getCourseColor } from "@/lib/routine/colors";
+import { TRANSITIONS } from "@/lib/ui/transitions";
 
 const DAYS_ORDER: DayOfWeek[] = [
   "Saturday",
@@ -53,7 +53,9 @@ function formatMinutesDuration(minutes: number): string {
   return `${mins}m`;
 }
 
-export function parseBuildingCode(room?: string): { building: string; roomNum: string; label: string } | null {
+export function parseBuildingCode(
+  room?: string
+): { building: string; roomNum: string; label: string } | null {
   if (!room || room === "TBA" || room.toLowerCase().includes("tba")) return null;
   const parts = room.split("-");
   if (parts.length >= 2) {
@@ -69,6 +71,7 @@ export function parseBuildingCode(room?: string): { building: string; roomNum: s
     else if (b === "DT") label = "Digital Tower";
     else if (b === "AB1") label = "Academic 1";
     else if (b === "AB2") label = "Academic 2";
+    else if (b === "AB4") label = "Academic 4";
     return { building: b, roomNum: r, label };
   }
   return { building: room, roomNum: "", label: room };
@@ -85,9 +88,9 @@ export function getTransitGuidance(fromRoom?: string, toRoom?: string): string |
   const b2 = parseBuildingCode(toRoom);
   if (b1 && b2) {
     if (b1.building === b2.building) {
-      return `Stay in ${b1.label} · Room ${toRoom}`;
+      return `Stay in ${b1.label}`;
     }
-    return `Transit: ${b1.building} → ${b2.building}`;
+    return `Move ${b1.building} → ${b2.building}`;
   }
   return `Move to ${toRoom}`;
 }
@@ -145,6 +148,203 @@ interface DayAgendaViewProps {
   isCurrentWeek?: boolean;
 }
 
+/**
+ * RoutineKit's signature Swiss Split-Column Schedule Row:
+ * Left 3px course rail | Time column | Course title + single metadata line | Right Room Waypoint
+ */
+function AgendaClassRow({
+  cls,
+  onSelectClass,
+  isConflictCard = false,
+}: {
+  cls: TimelineClassItem;
+  onSelectClass: (item: ScheduleItem) => void;
+  isConflictCard?: boolean;
+}) {
+  const { item, isCurrent, isNext, isPast } = cls;
+  const resolvedTitle =
+    (item.courseTitle || "").trim() || getCourseTitle(item.courseCode) || item.courseCode;
+  const hasSeparateTitle = resolvedTitle.toLowerCase() !== item.courseCode.toLowerCase();
+  const hasInstructor = Boolean(item.instructor && item.instructor !== "-");
+  const duration = getSessionDuration(item.startTime, item.endTime);
+  const buildingInfo = parseBuildingCode(item.room);
+  const showBuildingSub =
+    buildingInfo && buildingInfo.label.toUpperCase() !== (item.room || "").trim().toUpperCase();
+  const courseColor = getCourseColor(item.courseCode);
+
+  const railColor = isConflictCard
+    ? "var(--status-conflict)"
+    : isCurrent
+    ? "var(--status-live)"
+    : courseColor.rail;
+
+  const statusBadges = (
+    <>
+      {isCurrent && (
+        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10.5px] font-medium bg-[var(--status-live-surface)] text-[var(--status-live)] border border-[var(--status-live-border)] shrink-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-live)] animate-pulse" />
+          Live
+        </span>
+      )}
+      {!isCurrent && isNext && (
+        <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10.5px] font-medium bg-[var(--accent-surface)] text-[var(--accent-text)] border border-[var(--accent-border)] shrink-0">
+          Up next
+        </span>
+      )}
+      {item.isRetake && (
+        <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10.5px] font-medium bg-[var(--status-retake-surface)] text-[var(--status-retake)] border border-[var(--status-retake-border)] shrink-0">
+          Retake
+        </span>
+      )}
+      {item.isCustom && (
+        <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10.5px] font-medium bg-[var(--status-custom-surface)] text-[var(--status-custom)] border border-[var(--status-custom-border)] shrink-0">
+          Edited
+        </span>
+      )}
+    </>
+  );
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={() => onSelectClass(item)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelectClass(item);
+        }
+      }}
+      className={`group relative w-full rounded-xl border bg-[var(--surface-card)] pl-4 pr-3.5 py-3 sm:pl-5 sm:pr-4 sm:py-3.5 text-left transition-all duration-150 cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)] active:scale-[0.997] overflow-hidden ${
+        isConflictCard
+          ? "border-[var(--status-conflict-border)] hover:border-[var(--status-conflict)]/60"
+          : isCurrent
+          ? "border-[var(--status-live-border)] ring-1 ring-[var(--status-live)]/15 shadow-xs"
+          : "border-[var(--surface-border)] hover:border-[var(--brand-border)] hover:shadow-[var(--shadow-card-hover)]"
+      } ${isPast ? "opacity-70 hover:opacity-100" : ""}`}
+    >
+      {/* Left 3px Course Identity Rail */}
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full transition-opacity"
+        style={{ backgroundColor: railColor }}
+      />
+
+      {/* Mobile Layout (< sm): Compact 2-tier row */}
+      <div className="sm:hidden space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className={`font-mono tabular-nums text-xs ${
+              isCurrent
+                ? "text-[var(--status-live)] font-medium"
+                : "text-[var(--ink-muted)]"
+            }`}
+          >
+            {formatTimeSlot12(item.startTime)} – {formatTimeSlot12(item.endTime)}
+          </span>
+
+          <span className="font-mono tabular-nums text-xs font-medium text-[var(--ink-primary)] bg-[var(--surface-elevated)] px-2 py-0.5 rounded-md shrink-0">
+            {item.room || "TBA"}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <h3 className="font-sans font-medium text-[15px] text-[var(--ink-primary)] tracking-tight leading-snug">
+            {resolvedTitle}
+          </h3>
+          {statusBadges}
+        </div>
+
+        <div className="flex items-center gap-1.5 flex-wrap text-xs text-[var(--ink-muted)]">
+          {hasSeparateTitle && (
+            <>
+              <span className="font-medium text-[var(--ink-secondary)]">{item.courseCode}</span>
+              <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+            </>
+          )}
+          <span>{formatBatchSectionBadge(item)}</span>
+          {hasInstructor && (
+            <>
+              <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+              <span className="text-[var(--ink-secondary)]">{item.instructor}</span>
+            </>
+          )}
+          {duration && (
+            <>
+              <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+              <span className="font-mono text-[11px]">{duration}</span>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Desktop Layout (>= sm): Swiss Split-Column Schedule Row */}
+      <div className="hidden sm:flex items-center gap-4">
+        {/* Column 1: Fixed-width Time Logistics */}
+        <div className="w-[82px] shrink-0 select-none">
+          <div
+            className={`font-mono tabular-nums text-[13px] font-medium leading-tight ${
+              isCurrent ? "text-[var(--status-live)]" : "text-[var(--ink-primary)]"
+            }`}
+          >
+            {formatTimeSlot12(item.startTime)}
+          </div>
+          <div className="font-mono tabular-nums text-[11.5px] text-[var(--ink-muted)] leading-tight mt-1">
+            {formatTimeSlot12(item.endTime)}
+          </div>
+        </div>
+
+        {/* Hairline Vertical Rule */}
+        <div className="w-px self-stretch bg-[var(--surface-border-subtle)] shrink-0 my-0.5" />
+
+        {/* Column 2: Course Title & Quiet Single-Line Metadata */}
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="font-sans font-medium text-[15px] text-[var(--ink-primary)] tracking-tight leading-snug truncate">
+              {resolvedTitle}
+            </h3>
+            {statusBadges}
+          </div>
+
+          <div className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)] mt-1 truncate">
+            {hasSeparateTitle && (
+              <>
+                <span className="font-medium text-[var(--ink-secondary)]">{item.courseCode}</span>
+                <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+              </>
+            )}
+            <span>{formatBatchSectionBadge(item)}</span>
+            {hasInstructor && (
+              <>
+                <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+                <span className="text-[var(--ink-secondary)] font-medium">{item.instructor}</span>
+              </>
+            )}
+            {duration && (
+              <>
+                <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+                <span className="font-mono text-[11px]">{duration}</span>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Column 3: Right-Anchored Room Waypoint */}
+        <div className="shrink-0 text-right pl-2">
+          <div className="font-mono tabular-nums text-[13px] font-medium text-[var(--ink-primary)] leading-tight">
+            {item.room || "TBA"}
+          </div>
+          {showBuildingSub && (
+            <div className="text-[11px] text-[var(--ink-muted)] leading-tight mt-1">
+              {buildingInfo.label}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function DayAgendaView({
   items,
   onSelectClass,
@@ -163,7 +363,9 @@ export default function DayAgendaView({
     }).format(new Date()) as DayOfWeek;
   }, []);
 
-  const currentDayName = DAYS_ORDER.includes(realCurrentDayName) ? realCurrentDayName : "Saturday";
+  const currentDayName = DAYS_ORDER.includes(realCurrentDayName)
+    ? realCurrentDayName
+    : "Saturday";
 
   const [internalDay, setInternalDay] = useState<DayOfWeek>(() => initialDay || currentDayName);
   const activeDay = initialDay !== undefined ? initialDay : internalDay;
@@ -177,7 +379,7 @@ export default function DayAgendaView({
     }
   };
 
-  // Mobile horizontal swipe gestures between academic days (Rule rerender-use-ref-transient-values)
+  // Mobile horizontal swipe gestures between academic days
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -193,28 +395,22 @@ export default function DayAgendaView({
     const deltaY = e.changedTouches[0].clientY - touchStartRef.current.y;
     touchStartRef.current = null;
 
-    // Only switch days if horizontal swipe delta is significant and horizontal > vertical
     if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
       const currentIndex = DAYS_ORDER.indexOf(activeDay);
       if (deltaX < 0 && currentIndex < DAYS_ORDER.length - 1) {
-        // Swiped left -> next day
-        const nextDay = DAYS_ORDER[currentIndex + 1];
-        handleDayChange(nextDay);
+        handleDayChange(DAYS_ORDER[currentIndex + 1]);
       } else if (deltaX > 0 && currentIndex > 0) {
-        // Swiped right -> previous day
-        const prevDay = DAYS_ORDER[currentIndex - 1];
-        handleDayChange(prevDay);
+        handleDayChange(DAYS_ORDER[currentIndex - 1]);
       }
     }
   };
 
-  // Precompute class counts per day for O(1) tab badge lookups
+  // Precompute class counts per day for workload pips
   const classCountByDay = useMemo(() => {
     const map = new Map<DayOfWeek, number>();
     for (const d of DAYS_ORDER) map.set(d, 0);
     for (const item of items) {
-      const prev = map.get(item.day) || 0;
-      map.set(item.day, prev + 1);
+      map.set(item.day, (map.get(item.day) || 0) + 1);
     }
     return map;
   }, [items]);
@@ -227,7 +423,7 @@ export default function DayAgendaView({
     return getWeekDays(sat, today);
   }, [selectedDate]);
 
-  // Previous and next week range labels for tooltips and accessible labels
+  // Previous and next week range labels for tooltips
   const { prevWeekLabel, nextWeekLabel } = useMemo(() => {
     const today = getDhakaNow();
     const refDate = selectedDate || today;
@@ -242,7 +438,7 @@ export default function DayAgendaView({
     };
   }, [selectedDate]);
 
-  // Current time in Asia/Dhaka with 30s interval: only triggers re-render when minute actually changes
+  // Current time in Asia/Dhaka with 30s interval
   const [nowMinutes, setNowMinutes] = useState<number>(() => {
     const now = getDhakaNow();
     return now.getHours() * 60 + now.getMinutes();
@@ -276,15 +472,23 @@ export default function DayAgendaView({
     return dayItems.find((c) => c.endTime > nowTimeStr) || null;
   }, [dayItems, isToday, nowMinutes]);
 
-  // Build timeline items with capped hatched break blocks and clustered overlaps
+  // Build timeline items with breaks and clustered overlaps
   const timelineItems = useMemo((): TimelineItem[] => {
     if (dayItems.length === 0) return [];
 
     const activeMeta = weekDays.find((d) => d.dayOfWeek === activeDay);
     const todayDhaka = getDhakaNow();
-    const todayMidnight = new Date(todayDhaka.getFullYear(), todayDhaka.getMonth(), todayDhaka.getDate()).getTime();
+    const todayMidnight = new Date(
+      todayDhaka.getFullYear(),
+      todayDhaka.getMonth(),
+      todayDhaka.getDate()
+    ).getTime();
     const activeDateMidnight = activeMeta
-      ? new Date(activeMeta.date.getFullYear(), activeMeta.date.getMonth(), activeMeta.date.getDate()).getTime()
+      ? new Date(
+          activeMeta.date.getFullYear(),
+          activeMeta.date.getMonth(),
+          activeMeta.date.getDate()
+        ).getTime()
       : 0;
     const isPastDay = activeDateMidnight < todayMidnight;
 
@@ -347,7 +551,6 @@ export default function DayAgendaView({
       const clusterDurM = Math.max(15, endM - startM);
       const nextGroupId = `group-${cluster.items.map((i) => i.id).join("-")}`;
 
-      // Free time gap between consecutive clusters
       if (cIdx > 0 && startM > maxEndMinutes) {
         const gapM = startM - maxEndMinutes;
         const startTimeStr = formatMinutesToTime(maxEndMinutes);
@@ -371,7 +574,8 @@ export default function DayAgendaView({
           ? Math.min(100, Math.max(0, ((nowMinutes! - maxEndMinutes) / gapM) * 100))
           : 0;
 
-        const isBreakPast = isPastDay || (isToday && nowMinutes !== null && startM <= nowMinutes);
+        const isBreakPast =
+          isPastDay || (isToday && nowMinutes !== null && startM <= nowMinutes);
 
         result.push({
           type: "break",
@@ -381,7 +585,7 @@ export default function DayAgendaView({
           startTime: startTimeStr,
           endTime: endTimeStr,
           durationMinutes: gapM,
-          label: gapM >= 120 ? `Free time · ${durationLabel}` : `Break · ${durationLabel}`,
+          label: `${durationLabel} break`,
           fromRoom,
           toRoom,
           transitHint,
@@ -403,7 +607,8 @@ export default function DayAgendaView({
         const isCurrent =
           isToday && nowMinutes !== null && nowMinutes >= itemStart && nowMinutes < itemEnd;
         const isNext = isToday && nextClassToday?.id === item.id;
-        const isClassPast = isPastDay || (isToday && nowMinutes !== null && itemEnd <= nowMinutes);
+        const isClassPast =
+          isPastDay || (isToday && nowMinutes !== null && itemEnd <= nowMinutes);
 
         return {
           item,
@@ -455,30 +660,28 @@ export default function DayAgendaView({
 
   return (
     <div
-      className="space-y-4 sm:space-y-6"
+      className="space-y-3.5 sm:space-y-5"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* 7.1 The 6-Day Academic Strip with Integrated Week Navigation */}
-      <div className="flex items-center justify-between gap-1 sm:gap-2 w-full bg-[var(--surface-card)] p-1 sm:p-1.5 rounded-2xl border border-[var(--surface-border)] shadow-2xs">
-        {/* Previous Week Stylish Button */}
+      {/* Architectural Underline Day Ribbon (Sticky below 52px masthead on mobile!) */}
+      <div className="sticky top-[52px] z-30 -mx-3.5 px-3.5 pt-0.5 bg-[var(--surface-page)]/95 backdrop-blur-md sm:static sm:mx-0 sm:px-0 sm:pt-0 sm:bg-transparent sm:backdrop-blur-none flex items-center gap-0.5 sm:gap-1 border-b border-[var(--surface-border)]">
         {onPrevWeek && (
           <button
             type="button"
             onClick={onPrevWeek}
             title={`Previous week (${prevWeekLabel})`}
             aria-label={`Previous week (${prevWeekLabel})`}
-            className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-xl flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] border border-transparent hover:border-[var(--surface-border)] transition-all cursor-pointer group active:scale-95 shrink-0 focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] outline-hidden self-center"
+            className="w-7 h-7 mb-2 rounded-lg flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] transition-colors cursor-pointer active:scale-95 shrink-0 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)]"
           >
-            <ChevronLeftIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:-translate-x-0.5" />
+            <ChevronLeftIcon className="w-4 h-4" />
           </button>
         )}
 
-        {/* The 6-Day Academic Tabs (SAT - THU) */}
         <div
           role="tablist"
           aria-label="Academic Days of the Week"
-          className="grid grid-cols-6 gap-1 sm:gap-1.5 flex-1 min-w-0"
+          className="grid grid-cols-6 flex-1 min-w-0"
         >
           {weekDays.map((dayMeta) => {
             const day = dayMeta.dayOfWeek;
@@ -486,6 +689,7 @@ export default function DayAgendaView({
             const isSelected = activeDay === day;
             const isTodayDay = dayMeta.isToday;
             const isOff = count === 0;
+            const pipCount = Math.min(count, 4);
 
             return (
               <button
@@ -494,591 +698,248 @@ export default function DayAgendaView({
                 aria-selected={isSelected}
                 type="button"
                 onClick={() => handleDayChange(day)}
-                title={`${dayMeta.dayOfWeek}, ${dayMeta.monthShort} ${dayMeta.dateNumber} (${count > 0 ? `${count} classes` : "Off"})`}
-                aria-label={`${dayMeta.monthShort} ${dayMeta.dateNumber}, ${dayMeta.dayOfWeek} (${count > 0 ? `${count} classes` : "Off"})`}
-                className={`relative py-1.5 sm:py-2 px-1 sm:px-2 rounded-xl text-center cursor-pointer transition-all duration-150 outline-hidden select-none group flex-1 flex flex-col justify-center items-center active:scale-95 ${
+                title={`${dayMeta.dayOfWeek}, ${dayMeta.monthShort} ${dayMeta.dateNumber} (${
+                  count > 0 ? `${count} ${count === 1 ? "class" : "classes"}` : "Off"
+                })`}
+                aria-label={`${dayMeta.monthShort} ${dayMeta.dateNumber}, ${dayMeta.dayOfWeek} (${
+                  count > 0 ? `${count} ${count === 1 ? "class" : "classes"}` : "Off"
+                })`}
+                className={`relative pt-1.5 pb-2.5 px-1 min-h-[46px] flex flex-col items-center justify-center cursor-pointer transition-colors active:scale-95 outline-hidden select-none focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)] rounded-t-lg ${
                   isSelected
-                    ? "bg-slate-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-md ring-1 ring-black/5 dark:ring-white/15"
+                    ? "text-[var(--ink-primary)]"
                     : isOff
-                    ? "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)]/60 opacity-60 hover:opacity-100"
-                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)]/70"
+                    ? "text-[var(--ink-faint)] hover:text-[var(--ink-muted)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
                 }`}
               >
-                {/* Inner Content Stack */}
-                <div className="relative z-10 flex flex-col items-center justify-center py-0.5 sm:py-1 w-full">
-                  {/* 1. Day Name (Top) */}
+                {/* Day Name + Date Row */}
+                <div className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5 leading-none">
                   <span
-                    className={`text-[10px] sm:text-[11px] font-mono uppercase tracking-wider font-semibold leading-none transition-colors ${
-                      isSelected
-                        ? "text-white/80 dark:text-zinc-700"
-                        : "text-[var(--ink-muted)] group-hover:text-[var(--ink-secondary)]"
+                    className={`text-[11px] sm:text-xs font-sans ${
+                      isTodayDay
+                        ? "text-[var(--accent-text)] font-medium"
+                        : isSelected
+                        ? "text-[var(--ink-secondary)] font-medium"
+                        : "font-normal"
                     }`}
                   >
                     {day.slice(0, 3)}
                   </span>
-
-                  {/* 2. Date Number (Middle) */}
                   <span
-                    className={`text-sm sm:text-base font-mono font-bold tracking-tight leading-none mt-1 sm:mt-1.5 transition-colors ${
+                    className={`text-sm sm:text-[14px] font-mono tabular-nums ${
                       isSelected
-                        ? "text-white dark:text-zinc-900"
-                        : "text-[var(--ink-primary)]"
+                        ? "font-semibold text-[var(--ink-primary)]"
+                        : isTodayDay
+                        ? "font-semibold text-[var(--accent-text)]"
+                        : "font-medium"
                     }`}
                   >
                     {dayMeta.dateNumber}
                   </span>
+                </div>
 
-                  {/* 3. Dedicated Today Dot Container (Bottom, cleanly separated) */}
-                  <div className="h-1.5 flex items-center justify-center mt-1">
-                    {isTodayDay && (
+                {/* Subtle Workload Pips (1-4 dots representing scheduled classes) */}
+                <div className="h-2 flex items-center justify-center gap-[3px] mt-1.5">
+                  {pipCount > 0 ? (
+                    Array.from({ length: pipCount }).map((_, idx) => (
                       <span
-                        title="Today"
-                        aria-label="Today"
-                        className={`w-1.5 h-1.5 rounded-full ${
+                        key={idx}
+                        className={`w-1 h-1 rounded-full transition-colors ${
                           isSelected
-                            ? "bg-white dark:bg-zinc-900 shadow-xs"
-                            : "bg-[var(--brand-primary)]"
+                            ? "bg-[var(--accent-primary)]"
+                            : "bg-[var(--ink-faint)]/60"
                         }`}
                       />
-                    )}
-                  </div>
+                    ))
+                  ) : (
+                    <span className="w-1 h-1 rounded-full bg-transparent" />
+                  )}
                 </div>
+
+                {/* Sliding Active Underline */}
+                {isSelected && (
+                  <motion.div
+                    layoutId="activeDayRibbonUnderline"
+                    transition={TRANSITIONS.spring}
+                    className="absolute left-2 right-2 -bottom-px h-[2px] rounded-full bg-[var(--accent-primary)]"
+                  />
+                )}
               </button>
             );
           })}
         </div>
 
-        {/* Next Week Stylish Button */}
         {onNextWeek && (
           <button
             type="button"
             onClick={onNextWeek}
             title={`Next week (${nextWeekLabel})`}
             aria-label={`Next week (${nextWeekLabel})`}
-            className="w-8 h-8 sm:w-8.5 sm:h-8.5 rounded-xl flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] border border-transparent hover:border-[var(--surface-border)] transition-all cursor-pointer group active:scale-95 shrink-0 focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] outline-hidden self-center"
+            className="w-7 h-7 mb-2 rounded-lg flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] transition-colors cursor-pointer active:scale-95 shrink-0 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)]"
           >
-            <ChevronRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            <ChevronRightIcon className="w-4 h-4" />
           </button>
         )}
       </div>
 
       {/* Friday Weekend / Holiday Notice */}
       {isCurrentWeek !== false && realCurrentDayName === "Friday" && (
-        <div className="py-2.5 px-4 bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl flex items-center justify-between gap-3 text-xs shadow-2xs">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[var(--ink-secondary)] shrink-0" />
-            <span className="font-bold text-[var(--ink-primary)]">Friday · Weekly Holiday</span>
-            <span className="text-[var(--ink-muted)] hidden sm:inline">
-              — DIU has no scheduled classes on Friday. Showing Saturday routine.
+        <div className="py-2.5 px-3.5 bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl flex items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] shrink-0" />
+            <span className="font-medium text-[var(--ink-primary)]">Friday · Weekly Holiday</span>
+            <span className="text-[var(--ink-muted)] hidden sm:inline truncate">
+              — No classes on Friday. Showing Saturday routine.
             </span>
           </div>
-          <span className="text-[10px] font-semibold text-[var(--ink-secondary)] uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--surface-elevated)] border border-[var(--surface-border)]">
+          <span className="text-[11px] font-medium text-[var(--ink-muted)] shrink-0">
             Weekend
           </span>
         </div>
       )}
 
-      {/* Instant, smooth GPU-accelerated agenda view container */}
-      <AnimatePresence initial={false}>
+      {/* Schedule Rows */}
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={activeDay}
-          initial={{ opacity: 0.88, y: 4 }}
+          initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, position: "absolute", pointerEvents: "none" }}
-          transition={{ duration: 0.12, ease: "easeOut" }}
-          className="space-y-3 sm:space-y-4"
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.14, ease: "easeOut" }}
         >
           {dayItems.length === 0 ? (
-            <div className="py-16 text-center bg-[var(--surface-card)] rounded-2xl border border-[var(--surface-border)] shadow-card space-y-3 px-4">
-              <div className="w-12 h-12 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--surface-border)] flex items-center justify-center mx-auto text-[var(--ink-muted)]">
-                <ClockIcon className="w-6 h-6" />
+            <div className="py-14 text-center bg-[var(--surface-card)] rounded-xl border border-[var(--surface-border)] space-y-2 px-4">
+              <div className="w-10 h-10 rounded-xl bg-[var(--surface-elevated)] flex items-center justify-center mx-auto text-[var(--ink-muted)]">
+                <ClockIcon className="w-5 h-5" />
               </div>
-              <div>
-                <h3 className="text-base sm:text-lg font-bold font-serif text-[var(--ink-primary)]">
-                  No Classes on {activeDay}
+              <div className="space-y-0.5">
+                <h3 className="text-sm sm:text-base font-medium text-[var(--ink-primary)]">
+                  No classes on {activeDay}
                 </h3>
-                <p className="text-xs text-[var(--ink-muted)] max-w-sm mx-auto mt-1 leading-relaxed">
-                  You have no scheduled sessions on this day in your timetable.
+                <p className="text-xs text-[var(--ink-muted)] max-w-xs mx-auto leading-relaxed">
+                  You have a free day with no scheduled sessions in your routine.
                 </p>
               </div>
             </div>
           ) : (
-            <div className="space-y-3">
-              {/* Connected Route Timeline Spine: Classes and Transit Break Waypoints */}
-              <div className="pt-1">
-                {/* Current Time Indicator: Before First Class (Today Only) */}
-                {showBeforeClassesNow && nowMinutes !== null && (
-                  <div className="relative flex items-stretch gap-2.5 sm:gap-4 group">
-                    {/* Left Spine: Pulsing Current Node + Dotted Line Down to First Class */}
-                    <div className="flex flex-col items-center shrink-0 w-5 sm:w-6">
-                      <div className="mt-3.5 sm:mt-4 flex items-center justify-center shrink-0">
-                        <div
-                          title="Current Time"
-                          className="relative z-10 w-4.5 h-4.5 rounded-full bg-slate-900 dark:bg-zinc-100 flex items-center justify-center shadow-xs"
-                        >
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-900 dark:bg-zinc-100 opacity-60" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-white dark:bg-zinc-900" />
-                        </div>
-                      </div>
-                      <div className="flex-1 w-px border-l-2 border-dotted border-[var(--surface-border)] my-1.5 transition-colors group-hover:border-[var(--ink-muted)]" />
-                    </div>
+            <div className="space-y-2">
+              {/* Now Indicator: Before First Class (Today Only) */}
+              {showBeforeClassesNow && nowMinutes !== null && (
+                <div className="px-3.5 py-2 rounded-xl border border-[var(--status-live-border)] bg-[var(--status-live-surface)] flex items-center gap-2 text-xs">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-live)] animate-pulse shrink-0" />
+                  <span className="font-mono tabular-nums font-medium text-[var(--status-live)]">
+                    {formatMinutesToTime12(nowMinutes)}
+                  </span>
+                  <span className="text-[var(--ink-faint)]">·</span>
+                  <span className="text-[var(--ink-secondary)] truncate">
+                    First class starts at {formatTimeSlot12(dayItems[0].startTime)}
+                  </span>
+                </div>
+              )}
 
-                    {/* Right Content: Aligned with class cards */}
-                    <div className="flex-1 min-w-0 pb-3 sm:pb-3.5">
-                      <div className="p-3 sm:p-3.5 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-card)] shadow-2xs flex items-center justify-between gap-2 text-xs">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="font-mono font-bold text-[var(--ink-primary)] shrink-0">
-                            Now · {formatMinutesToTime12(nowMinutes)}
-                          </span>
-                          <span className="text-[var(--ink-faint)] select-none shrink-0">·</span>
-                          <span className="font-sans text-[var(--ink-muted)] truncate">
-                            First class starts at {formatTimeSlot12(dayItems[0].startTime)}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-                {timelineItems.map((timelineItem, idx) => {
-                  const isLast = idx === timelineItems.length - 1;
-
-                  // 1. Break / Transit Waypoint
-                  if (timelineItem.type === "break") {
-                    const isPastBreak = timelineItem.isPast;
-
-                    return (
-                      <div
-                        key={timelineItem.id}
-                        className="relative flex items-stretch gap-2.5 sm:gap-4 group"
-                      >
-                        {/* Left Spine: Break Node + Dotted Connector */}
-                        <div className="flex flex-col items-center shrink-0 w-5 sm:w-6">
-                          <div className="mt-2.5 flex items-center justify-center shrink-0">
-                            <div
-                              title="Break"
-                              className="relative z-10 w-5 h-5 rounded-full border border-[var(--surface-border)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--ink-muted)] shadow-2xs"
-                            >
-                              <CoffeeIcon className="w-2.5 h-2.5 text-[var(--ink-muted)]" />
-                            </div>
-                          </div>
-                          {(!isLast || showAfterClassesNow) && (
-                            <div className="flex-1 w-px border-l-2 border-dotted border-[var(--surface-border)] my-1.5 transition-colors group-hover:border-[var(--ink-muted)]" />
-                          )}
-                        </div>
-
-                        {/* Right Content: Break Card */}
-                        <div className="flex-1 min-w-0 pb-3 sm:pb-3.5">
-                          <div
-                            className={`p-2.5 sm:p-3 rounded-xl border border-dashed border-[var(--surface-border)] bg-[var(--surface-ground)]/60 transition-all ${
-                              isPastBreak ? "opacity-60" : "hover:border-[var(--brand-border)]"
-                            }`}
-                          >
-                            <div className="flex flex-col min-[420px]:flex-row min-[420px]:items-center justify-between gap-1.5">
-                              <div className="flex items-center gap-2 flex-wrap min-w-0">
-                                {timelineItem.hasCurrentTime && (
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink-primary)] animate-pulse shrink-0" />
-                                )}
-                                <span className="font-mono text-xs text-[var(--ink-secondary)]">
-                                  {formatMinutesDuration(timelineItem.durationMinutes)} Break
-                                </span>
-                              </div>
-
-                              <span className="text-xs font-mono tabular-nums text-[var(--ink-muted)] shrink-0">
-                                {formatTimeSlot12(timelineItem.startTime)} – {formatTimeSlot12(timelineItem.endTime)}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  }
-
-                  // 2. Class Group Rendering: Overlapping vs Single
-                  if (timelineItem.isOverlapping) {
-                    return (
-                      <div
-                        key={timelineItem.id}
-                        className="relative flex items-stretch gap-2.5 sm:gap-4 group"
-                      >
-                        {/* Left Spine: Overlap Station Node */}
-                        <div className="flex flex-col items-center shrink-0 w-5 sm:w-6">
-                          <div className="mt-3.5 sm:mt-4 flex items-center justify-center shrink-0">
-                            <div
-                              title="Time Slot Overlap"
-                              className="relative z-10 w-4.5 h-4.5 rounded-full border-2 border-[var(--ink-secondary)] bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--ink-secondary)] shadow-xs"
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink-secondary)]" />
-                            </div>
-                          </div>
-                          {(!isLast || showAfterClassesNow) && (
-                            <div className="flex-1 w-px border-l-2 border-dotted border-[var(--surface-border)] my-1.5 transition-colors group-hover:border-[var(--ink-muted)]" />
-                          )}
-                        </div>
-
-                        {/* Right Content: Conflict Banner + Cards */}
-                        <div className="flex-1 min-w-0 pb-3 sm:pb-3.5 space-y-2.5">
-                          <div className="px-3 py-1.5 rounded-xl bg-[var(--surface-elevated)] border border-dashed border-[var(--surface-border)] text-xs text-[var(--ink-secondary)] flex items-center justify-between gap-2 font-mono">
-                            <div className="flex items-center gap-1.5 font-bold">
-                              <AlertCircleIcon className="w-3.5 h-3.5 shrink-0" />
-                              <span>
-                                Time Slot Overlap: {formatTimeSlot12(formatMinutesToTime(timelineItem.startMinutes))} – {formatTimeSlot12(formatMinutesToTime(timelineItem.endMinutes))}
-                              </span>
-                            </div>
-                            <span className="text-[10px] uppercase tracking-wider font-semibold opacity-90 hidden sm:inline">
-                              Tap a card to inspect
-                            </span>
-                          </div>
-
-                          <div
-                            className={`grid grid-cols-1 ${
-                              timelineItem.classes.length > 2 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"
-                            } gap-2.5 items-stretch`}
-                          >
-                            {timelineItem.classes.map((cls) => {
-                              const classItem = cls.item;
-                              const isRetake = classItem.isRetake;
-                              const isPastClass = cls.isPast;
-
-                              return (
-                                <div
-                                  key={classItem.id}
-                                  role="button"
-                                  tabIndex={0}
-                                  onClick={() => onSelectClass(classItem)}
-                                  onKeyDown={(e) => {
-                                    if (e.key === "Enter" || e.key === " ") {
-                                      e.preventDefault();
-                                      onSelectClass(classItem);
-                                    }
-                                  }}
-                                  className={`relative w-full bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl p-3 sm:p-3.5 cursor-pointer transition-all duration-150 shadow-2xs hover:shadow-card hover:border-[var(--brand-border)] active:scale-[0.99] group overflow-hidden ${
-                                    isPastClass ? "opacity-75" : ""
-                                  }`}
-                                >
-                                  {/* Header: Course Code, Badges, Teacher */}
-                                  <div className="flex items-start justify-between gap-2">
-                                    <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-                                      <h3 className="font-mono text-base font-bold tracking-tight text-[var(--ink-primary)]">
-                                        {classItem.courseCode}
-                                      </h3>
-                                      <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] border border-[var(--surface-border-subtle)] text-[var(--ink-secondary)]">
-                                        {formatBatchSectionBadge(classItem)}
-                                      </span>
-                                      {isRetake && (
-                                        <span className="text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]">
-                                          RETAKE
-                                        </span>
-                                      )}
-                                      {classItem.isCustom && (
-                                        <span className="text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]">
-                                          CUSTOM
-                                        </span>
-                                      )}
-                                      <span className="text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]">
-                                        CONFLICT
-                                      </span>
-                                    </div>
-
-                                    {classItem.instructor && classItem.instructor !== "-" && (
-                                      <div
-                                        role="button"
-                                        tabIndex={0}
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                        }}
-                                        onKeyDown={(e) => {
-                                          if (e.key === "Enter" || e.key === " ") {
-                                            e.stopPropagation();
-                                          }
-                                        }}
-                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] border border-[var(--surface-border-subtle)] hover:bg-[var(--surface-card)] hover:border-[var(--brand-border)] text-xs font-mono font-semibold text-[var(--ink-secondary)] max-w-[120px] sm:max-w-[160px] min-w-0 shrink cursor-pointer active:scale-95 transition-all select-none"
-                                        title={`Faculty: ${classItem.instructor} (Profile coming soon)`}
-                                      >
-                                        <UserIcon className="w-3 h-3 text-[var(--ink-muted)] shrink-0" />
-                                        <span className="truncate">{classItem.instructor}</span>
-                                      </div>
-                                    )}
-                                  </div>
-
-                                  {/* Footer: Room + Time */}
-                                  <div className="flex items-center justify-between gap-2 pt-2 mt-2 border-t border-[var(--surface-border-subtle)] flex-wrap text-xs font-mono">
-                                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--surface-elevated)] border border-[var(--surface-border)] font-bold text-[var(--ink-primary)] shadow-2xs">
-                                      <MapPinIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
-                                      <span>{classItem.room || "Room TBA"}</span>
-                                    </div>
-
-                                    <div className="flex items-center gap-1.5 text-[var(--ink-secondary)] tabular-nums font-medium">
-                                      <ClockIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
-                                      <span>{formatTimeSlot12(classItem.startTime)} – {formatTimeSlot12(classItem.endTime)}</span>
-                                    </div>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  }
-
-                  // 3. Single Class Route Stop
-                  const cls = timelineItem.classes[0];
-                  const classItem = cls.item;
-                  const isRetake = classItem.isRetake;
-                  const isCurrent = cls.isCurrent;
-                  const isPastClass = cls.isPast;
-
+              {/* Scheduled Classes & Quiet Inline Transit Breaks */}
+              {timelineItems.map((timelineItem) => {
+                // 1. Quiet Inline Break & Campus Transit Connector
+                if (timelineItem.type === "break") {
                   return (
                     <div
                       key={timelineItem.id}
-                      className="relative flex items-stretch gap-2.5 sm:gap-4 group"
+                      className={`flex items-center gap-2.5 pl-5 sm:pl-[46px] py-1 text-xs select-none ${
+                        timelineItem.isPast ? "opacity-55" : ""
+                      }`}
                     >
-                      {/* Left Spine: Station Node + Dotted Track Connector */}
-                      <div className="flex flex-col items-center shrink-0 w-5 sm:w-6">
-                        <div className="mt-3.5 sm:mt-4 flex items-center justify-center shrink-0">
-                          {isCurrent ? (
-                            <div
-                              title="Live Now"
-                              className="relative z-10 w-4.5 h-4.5 rounded-full bg-slate-900 dark:bg-zinc-100 flex items-center justify-center shadow-xs"
-                            >
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-900 dark:bg-zinc-100 opacity-60" />
-                              <span className="w-1.5 h-1.5 rounded-full bg-white dark:bg-zinc-900" />
-                            </div>
-                          ) : cls.isNext ? (
-                            <div
-                              title="Up Next"
-                              className="relative z-10 w-4.5 h-4.5 rounded-full border-2 border-slate-900 dark:border-zinc-100 bg-[var(--surface-card)] flex items-center justify-center shadow-xs"
-                            >
-                              <span className="w-1.5 h-1.5 rounded-full bg-slate-900 dark:bg-zinc-100" />
-                            </div>
-                          ) : isPastClass ? (
-                            <div
-                              title="Completed Stop"
-                              className="relative z-10 w-3.5 h-3.5 rounded-full border border-[var(--surface-border)] bg-[var(--surface-elevated)] flex items-center justify-center"
-                            >
-                              <div className="w-1 h-1 rounded-full bg-[var(--ink-faint)]" />
-                            </div>
-                          ) : (
-                            <div
-                              title="Scheduled Stop"
-                              className="relative z-10 w-3.5 h-3.5 rounded-full border-2 border-[var(--surface-border)] bg-[var(--surface-card)] group-hover:border-[var(--ink-secondary)] transition-colors"
-                            />
-                          )}
-                        </div>
-                        {(!isLast || showAfterClassesNow) && (
-                          <div className="flex-1 w-px border-l-2 border-dotted border-[var(--surface-border)] my-1.5 transition-colors group-hover:border-[var(--ink-muted)]" />
+                      <div
+                        className={`h-5 w-px border-l border-dashed shrink-0 ${
+                          timelineItem.hasCurrentTime
+                            ? "border-[var(--status-live)]"
+                            : "border-[var(--brand-border)]"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <div className="flex items-center gap-1.5 flex-wrap text-[11.5px] text-[var(--ink-muted)] min-w-0">
+                        {timelineItem.hasCurrentTime && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-live)] animate-pulse shrink-0" />
                         )}
-                      </div>
-
-                      {/* Right: The Route Stop Card (NO harsh left border!) */}
-                      <div className="flex-1 min-w-0 pb-3 sm:pb-3.5">
-                        <div
-                          id={timelineItem.id}
-                          role="button"
-                          tabIndex={0}
-                          onClick={() => onSelectClass(classItem)}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
-                              onSelectClass(classItem);
-                            }
-                          }}
-                          className={`relative w-full bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl p-3 sm:p-4.5 cursor-pointer transition-all duration-150 shadow-2xs hover:shadow-card hover:border-[var(--brand-border)] active:scale-[0.99] group overflow-hidden ${
-                            isPastClass ? "opacity-75" : ""
-                          }`}
-                        >
-                          {/* Dedicated Mobile Card Layout */}
-                          <div className="block sm:hidden space-y-2.5">
-                            {/* Row 1: Course Code, Badges, Instructor, Chevron */}
-                            <div className="flex items-start justify-between gap-2">
-                              <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-                                <h3 className="font-mono text-base font-bold tracking-tight text-[var(--ink-primary)]">
-                                  {classItem.courseCode}
-                                </h3>
-                                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] border border-[var(--surface-border-subtle)] text-[var(--ink-secondary)]">
-                                  {formatBatchSectionBadge(classItem)}
-                                </span>
-                                {isRetake && (
-                                  <span className="text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]">
-                                    RETAKE
-                                  </span>
-                                )}
-                                {classItem.isCustom && (
-                                  <span className="text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]">
-                                    CUSTOM
-                                  </span>
-                                )}
-                                {!isCurrent && cls.isNext && (
-                                  <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[var(--surface-elevated)] text-[var(--ink-primary)] border border-[var(--surface-border)]">
-                                    UP NEXT
-                                  </span>
-                                )}
-                              </div>
-
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                {classItem.instructor && classItem.instructor !== "-" && (
-                                  <div
-                                    role="button"
-                                    tabIndex={0}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                    }}
-                                    onKeyDown={(e) => {
-                                      if (e.key === "Enter" || e.key === " ") {
-                                        e.stopPropagation();
-                                      }
-                                    }}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] border border-[var(--surface-border-subtle)] hover:bg-[var(--surface-card)] hover:border-[var(--brand-border)] text-xs font-mono font-semibold text-[var(--ink-secondary)] max-w-[120px] sm:max-w-[160px] min-w-0 shrink cursor-pointer active:scale-95 transition-all select-none"
-                                    title={`Faculty: ${classItem.instructor} (Profile coming soon)`}
-                                  >
-                                    <UserIcon className="w-3 h-3 text-[var(--ink-muted)] shrink-0" />
-                                    <span className="truncate">{classItem.instructor}</span>
-                                  </div>
-                                )}
-                                <ChevronRightIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] group-hover:translate-x-0.5 transition-all" />
-                              </div>
-                            </div>
-
-                            {/* Row 2: Location Waypoint & Time Meta */}
-                            <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--surface-border-subtle)] flex-wrap text-xs font-mono">
-                              {/* High-Glance Room Pill */}
-                              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--surface-elevated)] border border-[var(--surface-border)] font-bold text-[var(--ink-primary)] shadow-2xs">
-                                <MapPinIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
-                                <span>{classItem.room || "Room TBA"}</span>
-                              </div>
-
-                              {/* Time & Duration */}
-                              <div className="flex items-center gap-1.5 text-[var(--ink-secondary)] tabular-nums font-medium">
-                                <ClockIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
-                                <span>
-                                  {formatTimeSlot12(classItem.startTime)} – {formatTimeSlot12(classItem.endTime)}
-                                </span>
-                                <span className="text-[var(--ink-faint)]">·</span>
-                                <span className="text-[var(--ink-muted)] text-[11px]">
-                                  {getSessionDuration(classItem.startTime, classItem.endTime)}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Dedicated Desktop Card Layout (3-Column Horizontal Flow) */}
-                          <div className="hidden sm:flex sm:items-center justify-between gap-6">
-                            {/* Column 1: Time & Room */}
-                            <div className="sm:w-60 shrink-0 space-y-1.5">
-                              <div className="flex items-center gap-2">
-                                <ClockIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
-                                <span className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--ink-primary)]">
-                                  {formatTimeSlot12(classItem.startTime)} – {formatTimeSlot12(classItem.endTime)}
-                                </span>
-                                {!isCurrent && cls.isNext && (
-                                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[var(--surface-elevated)] text-[var(--ink-primary)] border border-[var(--surface-border)]">
-                                    UP NEXT
-                                  </span>
-                                )}
-                              </div>
-
-                              <div className="flex items-center gap-2 text-xs font-mono">
-                                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] border border-[var(--surface-border)] font-bold text-[var(--ink-primary)]">
-                                  <MapPinIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
-                                  <span>{classItem.room || "Room TBA"}</span>
-                                </div>
-                                <span className="text-[var(--ink-faint)]">·</span>
-                                <span className="text-[var(--ink-muted)]">
-                                  {getSessionDuration(classItem.startTime, classItem.endTime)}
-                                </span>
-                              </div>
-                            </div>
-
-                            {/* Inset Divider (Desktop Only) */}
-                            <div className="hidden sm:block w-px self-stretch my-0.5 shrink-0 bg-[var(--surface-border-subtle)]" />
-
-                            {/* Column 2 (Desktop): Course Code & Name Hierarchy */}
-                            <div className="hidden sm:block flex-1 min-w-0 space-y-1">
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <h3 className="font-mono text-base font-bold tracking-tight text-[var(--ink-primary)]">
-                                  {classItem.courseCode}
-                                </h3>
-                                <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] border border-[var(--surface-border-subtle)] text-[var(--ink-secondary)]">
-                                  {formatBatchSectionBadge(classItem)}
-                                </span>
-                                {isRetake && (
-                                  <span className="text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]">
-                                    RETAKE
-                                  </span>
-                                )}
-                                {classItem.isCustom && (
-                                  <span className="text-[10px] font-mono font-bold tracking-wider px-1.5 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]">
-                                    CUSTOM
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-
-                            {/* Column 3 (Desktop): Teacher Badge & Action */}
-                            <div className="hidden sm:flex items-center justify-end gap-3 shrink-0 self-center">
-                              {classItem.instructor && classItem.instructor !== "-" && (
-                                <div
-                                  role="button"
-                                  tabIndex={0}
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                  }}
-                                  onKeyDown={(e) => {
-                                    if (e.key === "Enter" || e.key === " ") {
-                                      e.stopPropagation();
-                                    }
-                                  }}
-                                  className="inline-flex items-center gap-1.5 max-w-[140px] sm:max-w-[180px] min-w-0 shrink px-3 py-1.5 rounded-xl border border-[var(--surface-border-subtle)] bg-[var(--surface-elevated)] hover:bg-[var(--surface-card)] hover:border-[var(--brand-border)] text-xs font-mono font-semibold text-[var(--ink-primary)] shadow-2xs cursor-pointer active:scale-95 transition-all select-none"
-                                  title={`Faculty: ${classItem.instructor} (Profile coming soon)`}
-                                >
-                                  <UserIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
-                                  <span className="truncate">{classItem.instructor}</span>
-                                </div>
-                              )}
-                              <div className="text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] transition-transform group-hover:translate-x-0.5">
-                                <ChevronRightIcon className="w-4 h-4" />
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                        <span className="font-medium text-[var(--ink-secondary)]">
+                          {formatMinutesDuration(timelineItem.durationMinutes)} break
+                        </span>
+                        <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums text-[11px]">
+                          {formatTimeSlot12(timelineItem.startTime)} –{" "}
+                          {formatTimeSlot12(timelineItem.endTime)}
+                        </span>
+                        {timelineItem.transitHint && (
+                          <>
+                            <span
+                              className="hidden sm:inline text-[var(--ink-faint)]"
+                              aria-hidden="true"
+                            >
+                              ·
+                            </span>
+                            <span className="hidden sm:inline text-[var(--ink-muted)] truncate">
+                              {timelineItem.transitHint}
+                            </span>
+                          </>
+                        )}
                       </div>
                     </div>
                   );
-                })}
+                }
 
-                {/* Current Time Indicator: After Last Class (Today Only) */}
-                {showAfterClassesNow && nowMinutes !== null && (
-                  <div className="relative flex items-stretch gap-2.5 sm:gap-4 group">
-                    {/* Left Spine: Terminal Stop Node */}
-                    <div className="flex flex-col items-center shrink-0 w-5 sm:w-6">
-                      <div className="mt-3.5 sm:mt-4 flex items-center justify-center shrink-0">
-                        <div
-                          title="All classes finished"
-                          className="relative z-10 w-3.5 h-3.5 rounded-full border border-[var(--surface-border)] bg-[var(--surface-elevated)] flex items-center justify-center shadow-2xs"
-                        >
-                          <div className="w-1.5 h-1.5 rounded-full bg-[var(--ink-secondary)]" />
-                        </div>
-                      </div>
-                    </div>
+                // 2. Overlapping Classes Group
+                if (timelineItem.isOverlapping) {
+                  const startStr = formatMinutesToTime(timelineItem.startMinutes);
+                  const endStr = formatMinutesToTime(timelineItem.endMinutes);
 
-                    {/* Right Content: Perfectly aligned with class cards */}
-                    <div className="flex-1 min-w-0 pb-3 sm:pb-3.5">
-                      <div className="p-3 sm:p-3.5 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-card)] shadow-2xs flex items-center justify-between gap-2 text-xs">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="w-2 h-2 rounded-full bg-[var(--ink-secondary)] shrink-0" />
-                          <span className="font-mono font-bold text-[var(--ink-primary)] shrink-0">
-                            Now · {formatMinutesToTime12(nowMinutes)}
-                          </span>
-                          <span className="text-[var(--ink-faint)] select-none shrink-0">·</span>
-                          <span className="font-sans text-[var(--ink-muted)] truncate">
-                            All classes finished for today
+                  return (
+                    <div key={timelineItem.id} className="space-y-1.5 pt-0.5">
+                      <div className="px-3.5 py-1.5 rounded-lg bg-[var(--status-conflict-surface)] border border-[var(--status-conflict-border)] text-xs text-[var(--status-conflict)] flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5 font-medium min-w-0">
+                          <AlertCircleIcon className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">
+                            Time overlap · {formatTimeSlot12(startStr)} –{" "}
+                            {formatTimeSlot12(endStr)}
                           </span>
                         </div>
+                        <span className="text-[11px] opacity-80 hidden sm:inline shrink-0">
+                          Tap a class to edit
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        {timelineItem.classes.map((cls) => (
+                          <AgendaClassRow
+                            key={cls.item.id}
+                            cls={cls}
+                            onSelectClass={onSelectClass}
+                            isConflictCard
+                          />
+                        ))}
                       </div>
                     </div>
+                  );
+                }
+
+                // 3. Single Class Split-Column Row
+                const cls = timelineItem.classes[0];
+                return (
+                  <div key={timelineItem.id} id={timelineItem.id}>
+                    <AgendaClassRow cls={cls} onSelectClass={onSelectClass} />
                   </div>
-                )}
-              </div>
+                );
+              })}
+
+              {/* Now Indicator: After Last Class (Today Only) */}
+              {showAfterClassesNow && nowMinutes !== null && (
+                <div className="flex items-center gap-2 pl-5 sm:pl-[46px] pt-1.5 text-xs text-[var(--ink-muted)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink-faint)] shrink-0" />
+                  <span className="font-mono tabular-nums text-[11px]">
+                    {formatMinutesToTime12(nowMinutes)}
+                  </span>
+                  <span className="text-[var(--ink-faint)]">·</span>
+                  <span>All classes finished for today</span>
+                </div>
+              )}
             </div>
           )}
         </motion.div>

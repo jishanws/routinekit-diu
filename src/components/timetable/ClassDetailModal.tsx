@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
+import React, { useState, useEffect, useMemo } from "react";
 import { ScheduleItem, DayOfWeek, ClassCustomOverride, CustomClassMeeting } from "@/types/routine";
 import { formatBatchSectionBadge } from "@/lib/routine/schedule";
+import { getCourseTitle } from "@/lib/routine/courseCatalog";
 import { ACADEMIC_DAYS, sortClassesByDayAndTime, formatTimeSlot12, parseTimeInput } from "@/lib/routine/calendarLayout";
+import ResponsiveSheet from "@/components/ui/ResponsiveSheet";
 import {
   XIcon,
   SlidersIcon,
@@ -14,8 +15,6 @@ import {
   TrashIcon,
   ChevronDownIcon,
 } from "@/components/ui/Icons";
-
-const emptySubscribe = () => () => {};
 
 interface ClassDetailModalProps {
   item: ScheduleItem | null;
@@ -38,7 +37,6 @@ export default function ClassDetailModal({
   onSaveCourseSchedule,
   onResetCourseSchedule,
 }: ClassDetailModalProps) {
-  const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [isEditing, setIsEditing] = useState(false);
   const [meetings, setMeetings] = useState<CustomClassMeeting[]>([]);
 
@@ -183,7 +181,7 @@ export default function ClassDetailModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [item, isEditing, onClose]);
 
-  if (!isClient || !item) return null;
+  if (!item) return null;
 
   const updateMeeting = (idx: number, updates: Partial<CustomClassMeeting>) => {
     setMeetings((prev) =>
@@ -265,41 +263,51 @@ export default function ClassDetailModal({
     }
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm sm:backdrop-blur-xs overscroll-contain transition-opacity">
-      <div className="bg-[var(--surface-card)] border-t sm:border border-[var(--surface-border)] rounded-t-[28px] sm:rounded-2xl w-full max-w-xl shadow-2xl flex flex-col max-h-[92dvh] sm:max-h-[88vh] overflow-hidden animate-in fade-in slide-in-from-bottom sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-250">
-        {/* Mobile Tactile Drag Handle */}
-        <div className="sm:hidden pt-3 pb-1 flex justify-center shrink-0 cursor-grab">
-          <div className="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full" />
-        </div>
-
-        {/* Modal Header */}
+  return (
+    <ResponsiveSheet
+      open={Boolean(item)}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+      title={item.courseCode}
+      maxWidthClass="max-w-xl"
+      mobileHeightClass="max-h-[92dvh]"
+    >
+      {/* Modal Header */}
         <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[var(--surface-border)] flex items-center justify-between gap-3 shrink-0 bg-[var(--surface-card)]">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl sm:text-2xl font-mono font-bold text-[var(--ink-primary)] tracking-tight">
-                {item.courseCode}
-              </h2>
-              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]">
-                {formatBatchSectionBadge(item)}
-              </span>
-              {isCustomCourse && (
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-[var(--surface-elevated)] text-[var(--brand-primary)] border border-[var(--surface-border)]">
-                  Custom
-                </span>
-              )}
-            </div>
-            {item.courseTitle && (
-              <p className="text-xs text-[var(--ink-secondary)] truncate mt-0.5">
-                {item.courseTitle}
-              </p>
-            )}
+            {(() => {
+              const resolvedTitle =
+                (item.courseTitle || "").trim() || getCourseTitle(item.courseCode);
+              return (
+                <>
+                  <h2 className="text-base sm:text-lg font-sans font-semibold text-[var(--ink-primary)] tracking-tight leading-snug">
+                    {resolvedTitle || item.courseCode}
+                  </h2>
+                  <div className="flex items-center gap-2 flex-wrap mt-1">
+                    {resolvedTitle && (
+                      <span className="text-xs font-mono font-medium text-[var(--ink-secondary)]">
+                        {item.courseCode}
+                      </span>
+                    )}
+                    <span className="text-xs font-sans font-medium px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]">
+                      {formatBatchSectionBadge(item)}
+                    </span>
+                    {isCustomCourse && (
+                      <span className="px-2 py-0.5 rounded-full text-[10.5px] font-sans font-medium bg-[var(--status-custom-surface)] text-[var(--status-custom)] border border-[var(--status-custom-border)]">
+                        Edited
+                      </span>
+                    )}
+                  </div>
+                </>
+              );
+            })()}
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[var(--surface-elevated)] border border-[var(--surface-border)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-ground)] transition-all cursor-pointer active:scale-95 shrink-0 shadow-2xs"
+            className="w-8 h-8 rounded-xl hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer active:scale-95 shrink-0"
             aria-label="Close"
           >
             <XIcon className="w-4 h-4" />
@@ -316,8 +324,8 @@ export default function ClassDetailModal({
           )}
 
           {hasConflict && (
-            <div className="px-3.5 py-2.5 bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-xl text-xs text-[var(--ink-secondary)] flex items-center gap-2.5 shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink-muted)] shrink-0" />
+            <div className="px-3.5 py-2.5 bg-[var(--status-conflict-surface)] border border-[var(--status-conflict-border)] rounded-xl text-xs text-[var(--status-conflict)] flex items-center gap-2.5 shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-conflict)] shrink-0" />
               <span className="font-medium text-[var(--ink-primary)]">
                 Time slot overlap detected with another scheduled course.
               </span>
@@ -335,8 +343,8 @@ export default function ClassDetailModal({
             /* View Mode: All weekly sessions for this course */
             <div className="space-y-2.5">
               <div className="flex items-center justify-between px-0.5">
-                <span className="text-[11px] font-mono font-semibold text-[var(--ink-muted)] uppercase tracking-wider">
-                  Weekly Schedule ({courseMeetings.length})
+                <span className="text-xs font-sans font-medium text-[var(--ink-muted)]">
+                  Weekly sessions ({courseMeetings.length})
                 </span>
               </div>
 
@@ -345,43 +353,29 @@ export default function ClassDetailModal({
                   return (
                     <div
                       key={session.id || index}
-                      className="p-3 sm:p-3.5 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] transition-all"
+                      className="px-3.5 py-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-ground)]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 text-xs"
                     >
-                      <div className="flex items-center gap-1.5 font-mono text-xs mb-2">
-                        <span className="font-bold text-[var(--ink-primary)]">
-                          Session {index + 1}
-                        </span>
-                        <span className="text-[var(--ink-muted)]">·</span>
-                        <span className="font-semibold text-[var(--ink-primary)]">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="font-sans font-medium text-[var(--ink-primary)] w-20 shrink-0">
                           {session.day}
+                        </span>
+                        <span className="font-mono tabular-nums text-[var(--ink-secondary)] whitespace-nowrap">
+                          {formatTimeSlot12(session.startTime)} – {formatTimeSlot12(session.endTime)}
                         </span>
                       </div>
 
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 text-xs font-mono bg-[var(--surface-ground)]/60 rounded-lg p-2.5 sm:p-3 border border-[var(--surface-border-subtle)]">
-                        <div className="min-w-0 shrink-0">
-                          <span className="block text-[10px] text-[var(--ink-muted)] uppercase font-semibold">Time</span>
-                          <span className="font-semibold text-[var(--ink-primary)] tabular-nums text-xs whitespace-nowrap block mt-0.5">
-                            {formatTimeSlot12(session.startTime)} – {formatTimeSlot12(session.endTime)}
-                          </span>
-                        </div>
-
-                        <div className="hidden sm:block w-px h-6 bg-[var(--surface-border)] shrink-0" />
-
-                        <div className="flex items-center gap-6 sm:gap-8 shrink-0">
-                          <div className="min-w-0">
-                            <span className="block text-[10px] text-[var(--ink-muted)] uppercase font-semibold">Room</span>
-                            <span className="font-semibold text-[var(--ink-primary)] text-xs whitespace-nowrap block mt-0.5">
-                              {session.room || "TBA"}
+                      <div className="flex items-center gap-3 text-[var(--ink-muted)] shrink-0">
+                        <span className="font-mono font-medium text-[var(--ink-primary)]">
+                          {session.room || "TBA"}
+                        </span>
+                        {session.instructor && session.instructor !== "-" && (
+                          <>
+                            <span className="text-[var(--ink-faint)]">·</span>
+                            <span className="font-sans text-[var(--ink-secondary)]">
+                              {session.instructor}
                             </span>
-                          </div>
-
-                          <div className="min-w-0">
-                            <span className="block text-[10px] text-[var(--ink-muted)] uppercase font-semibold">Faculty</span>
-                            <span className="font-semibold text-[var(--ink-primary)] text-xs whitespace-nowrap block mt-0.5">
-                              {session.instructor || "TBA"}
-                            </span>
-                          </div>
-                        </div>
+                          </>
+                        )}
                       </div>
                     </div>
                   );
@@ -425,15 +419,15 @@ export default function ClassDetailModal({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                         <div>
                           <div className="flex items-center justify-between mb-1 min-h-[16px]">
-                            <label className="block text-[10.5px] font-mono font-semibold text-[var(--ink-muted)] uppercase tracking-wider">
-                              Day of Week
+                            <label className="block text-[11px] font-sans font-medium text-[var(--ink-muted)]">
+                              Day
                             </label>
                           </div>
                           <div className="relative">
                             <select
                               value={meeting.day}
                               onChange={(e) => updateMeeting(index, { day: e.target.value as DayOfWeek })}
-                              className="w-full h-8.5 sm:h-9 pl-3 pr-8 bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl text-xs font-mono font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)]/20 cursor-pointer appearance-none shadow-2xs transition-colors"
+                              className="w-full h-10 sm:h-9 pl-3 pr-8 bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl text-base sm:text-xs font-mono font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--brand-focus-ring)] cursor-pointer appearance-none transition-colors"
                             >
                               {ACADEMIC_DAYS.map((d) => (
                                 <option key={d} value={d}>
@@ -447,11 +441,11 @@ export default function ClassDetailModal({
 
                         <div>
                           <div className="flex items-center justify-between mb-1 min-h-[16px]">
-                            <label className="block text-[10.5px] font-mono font-semibold text-[var(--ink-muted)] uppercase tracking-wider whitespace-nowrap">
+                            <label className="block text-[11px] font-sans font-medium text-[var(--ink-muted)] whitespace-nowrap">
                               Time
                             </label>
                             {sessionValidation?.hasError && (
-                              <span className="text-[10px] font-mono text-zinc-400 dark:text-zinc-400 font-medium tracking-tight truncate">
+                              <span className="text-[10.5px] font-sans text-[var(--status-conflict)] font-medium truncate">
                                 {sessionValidation.shortError}
                               </span>
                             )}
@@ -469,9 +463,9 @@ export default function ClassDetailModal({
                               }}
                               placeholder="08:30 AM"
                               aria-label="Start Time"
-                              className={`flex-1 min-w-0 h-8.5 sm:h-9 px-2.5 bg-[var(--surface-card)] border rounded-xl text-xs font-mono font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--brand-primary)] tabular-nums shadow-2xs transition-colors text-center placeholder:text-[var(--ink-faint)] ${
+                              className={`flex-1 min-w-0 h-10 sm:h-9 px-2.5 bg-[var(--surface-card)] border rounded-xl text-base sm:text-xs font-mono font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--accent-primary)] tabular-nums transition-colors text-center placeholder:text-[var(--ink-faint)] ${
                                 sessionValidation?.hasError && (sessionValidation.errorField === "start" || sessionValidation.errorField === "range")
-                                  ? "border-zinc-400 dark:border-zinc-400"
+                                  ? "border-[var(--status-conflict)]"
                                   : "border-[var(--surface-border)]"
                               }`}
                             />
@@ -490,9 +484,9 @@ export default function ClassDetailModal({
                               }}
                               placeholder="11:30 AM"
                               aria-label="End Time"
-                              className={`flex-1 min-w-0 h-8.5 sm:h-9 px-2.5 bg-[var(--surface-card)] border rounded-xl text-xs font-mono font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--brand-primary)] tabular-nums shadow-2xs transition-colors text-center placeholder:text-[var(--ink-faint)] ${
+                              className={`flex-1 min-w-0 h-10 sm:h-9 px-2.5 bg-[var(--surface-card)] border rounded-xl text-base sm:text-xs font-mono font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--accent-primary)] tabular-nums transition-colors text-center placeholder:text-[var(--ink-faint)] ${
                                 sessionValidation?.hasError && (sessionValidation.errorField === "end" || sessionValidation.errorField === "range")
-                                  ? "border-zinc-400 dark:border-zinc-400"
+                                  ? "border-[var(--status-conflict)]"
                                   : "border-[var(--surface-border)]"
                               }`}
                             />
@@ -503,7 +497,7 @@ export default function ClassDetailModal({
                       {/* Row 2: Room & Faculty */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                         <div>
-                          <label className="block text-[10.5px] font-mono font-semibold text-[var(--ink-muted)] uppercase tracking-wider mb-1">
+                          <label className="block text-[11px] font-sans font-medium text-[var(--ink-muted)] mb-1">
                             Room
                           </label>
                           <input
@@ -517,13 +511,13 @@ export default function ClassDetailModal({
                               }
                             }}
                             placeholder="KT-501"
-                            className="w-full h-8.5 sm:h-9 px-3 bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl text-xs font-mono font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)]/20 shadow-2xs transition-colors placeholder:text-[var(--ink-faint)]"
+                            className="w-full h-10 sm:h-9 px-3 bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl text-base sm:text-xs font-mono font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--brand-focus-ring)] transition-colors placeholder:text-[var(--ink-faint)]"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-[10.5px] font-mono font-semibold text-[var(--ink-muted)] uppercase tracking-wider mb-1">
-                            Faculty Initial
+                          <label className="block text-[11px] font-sans font-medium text-[var(--ink-muted)] mb-1">
+                            Faculty initial
                           </label>
                           <input
                             type="text"
@@ -536,7 +530,7 @@ export default function ClassDetailModal({
                               }
                             }}
                             placeholder="MAM"
-                            className="w-full h-8.5 sm:h-9 px-3 bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl text-xs font-mono font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--brand-primary)] focus:ring-1 focus:ring-[var(--brand-primary)]/20 shadow-2xs transition-colors placeholder:text-[var(--ink-faint)]"
+                            className="w-full h-10 sm:h-9 px-3 bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl text-base sm:text-xs font-mono font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--accent-primary)] focus:ring-1 focus:ring-[var(--brand-focus-ring)] transition-colors placeholder:text-[var(--ink-faint)]"
                           />
                         </div>
                       </div>
@@ -591,7 +585,7 @@ export default function ClassDetailModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900 bg-slate-900 hover:bg-slate-800 dark:bg-zinc-100 dark:hover:bg-white rounded-xl transition-all cursor-pointer shadow-xs active:scale-95"
+                  className="px-4 py-2 text-xs font-medium text-white bg-[var(--accent-primary)] hover:bg-[var(--brand-accent-hover)] rounded-xl transition-colors cursor-pointer active:scale-95"
                 >
                   Done
                 </button>
@@ -601,7 +595,7 @@ export default function ClassDetailModal({
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}
-                  className="px-4 py-2 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-xl transition-all cursor-pointer shadow-2xs active:scale-95"
+                  className="px-4 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-xl transition-colors cursor-pointer active:scale-95"
                 >
                   Cancel
                 </button>
@@ -617,10 +611,10 @@ export default function ClassDetailModal({
                     handleSave();
                   }}
                   onClick={handleSave}
-                  className={`px-4 py-2 text-xs font-semibold rounded-xl transition-all flex items-center gap-1.5 shadow-md select-none ${
+                  className={`px-4 py-2 text-xs font-medium rounded-xl transition-colors flex items-center gap-1.5 select-none ${
                     hasAnyTimeError
-                      ? "text-zinc-400 dark:text-zinc-500 bg-zinc-200 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 cursor-not-allowed opacity-60"
-                      : "text-white dark:text-zinc-900 bg-slate-900 hover:bg-slate-800 dark:bg-zinc-100 dark:hover:bg-white active:scale-95 cursor-pointer"
+                      ? "text-[var(--ink-faint)] bg-[var(--surface-elevated)] border border-[var(--surface-border)] cursor-not-allowed opacity-60"
+                      : "text-white bg-[var(--accent-primary)] hover:bg-[var(--brand-accent-hover)] active:scale-95 cursor-pointer"
                   }`}
                   title={hasAnyTimeError ? "Fix invalid time inputs to save" : "Save course changes (Enter)"}
                 >
@@ -631,8 +625,6 @@ export default function ClassDetailModal({
             )}
           </div>
         </div>
-      </div>
-    </div>,
-    document.body
+    </ResponsiveSheet>
   );
 }

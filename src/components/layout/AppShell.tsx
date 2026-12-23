@@ -50,32 +50,32 @@ export default function AppShell({
 
   return (
     <div className="min-h-screen bg-[var(--surface-page)] text-[var(--ink-primary)] transition-colors flex flex-col font-sans relative">
-      {/* 58px Floating Command Masthead */}
-      <header className="sticky top-0 z-40 h-[58px] border-b border-[var(--surface-border)] bg-[var(--surface-card)]/90 backdrop-blur-md shadow-2xs flex items-center pt-safe transform-gpu">
+      {/* 52px Mobile / 56px Desktop Clean Masthead */}
+      <header className="sticky top-0 z-40 h-[52px] sm:h-[56px] border-b border-[var(--surface-border)] bg-[var(--surface-card)]/90 backdrop-blur-md flex items-center pt-safe transform-gpu">
         <div className="max-w-4xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
           
           {/* 1. Left Brand */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <div className="transition-transform active:scale-95 hover:scale-105 shrink-0">
-              <RoutineKitMark className="w-8 h-8 drop-shadow-2xs" />
+              <RoutineKitMark className="w-7 h-7 sm:w-7.5 sm:h-7.5" />
             </div>
             
-            <span className="font-serif font-bold text-base sm:text-lg text-[var(--ink-primary)] tracking-tight">
+            <span className="font-sans font-semibold text-[15px] sm:text-base text-[var(--ink-primary)] tracking-tight">
               RoutineKit
             </span>
           </div>
 
-          {/* 2. Right Action Capsule */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          {/* 2. Right Action Bar: Refined Setup Pill + Clean Ghost Controls */}
+          <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
             {/* Manage Routine Button */}
             <button
               type="button"
               onClick={onOpenSetup}
               title="Configure Batch & Courses"
               aria-label="Configure Batch & Courses"
-              className="h-8.5 sm:h-9 px-2 sm:px-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)] text-xs font-semibold transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center justify-center gap-1.5 shrink-0"
+              className="h-8 px-2.5 sm:px-3 mr-1 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)]/80 hover:bg-[var(--surface-muted)]/80 hover:border-[var(--brand-border)] text-[var(--ink-primary)] text-xs font-medium transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-1.5 shrink-0 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)]"
             >
-              <SlidersIcon className="w-3.5 h-3.5 text-[var(--brand-primary)] shrink-0" />
+              <SlidersIcon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
               <span className="hidden sm:inline">Setup</span>
             </button>
 
@@ -85,7 +85,7 @@ export default function AppShell({
               onClick={onOpenShare}
               title="Share Timetable"
               aria-label="Share Timetable"
-              className="h-8.5 sm:h-9 px-2 sm:px-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] text-xs font-medium transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center justify-center gap-1.5 shrink-0"
+              className="h-8 px-2 sm:px-2.5 rounded-xl hover:bg-[var(--surface-elevated)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] text-xs font-medium transition-colors cursor-pointer active:scale-95 flex items-center justify-center gap-1.5 shrink-0 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)]"
             >
               <ShareIcon className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">Share</span>
@@ -97,11 +97,14 @@ export default function AppShell({
               onClick={onOpenExport}
               title="Export Routine"
               aria-label="Export Routine"
-              className="h-8.5 sm:h-9 px-2 sm:px-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] text-xs font-medium transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center justify-center gap-1.5 shrink-0"
+              className="h-8 px-2 sm:px-2.5 rounded-xl hover:bg-[var(--surface-elevated)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] text-xs font-medium transition-colors cursor-pointer active:scale-95 flex items-center justify-center gap-1.5 shrink-0 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)]"
             >
               <DownloadIcon className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">Export</span>
             </button>
+
+            {/* Subtle Divider */}
+            <span className="hidden sm:block h-4 w-px bg-[var(--surface-border)] mx-1" aria-hidden="true" />
 
             {/* Notification Bell with Floating Popover */}
             <div className="relative shrink-0">
@@ -111,17 +114,17 @@ export default function AppShell({
                 title={hasUnread ? "New routine version published" : "Notifications"}
                 aria-label="Notifications"
                 aria-expanded={isNotificationOpen}
-                className={`w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-xl border transition-all cursor-pointer shadow-2xs active:scale-95 flex items-center justify-center shrink-0 relative ${
+                className={`w-8 h-8 rounded-xl transition-colors cursor-pointer active:scale-95 flex items-center justify-center shrink-0 relative outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)] ${
                   isNotificationOpen
-                    ? "bg-[var(--surface-elevated)] text-[var(--ink-primary)] border-[var(--ink-primary)]/25"
+                    ? "bg-[var(--surface-elevated)] text-[var(--ink-primary)]"
                     : hasUnread
-                    ? "border-[var(--ink-primary)]/40 bg-[var(--surface-elevated)] text-[var(--ink-primary)] shadow-2xs"
-                    : "border-[var(--surface-border)] bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    ? "text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)]"
                 }`}
               >
-                <BellIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <BellIcon className="w-4 h-4 shrink-0" />
                 {hasUnread && (
-                  <span className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-2 h-2 rounded-full bg-[var(--ink-primary)] ring-2 ring-[var(--surface-card)]" />
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--accent-primary)] ring-2 ring-[var(--surface-card)]" />
                 )}
               </button>
 
@@ -164,7 +167,7 @@ export default function AppShell({
       )}
 
       {/* Main Content Workspace */}
-      <main className="max-w-4xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-6 flex-1 relative">
+      <main className="max-w-4xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-5 flex-1 relative">
         {children}
       </main>
 

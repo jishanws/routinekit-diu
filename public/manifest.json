@@ -4,8 +4,8 @@
   "description": "Fast academic timetable and routine manager for DIU CSE students",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#09090b",
+  "background_color": "#0D0F10",
+  "theme_color": "#0F766E",
   "orientation": "portrait-primary",
   "icons": [
     {

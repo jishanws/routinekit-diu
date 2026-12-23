@@ -188,7 +188,7 @@ export default function DayTimeGridView({
       {/* Calendar Day Header */}
       <div className="flex bg-[var(--surface-card)] z-20">
         {/* Corner time header aligned with ruler */}
-        <div className="w-14 sm:w-20 shrink-0 border-r border-[var(--surface-border)] px-2 py-3" aria-hidden="true" />
+        <div className="w-12 sm:w-20 shrink-0 border-r border-[var(--surface-border)] px-1.5 sm:px-2 py-3" aria-hidden="true" />
 
         {/* Day Header Canvas aligned with column */}
         <div className="flex-1 py-2.5 sm:py-3 px-3 sm:px-4 border-b border-[var(--surface-border)] flex items-center justify-between">
@@ -196,8 +196,8 @@ export default function DayTimeGridView({
             <span
               className={`inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full text-sm sm:text-base font-sans transition-all ${
                 isToday
-                  ? "bg-slate-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold shadow-xs"
-                  : "text-[var(--ink-primary)] font-semibold bg-[var(--surface-elevated)] border border-[var(--surface-border)]"
+                  ? "bg-[var(--accent-primary)] text-white font-semibold shadow-xs"
+                  : "text-[var(--ink-primary)] font-medium bg-[var(--surface-elevated)] border border-[var(--surface-border)]"
               }`}
             >
               {selectedDate.getDate()}
@@ -242,7 +242,7 @@ export default function DayTimeGridView({
                 const nextSat = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate() + 1);
                 onNavigateDate(nextSat);
               }}
-              className="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white active:scale-95 transition-all cursor-pointer shadow-2xs flex items-center gap-1.5"
+              className="mt-4 px-4 py-2 rounded-xl text-xs font-medium bg-[var(--accent-primary)] text-white hover:bg-[var(--brand-accent-hover)] active:scale-95 transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <span>View Saturday Routine</span>
               <ChevronRightIcon className="w-4 h-4" />
@@ -255,7 +255,7 @@ export default function DayTimeGridView({
             
             {/* Vertical Time Ruler (Left) */}
             <div
-              className="w-14 sm:w-20 shrink-0 border-r border-[var(--surface-border)] select-none bg-[var(--surface-card)] relative"
+              className="w-12 sm:w-20 shrink-0 border-r border-[var(--surface-border)] select-none bg-[var(--surface-card)] relative"
               style={{ height: `${gridHeight}px` }}
             >
               {hourSlots.map((hour, idx) => {
@@ -306,10 +306,10 @@ export default function DayTimeGridView({
                 <div className="w-12 h-12 rounded-full bg-[var(--surface-card)] border border-[var(--surface-border)] flex items-center justify-center text-[var(--ink-muted)] mb-2 shadow-2xs">
                   <ClockIcon className="w-6 h-6" />
                 </div>
-                <h4 className="font-bold text-sm text-[var(--ink-primary)]">
-                  Free Day on {activeDay}
+                <h4 className="font-medium text-sm text-[var(--ink-primary)]">
+                  Free day on {activeDay}
                 </h4>
-                <p className="text-xs text-[var(--ink-muted)] max-w-xs mt-0.5 font-mono">
+                <p className="text-xs text-[var(--ink-muted)] max-w-xs mt-1">
                   No classes scheduled in your routine for this day.
                 </p>
               </div>
@@ -333,9 +333,9 @@ export default function DayTimeGridView({
                       : "text-[var(--ink-secondary)]"
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-mono">
-                    <CoffeeIcon className="w-3.5 h-3.5 shrink-0 opacity-80" />
-                    <span className="font-semibold uppercase tracking-wider text-[10px] sm:text-[11px]">
+                  <div className="flex items-center gap-1.5 text-xs font-sans">
+                    <CoffeeIcon className="w-3.5 h-3.5 shrink-0 opacity-75" />
+                    <span className="font-medium text-[11px]">
                       Break · {b.durationLabel}
                     </span>
                   </div>
@@ -372,11 +372,11 @@ export default function DayTimeGridView({
                 className="absolute left-0 right-0 z-30 pointer-events-none flex items-center -translate-y-1/2"
                 style={{ top: `${currentTimeTop}px` }}
               >
-                <div className="flex items-center gap-1.5 pl-2.5 pr-2 py-0.5 rounded-r-md bg-[var(--brand-accent)] text-white text-[10px] font-mono font-bold shadow-xs">
+                <div className="flex items-center gap-1.5 pl-2.5 pr-2 py-0.5 rounded-r-md bg-[var(--status-live)] text-white text-[10px] font-mono font-semibold shadow-xs">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
                   <span>Now · {formatMinutesToTime12(currentMinutes)}</span>
                 </div>
-                <div className="flex-1 border-t-2 border-[var(--brand-accent)] shadow-xs" />
+                <div className="flex-1 border-t-2 border-[var(--status-live)] shadow-xs" />
               </div>
             )}
 

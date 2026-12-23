@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo, useEffect } from "react";
 import dynamic from "next/dynamic";
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { motion, AnimatePresence } from "motion/react";
 import { toast } from "sonner";
 import { ScheduleItem, ClassCustomOverride, CustomClassMeeting, DayOfWeek, CohortBreakdown } from "@/types/routine";
@@ -13,10 +12,6 @@ import WeekGridView from "./WeekGridView";
 
 const ClassDetailModal = dynamic(() => import("./ClassDetailModal"), { ssr: false });
 import TimetableHero, { TimetableViewMode } from "./TimetableHero";
-import {
-  ChevronDownIcon,
-  CheckIcon,
-} from "@/components/ui/Icons";
 import {
   getDhakaNow,
   getSaturdayOfWeek,
@@ -228,17 +223,16 @@ export default function TimetableShell({
     toast.info("Reverted class to official routine");
   };
 
-  // Google Calendar-Style View Switcher
+  // Clean Segmented View Switcher (Right-Aligned on Single Row across Mobile & Desktop)
   const viewSwitcher = (
     <div className="shrink-0">
-      {/* Desktop & Tablet: Clean Segmented Tab Control with Fluid Spring Animation */}
-      <div className="hidden sm:inline-flex items-center p-0.5 bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-xl shadow-2xs">
+      <div className="inline-flex items-center p-0.5 bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-xl">
         {(
           [
-            { id: "agenda", label: "Agenda" },
-            { id: "day", label: "Day" },
-            { id: "three-day", label: "3 Days" },
-            { id: "week", label: "Week" },
+            { id: "agenda", label: "Agenda", mobileLabel: "Agenda" },
+            { id: "day", label: "Day", mobileLabel: "Day" },
+            { id: "three-day", label: "3 Days", mobileLabel: "3D" },
+            { id: "week", label: "Week", mobileLabel: "Wk" },
           ] as const
         ).map((tab) => {
           const isActive = viewMode === tab.id;
@@ -252,87 +246,36 @@ export default function TimetableShell({
                   setSelectedDate(getDhakaNow());
                 }
               }}
-              className={`relative px-3 py-1 text-xs font-sans rounded-lg transition-colors cursor-pointer select-none ${
+              className={`relative px-2 sm:px-3 py-1 text-[11px] sm:text-xs font-sans rounded-[10px] transition-colors cursor-pointer select-none outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)] ${
                 isActive
-                  ? "text-[var(--ink-primary)] font-semibold"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] font-medium"
+                  ? "text-[var(--ink-primary)] font-medium"
+                  : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)] font-normal"
               }`}
             >
               {isActive && (
                 <motion.div
                   layoutId="activeViewTabPill"
-                  className="absolute inset-0 rounded-lg bg-[var(--surface-card)] shadow-xs z-0"
+                  className="absolute inset-0 rounded-[10px] bg-[var(--surface-card)] shadow-2xs border border-[var(--surface-border)]/60 z-0"
                   transition={TRANSITIONS.spring}
                 />
               )}
-              <span className="relative z-10">{tab.label}</span>
+              <span className="relative z-10 sm:hidden">{tab.mobileLabel}</span>
+              <span className="relative z-10 hidden sm:inline">{tab.label}</span>
             </button>
           );
         })}
       </div>
-
-      {/* Mobile: Clean View Mode Dropdown Selector */}
-      <div className="sm:hidden shrink-0">
-        <DropdownMenu.Root>
-          <DropdownMenu.Trigger asChild>
-            <button
-              type="button"
-              className="h-7.5 sm:h-8 px-2.5 rounded-xl border border-[var(--surface-border)] hover:border-[var(--brand-border)] bg-[var(--surface-elevated)] hover:bg-[var(--surface-muted)] text-xs font-sans font-medium text-[var(--ink-primary)] flex items-center gap-1.5 shadow-2xs cursor-pointer active:scale-95 transition-all shrink-0"
-            >
-              <span>
-                {viewMode === "agenda"
-                  ? "Agenda"
-                  : viewMode === "day"
-                  ? "Day"
-                  : viewMode === "three-day"
-                  ? "3 Days"
-                  : "Week"}
-              </span>
-              <ChevronDownIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
-            </button>
-          </DropdownMenu.Trigger>
-
-          <DropdownMenu.Portal>
-            <DropdownMenu.Content
-              align="end"
-              sideOffset={6}
-              className="z-50 w-44 bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl shadow-xl p-1 space-y-0.5 text-[var(--ink-primary)] animate-in fade-in zoom-in-95 duration-100"
-            >
-              {(
-                [
-                  { id: "agenda", label: "Agenda View" },
-                  { id: "day", label: "Day Grid" },
-                  { id: "three-day", label: "3-Day Grid" },
-                  { id: "week", label: "Week Grid" },
-                ] as const
-              ).map((item) => (
-                <DropdownMenu.Item
-                  key={item.id}
-                  onSelect={() => {
-                    setViewMode(item.id);
-                    if (item.id === "three-day") setSelectedDate(getDhakaNow());
-                  }}
-                  className={`w-full px-2.5 py-1.5 rounded-lg text-xs font-sans flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
-                    viewMode === item.id
-                      ? "bg-[var(--surface-elevated)] font-semibold text-[var(--ink-primary)]"
-                      : "hover:bg-[var(--surface-elevated)] text-[var(--ink-secondary)]"
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {viewMode === item.id && (
-                    <CheckIcon className="w-3.5 h-3.5 text-[var(--ink-primary)] shrink-0" />
-                  )}
-                </DropdownMenu.Item>
-              ))}
-            </DropdownMenu.Content>
-          </DropdownMenu.Portal>
-        </DropdownMenu.Root>
-      </div>
     </div>
   );
 
+  const isAgendaMode = viewMode === "agenda";
+
   return (
-    <div className="space-y-3 sm:space-y-4">
+    <div
+      className={`space-y-2.5 sm:space-y-5 transition-[max-width] duration-200 ${
+        isAgendaMode ? "max-w-3xl mx-auto" : "w-full"
+      }`}
+    >
       {/* Small Cohesive Timetable Hero Section */}
       <TimetableHero
         cohort={

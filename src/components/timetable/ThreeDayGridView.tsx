@@ -107,7 +107,7 @@ export default function ThreeDayGridView({
           <div className="flex bg-[var(--surface-card)] z-20">
             {/* Corner time header spacer */}
             <div
-              className="w-14 sm:w-20 shrink-0 border-r border-[var(--surface-border)] px-2 py-3 sticky left-0 bg-[var(--surface-card)] z-30 shadow-[2px_0_8px_-2px_rgba(0,0,0,0.06)]"
+              className="w-12 sm:w-20 shrink-0 border-r border-[var(--surface-border)] px-1.5 sm:px-2 py-3 sticky left-0 bg-[var(--surface-card)] z-30 shadow-[2px_0_8px_-2px_rgba(0,0,0,0.06)]"
               aria-hidden="true"
             />
 
@@ -140,7 +140,7 @@ export default function ThreeDayGridView({
                     <span
                       className={`inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs sm:text-sm font-sans transition-all group-hover:scale-105 ${
                         dayMeta.isToday
-                          ? "bg-slate-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-bold shadow-xs"
+                          ? "bg-[var(--accent-primary)] text-white font-semibold shadow-xs"
                           : "text-[var(--ink-primary)] font-medium group-hover:bg-[var(--surface-card)]"
                       }`}
                     >
@@ -166,7 +166,7 @@ export default function ThreeDayGridView({
             
             {/* Sticky Time Ruler Column (Google Calendar font-sans style) */}
             <div
-              className="w-14 sm:w-20 shrink-0 border-r border-[var(--surface-border)] select-none bg-[var(--surface-card)] sticky left-0 z-30 shadow-[2px_0_8px_-2px_rgba(0,0,0,0.06)]"
+              className="w-12 sm:w-20 shrink-0 border-r border-[var(--surface-border)] select-none bg-[var(--surface-card)] sticky left-0 z-30 shadow-[2px_0_8px_-2px_rgba(0,0,0,0.06)]"
               style={{ height: `${gridHeight}px` }}
             >
               {hourSlots.map((hour, idx) => {
@@ -195,7 +195,7 @@ export default function ThreeDayGridView({
                 <div
                   key={`${dayMeta.dayOfWeek}-${dayMeta.date.toISOString()}`}
                   className={`flex-1 min-w-[100px] sm:min-w-[120px] relative border-r last:border-r-0 border-[var(--surface-border-subtle)] ${
-                    dayMeta.isToday ? "bg-[var(--brand-surface)]/20" : "bg-[var(--surface-ground)]/30"
+                    dayMeta.isToday ? "bg-[var(--accent-surface)]/35" : "bg-[var(--surface-ground)]/30"
                   }`}
                   style={{ height: `${gridHeight}px` }}
                 >
@@ -261,8 +261,8 @@ export default function ThreeDayGridView({
                       className="absolute left-0 right-0 z-30 pointer-events-none flex items-center -translate-y-1/2"
                       style={{ top: `${currentTimeTop}px` }}
                     >
-                      <div className="w-2.5 h-2.5 rounded-full bg-[var(--brand-accent)] ring-2 ring-[var(--surface-card)] shadow-xs -ml-1 animate-pulse" />
-                      <div className="flex-1 border-t-2 border-[var(--brand-accent)]" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-[var(--status-live)] ring-2 ring-[var(--surface-card)] shadow-xs -ml-1 animate-pulse" />
+                      <div className="flex-1 border-t-2 border-[var(--status-live)]" />
                     </div>
                   )}
                 </div>

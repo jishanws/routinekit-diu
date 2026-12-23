@@ -106,7 +106,7 @@ export default function ThemeToggle() {
       <button
         type="button"
         aria-label="Theme toggle placeholder"
-        className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] text-[var(--ink-secondary)] flex items-center justify-center opacity-0 shrink-0"
+        className="w-8 h-8 rounded-xl text-[var(--ink-muted)] flex items-center justify-center opacity-0 shrink-0"
       >
         <span className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
       </button>
@@ -117,9 +117,9 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      title={isDark ? "Switch to clean light theme" : "Switch to dark charcoal theme"}
-      aria-label={isDark ? "Switch to clean light theme" : "Switch to dark charcoal theme"}
-      className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer shadow-2xs active:scale-95 flex items-center justify-center shrink-0 overflow-hidden"
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className="w-8 h-8 rounded-xl hover:bg-[var(--surface-elevated)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer active:scale-95 flex items-center justify-center shrink-0 overflow-hidden outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)]"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
@@ -131,9 +131,9 @@ export default function ThemeToggle() {
           className="flex items-center justify-center"
         >
           {isDark ? (
-            <SunIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--brand-accent)]" />
+            <SunIcon className="w-4 h-4 text-[var(--accent-text)]" />
           ) : (
-            <MoonIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--ink-secondary)]" />
+            <MoonIcon className="w-4 h-4 text-[var(--ink-muted)]" />
           )}
         </motion.div>
       </AnimatePresence>

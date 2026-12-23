@@ -19,6 +19,8 @@ import {
   getRoutineCourseCodeMap,
 } from "@/lib/routine/schedule";
 import { ACADEMIC_DAYS } from "@/lib/routine/calendarLayout";
+import { getCourseTitle } from "@/lib/routine/courseCatalog";
+import ResponsiveSheet from "@/components/ui/ResponsiveSheet";
 import {
   XIcon,
   CheckIcon,
@@ -210,7 +212,10 @@ export default function SetupModal({
     }
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
-      list = list.filter((c) => c.code.toLowerCase().includes(q));
+      list = list.filter((c) => {
+        const title = getCourseTitle(c.code).toLowerCase();
+        return c.code.toLowerCase().includes(q) || title.includes(q);
+      });
     }
     return list;
   }, [allCourses, retakeOnlyFilter, searchQuery]);
@@ -409,30 +414,34 @@ export default function SetupModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-black/60 backdrop-blur-sm sm:backdrop-blur-xs overscroll-contain transition-opacity">
-      <div className="bg-[var(--surface-card)] border-t sm:border border-[var(--surface-border)] rounded-t-[28px] sm:rounded-2xl w-full max-w-4xl h-[92dvh] sm:h-auto sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-250 text-[var(--ink-primary)]">
-        
-        {/* Mobile Tactile Drag Handle */}
-        <div className="sm:hidden pt-2.5 pb-1 flex justify-center shrink-0 cursor-grab">
-          <div className="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full" />
-        </div>
-
+    <>
+      <ResponsiveSheet
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) onClose();
+        }}
+        title="Routine Setup"
+        maxWidthClass="max-w-4xl"
+        mobileHeightClass="h-[92dvh]"
+        desktopHeightClass="max-h-[90vh]"
+      >
         {/* Modal Header */}
-        <div className="px-4 sm:px-7 py-2.5 sm:py-3.5 border-b border-[var(--surface-border)] flex items-center justify-between bg-[var(--surface-card)] shrink-0">
+        <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-[var(--surface-border)] flex items-center justify-between bg-[var(--surface-card)] shrink-0">
           <div className="space-y-0.5 min-w-0">
-            <h2 className="text-base sm:text-xl font-bold font-mono text-[var(--ink-primary)] tracking-tight">
-              Academic Routine Setup
+            <h2 className="text-base sm:text-lg font-sans font-semibold text-[var(--ink-primary)] tracking-tight">
+              Routine Setup
             </h2>
             <p className="text-xs text-[var(--ink-muted)] hidden sm:block">
-              Configure your batch, search individual courses, or resolve time conflicts.
+              Choose your batch &amp; section, add individual courses, or manage retakes.
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--surface-elevated)] border border-[var(--surface-border)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-ground)] transition-all cursor-pointer active:scale-95 shrink-0 shadow-2xs"
+            className="w-8 h-8 rounded-xl hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer active:scale-95 shrink-0"
             aria-label="Close"
           >
-            <XIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <XIcon className="w-4 h-4" />
           </button>
         </div>
 
@@ -702,30 +711,30 @@ export default function SetupModal({
                 {/* Header with Retake toggle */}
                 <div className="flex items-center justify-between border-b border-[var(--surface-border-subtle)] pb-2.5 lg:pb-3 shrink-0">
                   <div className="space-y-0.5 hidden lg:block">
-                    <span className="text-xs font-mono font-bold text-[var(--ink-primary)] uppercase tracking-wide">
+                    <span className="text-xs font-sans font-semibold text-[var(--ink-primary)]">
                       Search &amp; Add Course
                     </span>
                     <p className="text-[11px] text-[var(--ink-muted)]">
-                      Type course code, pick section offering
+                      Search by code or course title, then pick a section
                     </p>
                   </div>
-                  <div className="text-[11px] font-mono font-semibold text-[var(--ink-muted)] lg:hidden">
+                  <div className="text-xs font-sans font-medium text-[var(--ink-muted)] lg:hidden">
                     {selectedCourseCode ? "Selected Course" : "Search Course"}
                   </div>
                   
                   <button
                     type="button"
                     onClick={() => setRetakeOnlyFilter(!retakeOnlyFilter)}
-                    className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-xl transition-all border cursor-pointer active:scale-95 shadow-2xs ${
+                    className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-xl transition-all border cursor-pointer active:scale-95 ${
                       retakeOnlyFilter
-                        ? "bg-slate-900 text-white dark:bg-zinc-100 dark:text-zinc-900 border-slate-900 dark:border-zinc-100 font-bold"
+                        ? "bg-[var(--status-retake-surface)] text-[var(--status-retake)] border-[var(--status-retake-border)]"
                         : "bg-[var(--surface-card)] text-[var(--ink-secondary)] border-[var(--surface-border)] hover:bg-[var(--surface-elevated)] hover:text-[var(--ink-primary)]"
                     }`}
                   >
                     <span
                       className={`w-1.5 h-1.5 rounded-full transition-colors ${
                         retakeOnlyFilter
-                          ? "bg-white dark:bg-zinc-900"
+                          ? "bg-[var(--status-retake)]"
                           : "bg-[var(--ink-faint)]"
                       }`}
                     />
@@ -735,18 +744,21 @@ export default function SetupModal({
 
                 {/* Course Search or Selected Course Display */}
                 <div className="pt-2.5 lg:pt-3 space-y-1.5 shrink-0">
-                  <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--ink-muted)] hidden lg:block">
-                    Course Code
+                  <label className="text-[11px] font-sans font-medium text-[var(--ink-muted)] hidden lg:block">
+                    Course
                   </label>
                   
                   {selectedCourseCode ? (
-                    <div className="p-2.5 sm:p-3 bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-xl flex items-center justify-between gap-3 shadow-2xs">
+                    <div className="p-2.5 sm:p-3 bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-xl flex items-center justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold text-sm text-[var(--ink-primary)]">
+                        <p className="font-sans font-medium text-sm text-[var(--ink-primary)] truncate">
+                          {getCourseTitle(selectedCourseCode) || selectedCourseCode}
+                        </p>
+                        {getCourseTitle(selectedCourseCode) && (
+                          <p className="font-mono text-[11px] text-[var(--ink-muted)] mt-0.5">
                             {selectedCourseCode}
-                          </span>
-                        </div>
+                          </p>
+                        )}
                       </div>
                       <button
                         type="button"
@@ -756,7 +768,7 @@ export default function SetupModal({
                           setSearchQuery("");
                           setIsCourseDropdownOpen(false);
                         }}
-                        className="px-2.5 py-1 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-lg transition-colors shrink-0 cursor-pointer shadow-2xs"
+                        className="px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-lg transition-colors shrink-0 cursor-pointer"
                       >
                         Change
                       </button>
@@ -820,21 +832,24 @@ export default function SetupModal({
                                   setSelectedOfferingKey("");
                                   setIsCourseDropdownOpen(false);
                                 }}
-                                className={`px-3.5 py-2.5 cursor-pointer flex justify-between items-center transition-colors ${
+                                className={`px-3.5 py-2.5 cursor-pointer flex justify-between items-center gap-2 transition-colors ${
                                   selectedCourseCode === c.code
-                                    ? "bg-[var(--brand-surface)] text-[var(--brand-primary)] font-semibold"
+                                    ? "bg-[var(--accent-surface)] text-[var(--accent-text)] font-medium"
                                     : "hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)]"
                                 }`}
                               >
-                                <div className="min-w-0 pr-2">
-                                  <div className="flex items-center gap-2">
-                                    <span className="font-bold font-mono text-[var(--brand-primary)]">
-                                      {c.code}
-                                    </span>
+                                <div className="min-w-0 flex-1">
+                                  <div className="font-sans font-medium text-[var(--ink-primary)] truncate">
+                                    {getCourseTitle(c.code) || c.code}
                                   </div>
+                                  {getCourseTitle(c.code) && (
+                                    <div className="font-mono text-[11px] text-[var(--ink-muted)] mt-0.5">
+                                      {c.code}
+                                    </div>
+                                  )}
                                 </div>
                                 {selectedCourseCode === c.code && (
-                                  <span className="text-xs font-bold text-[var(--brand-primary)] ml-2">✓</span>
+                                  <CheckIcon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
                                 )}
                               </div>
                             ))
@@ -849,7 +864,7 @@ export default function SetupModal({
                 {selectedCourseCode ? (
                   <div className="pt-2.5 lg:pt-3 border-t border-[var(--surface-border-subtle)] flex-1 min-h-0 flex flex-col space-y-2">
                     <div className="flex items-center justify-between shrink-0">
-                      <label className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--ink-muted)] block">
+                      <label className="text-[11px] font-sans font-medium text-[var(--ink-muted)] block">
                         Available Sections
                       </label>
                       <span className="text-[11px] font-mono text-[var(--ink-muted)]">
@@ -891,16 +906,16 @@ export default function SetupModal({
                               onClick={() => setSelectedOfferingKey(off.key)}
                               className={`p-3 rounded-xl border cursor-pointer transition-all ${
                                 isCardSelected
-                                  ? "border-[var(--brand-primary)] bg-[var(--surface-elevated)]/80 ring-1 ring-[var(--brand-primary)]/20 shadow-xs"
-                                  : "border-[var(--surface-border-subtle)] bg-[var(--surface-card)] hover:border-[var(--brand-border)] hover:bg-[var(--surface-elevated)]/50"
+                                  ? "border-[var(--accent-primary)] bg-[var(--accent-surface)]/45 ring-1 ring-[var(--accent-primary)]/20"
+                                  : "border-[var(--surface-border)] bg-[var(--surface-card)] hover:border-[var(--brand-border)] hover:bg-[var(--surface-elevated)]/40"
                               }`}
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <span
-                                    className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md ${
+                                    className={`text-xs font-mono font-medium px-2 py-0.5 rounded-md ${
                                       isCardSelected
-                                        ? "bg-[var(--brand-primary)] text-[var(--surface-card)]"
+                                        ? "bg-[var(--accent-primary)] text-white"
                                         : "bg-[var(--surface-elevated)] text-[var(--ink-primary)] border border-[var(--surface-border)]"
                                     }`}
                                   >
@@ -911,7 +926,7 @@ export default function SetupModal({
                                 <div
                                   className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                                     isCardSelected
-                                      ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[var(--surface-card)]"
+                                      ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white"
                                       : "border-[var(--surface-border)] bg-transparent"
                                   }`}
                                 >
@@ -985,9 +1000,9 @@ export default function SetupModal({
                       type="button"
                       onClick={handleAddCourse}
                       disabled={!selectedCourseCode.trim() || !effectiveOfferingKey.trim()}
-                      className="w-full py-2.5 sm:py-3 bg-slate-900 hover:bg-slate-800 text-white dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white text-xs sm:text-sm font-semibold rounded-xl disabled:opacity-40 transition-all shadow-xs cursor-pointer active:scale-95 flex items-center justify-center gap-1.5"
+                      className="w-full py-2.5 sm:py-3 bg-[var(--accent-primary)] hover:bg-[var(--brand-accent-hover)] text-white text-xs sm:text-sm font-medium rounded-xl disabled:opacity-40 transition-colors cursor-pointer active:scale-[0.99] flex items-center justify-center gap-1.5"
                     >
-                      <span>+ Add Course to Schedule</span>
+                      <span>Add Course to Schedule</span>
                     </button>
                   </div>
                 )}
@@ -999,7 +1014,7 @@ export default function SetupModal({
               }`}>
                 <div className="hidden lg:flex items-center justify-between border-b border-[var(--surface-border-subtle)] pb-3 shrink-0">
                   <div className="space-y-0.5">
-                    <span className="text-xs font-mono font-bold text-[var(--ink-primary)] uppercase tracking-wide">
+                    <span className="text-xs font-sans font-semibold text-[var(--ink-primary)]">
                       Enrolled Courses
                     </span>
                     <p className="text-[11px] text-[var(--ink-muted)]">
@@ -1042,38 +1057,54 @@ export default function SetupModal({
                         Object.keys(currentSetup.customOverrides || {}).some((k) => k.startsWith(courseKey))
                       );
 
+                      const formattedCode = formatCourseCode(c.courseCode);
+                      const resolvedTitle = getCourseTitle(formattedCode);
+
                       return (
                         <div
                           key={idx}
-                          className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] hover:border-[var(--brand-border)] transition-all shadow-2xs group"
+                          className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] hover:border-[var(--brand-border)] transition-all group"
                         >
-                          {/* Course Code, Batch & Section in a Styled Manner */}
-                          <div className="flex items-center gap-2 flex-wrap min-w-0">
-                            <span className="font-mono font-bold text-sm text-[var(--ink-primary)] tracking-tight">
-                              {formatCourseCode(c.courseCode)}
-                            </span>
-
-                            {/* Batch & Section Badge as used in routing */}
-                            <span className="inline-flex items-center text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-primary)] border border-[var(--surface-border)]">
-                              {isOfferingRetake
-                                ? formatRetakeSection(
-                                    c.batch?.toUpperCase() === "RE" || c.section.toUpperCase().startsWith("RE")
-                                      ? c.batch || "RE"
-                                      : "RE",
-                                    c.section,
-                                    c.creditOverride || 3
-                                  )
-                                : c.batch && c.batch !== "none"
-                                ? `${c.batch}_${c.section}`
-                                : `Sec ${c.section}`}
-                            </span>
-
-                            {/* Custom Tag */}
-                            {hasCustomSchedule && (
-                              <span className="px-1.5 py-0.5 rounded text-[9.5px] font-mono font-bold bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)] uppercase tracking-wider">
-                                Custom
+                          {/* Full Course Title + Code & Section Meta */}
+                          <div className="min-w-0 flex-1">
+                            <p className="font-sans font-medium text-[13.5px] text-[var(--ink-primary)] truncate leading-snug">
+                              {resolvedTitle || formattedCode}
+                            </p>
+                            <div className="flex items-center gap-1.5 flex-wrap mt-0.5">
+                              {resolvedTitle && (
+                                <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                                  {formattedCode}
+                                </span>
+                              )}
+                              {resolvedTitle && (
+                                <span className="text-[var(--ink-faint)] text-[11px]">·</span>
+                              )}
+                              <span className="font-mono text-[11px] font-medium text-[var(--ink-secondary)]">
+                                {isOfferingRetake
+                                  ? formatRetakeSection(
+                                      c.batch?.toUpperCase() === "RE" || c.section.toUpperCase().startsWith("RE")
+                                        ? c.batch || "RE"
+                                        : "RE",
+                                      c.section,
+                                      c.creditOverride || 3
+                                    )
+                                  : c.batch && c.batch !== "none"
+                                  ? `${c.batch}_${c.section}`
+                                  : `Sec ${c.section}`}
                               </span>
-                            )}
+
+                              {isOfferingRetake && (
+                                <span className="px-1.5 py-0.5 rounded-md text-[10px] font-sans font-medium bg-[var(--status-retake-surface)] text-[var(--status-retake)] border border-[var(--status-retake-border)]">
+                                  Retake
+                                </span>
+                              )}
+
+                              {hasCustomSchedule && (
+                                <span className="px-1.5 py-0.5 rounded-md text-[10px] font-sans font-medium bg-[var(--status-custom-surface)] text-[var(--status-custom)] border border-[var(--status-custom-border)]">
+                                  Edited
+                                </span>
+                              )}
+                            </div>
                           </div>
 
                           {/* Remove Course Button */}
@@ -1105,8 +1136,8 @@ export default function SetupModal({
               </span>
             </span>
             {previewSchedule.conflicts.length > 0 && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)] shrink-0">
-                {previewSchedule.conflicts.length} Overlap{previewSchedule.conflicts.length > 1 ? "s" : ""}
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-sans font-medium bg-[var(--status-conflict-surface)] text-[var(--status-conflict)] border border-[var(--status-conflict-border)] shrink-0">
+                {previewSchedule.conflicts.length} overlap{previewSchedule.conflicts.length > 1 ? "s" : ""}
               </span>
             )}
           </div>
@@ -1115,22 +1146,22 @@ export default function SetupModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] rounded-xl transition-all cursor-pointer text-center active:scale-95"
+              className="px-3 sm:px-4 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] rounded-xl transition-colors cursor-pointer text-center active:scale-95"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleSaveAndApply}
-              className="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-slate-900 hover:bg-slate-800 text-white dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white text-xs font-semibold rounded-xl active:scale-95 transition-all shadow-xs cursor-pointer flex items-center justify-center gap-1.5"
+              className="h-10 sm:h-9 px-4 sm:px-5 bg-[var(--accent-primary)] hover:bg-[var(--brand-accent-hover)] text-white text-xs font-medium rounded-xl active:scale-95 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
             >
-              <CheckIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <CheckIcon className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">Save &amp; Show Routine</span>
               <span className="sm:hidden">Save</span>
             </button>
           </div>
         </div>
-      </div>
+      </ResponsiveSheet>
 
       {/* Reset All Confirmation Pop-up Dialog */}
       {isResetConfirmOpen && (
@@ -1165,7 +1196,7 @@ export default function SetupModal({
                   handleReset();
                   setIsResetConfirmOpen(false);
                 }}
-                className="px-4 py-2 text-xs font-semibold bg-[var(--ink-primary)] hover:bg-[var(--brand-primary-hover)] text-white dark:text-zinc-900 rounded-xl transition-all shadow-xs cursor-pointer active:scale-95"
+                className="px-4 py-2 text-xs font-medium bg-[var(--status-conflict)] hover:opacity-90 text-white rounded-xl transition-all cursor-pointer active:scale-95"
               >
                 Confirm Reset
               </button>
@@ -1173,6 +1204,6 @@ export default function SetupModal({
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

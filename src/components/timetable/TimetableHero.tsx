@@ -1,20 +1,20 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import * as Popover from "@radix-ui/react-popover";
 import { motion, AnimatePresence } from "motion/react";
 import { CohortBreakdown, ScheduleItem } from "@/types/routine";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
-  ChevronDownIcon,
   RotateCcwIcon,
-  BookOpenIcon,
-  ClockIcon,
-  CalendarIcon,
-  UserIcon,
+  InfoIcon,
+  SlidersIcon,
+  AlertCircleIcon,
 } from "@/components/ui/Icons";
 import { formatAcademicWeekRange, formatThreeDayRange } from "@/lib/routine/calendarLayout";
 import { extractTeachersFromSchedule } from "@/lib/routine/schedule";
+import ResponsiveSheet, { useIsMobile } from "@/components/ui/ResponsiveSheet";
 
 export type TimetableViewMode = "agenda" | "day" | "three-day" | "week";
 
@@ -41,33 +41,13 @@ export default function TimetableHero({
   isCurrentWeek,
   onReturnToCurrentWeek,
   viewSwitcher,
+  onOpenSetup,
   onPrev,
   onNext,
   onToday,
 }: TimetableHeroProps) {
-  const [isCollapsed, setIsCollapsed] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const saved = localStorage.getItem("routinekit_hero_scope_collapsed");
-        if (saved !== null) {
-          return saved === "true";
-        }
-      } catch {
-        return true;
-      }
-    }
-    return true;
-  });
-
-  const toggleCollapse = () => {
-    setIsCollapsed((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem("routinekit_hero_scope_collapsed", String(next));
-      } catch {}
-      return next;
-    });
-  };
+  const [isOverviewOpen, setIsOverviewOpen] = useState(false);
+  const isMobile = useIsMobile();
 
   const isGridMode = viewMode !== "agenda";
 
@@ -108,6 +88,8 @@ export default function TimetableHero({
   const semesterShort = useMemo(() => {
     return semesterLabel.replace(/semester/i, "").trim();
   }, [semesterLabel]);
+
+  const routineVersion = cohort.routineVersion || "V4.1";
 
   const retakeList = useMemo(() => {
     if (cohort.retakeCourses && cohort.retakeCourses.length > 0) return cohort.retakeCourses;
@@ -171,370 +153,371 @@ export default function TimetableHero({
     }
 
     if (pairs.length > 0) {
-      return `${cohort.conflictCount} Overlap: ${pairs.join(", ")}`;
+      return pairs.join(", ");
     }
-    return `${cohort.conflictCount} Overlap${cohort.conflictCount > 1 ? "s" : ""}`;
+    return `${cohort.conflictCount} overlap${cohort.conflictCount > 1 ? "s" : ""}`;
   }, [items, cohort.conflictCount]);
 
   const teachers = useMemo(() => {
     return extractTeachersFromSchedule(items);
   }, [items]);
 
-  const triggerLabel = useMemo(() => {
+  const extraCount = cohort.othersCount + cohort.retakeCount + cohort.customCount;
+
+  const headingLabel = useMemo(() => {
     if (isStudentSelected) {
-      const base = `Batch ${cohort.batch} · Sec ${cohort.section}`;
-      const extra = cohort.othersCount + cohort.retakeCount + cohort.customCount;
-      if (extra > 0) {
-        return `${base} (+${extra})`;
-      }
-      return base;
+      return `Batch ${cohort.batch} · Section ${cohort.section}`;
     }
-
     if (hasBatch) {
-      const base = `Batch ${cohort.batch}`;
-      const extra = cohort.othersCount + cohort.retakeCount + cohort.customCount;
-      if (extra > 0) {
-        return `${base} (+${extra})`;
-      }
-      return base;
+      return `Batch ${cohort.batch}`;
     }
+    return "Custom Schedule";
+  }, [isStudentSelected, hasBatch, cohort.batch, cohort.section]);
 
-    return `Custom Schedule (${totalCourses} ${totalCourses === 1 ? "Course" : "Courses"})`;
-  }, [
-    isStudentSelected,
-    hasBatch,
-    cohort.batch,
-    cohort.section,
-    cohort.othersCount,
-    cohort.retakeCount,
-    cohort.customCount,
-    totalCourses,
-  ]);
+  const mobileHeadingLabel = useMemo(() => {
+    if (isStudentSelected) {
+      return `Batch ${cohort.batch} · Sec ${cohort.section}`;
+    }
+    if (hasBatch) {
+      return `Batch ${cohort.batch}`;
+    }
+    return "Custom";
+  }, [isStudentSelected, hasBatch, cohort.batch, cohort.section]);
 
-  return (
-    <div className="bg-[var(--surface-card)]/95 backdrop-blur-sm border border-[var(--surface-border)] rounded-2xl p-2.5 sm:p-3 shadow-2xs transition-all">
-      {/* Primary Row: Title, Scope Toggle Button, Date Navigation, and View Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4 w-full">
-        {/* Left / Header Area: Title, Scope Toggle, and Date Navigation */}
-        <div className="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3 min-w-0 w-full lg:w-auto">
-          {/* Main Header Bar (Single Line on Mobile, Tablet & Desktop) */}
-          <div className="flex items-center justify-between gap-1.5 sm:gap-3 w-full lg:w-auto min-w-0">
-            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1 lg:flex-initial">
-              <h2 className="font-sans font-bold text-xs sm:text-base text-[var(--ink-primary)] tracking-tight shrink-0 select-none">
-                Class Timetable
-              </h2>
+  const hasAdjustments =
+    cohort.retakeCount > 0 || cohort.customCount > 0 || cohort.othersCount > 0;
 
-              {/* Scope / Batch Details Toggle Button: Matching High-Craft Capsule */}
-              <button
-                type="button"
-                onClick={toggleCollapse}
-                aria-expanded={!isCollapsed}
-                aria-label={isCollapsed ? "Expand routine scope details" : "Collapse routine scope details"}
-                className={`h-7.5 sm:h-8 px-2 sm:px-2.5 inline-flex items-center gap-1 sm:gap-1.5 rounded-xl border text-[11.5px] sm:text-xs font-sans font-medium transition-all cursor-pointer active:scale-95 group min-w-0 max-w-[155px] min-[390px]:max-w-[195px] sm:max-w-[240px] lg:max-w-none shrink shadow-2xs ${
-                  !isCollapsed
-                    ? "bg-[var(--surface-muted)] text-[var(--ink-primary)] border-[var(--ink-primary)]/30 ring-1 ring-[var(--surface-border)]"
-                    : "bg-[var(--surface-elevated)] hover:bg-[var(--surface-muted)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] border-[var(--surface-border)] hover:border-[var(--brand-border)]"
-                }`}
-                title={isCollapsed ? "Show timetable scope details" : "Hide timetable scope details"}
-              >
-                <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-[var(--ink-secondary)] group-hover:bg-[var(--ink-primary)] transition-colors" />
-                <span className="truncate">{triggerLabel}</span>
-                <ChevronDownIcon
-                  className={`w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)] shrink-0 transition-transform duration-200 ${
-                    isCollapsed ? "" : "rotate-180"
-                  }`}
-                />
-              </button>
+  const overviewBody = (
+    <>
+      {/* Header */}
+      <div className="px-4 py-3 border-b border-[var(--surface-border-subtle)] flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-sm sm:text-xs font-semibold text-[var(--ink-primary)] truncate">
+            {headingLabel}
+          </p>
+          <p className="text-xs sm:text-[11px] text-[var(--ink-muted)] truncate">
+            {semesterShort} · CAC {routineVersion}
+          </p>
+        </div>
+        <span className="text-[11px] sm:text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)] shrink-0">
+          {routineVersion}
+        </span>
+      </div>
+
+      {/* Compact 3-Column Metrics Strip */}
+      <div className="grid grid-cols-3 divide-x divide-[var(--surface-border-subtle)] border-b border-[var(--surface-border-subtle)]">
+        <div className="px-3.5 py-2.5">
+          <span className="text-[11px] text-[var(--ink-muted)] block">Courses</span>
+          <span className="text-sm font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
+            {totalCourses}
+          </span>
+        </div>
+        <div className="px-3.5 py-2.5">
+          <span className="text-[11px] text-[var(--ink-muted)] block">Weekly</span>
+          <span className="text-sm font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
+            {classesPerWeek} cls
+          </span>
+        </div>
+        <div className="px-3.5 py-2.5">
+          <span className="text-[11px] text-[var(--ink-muted)] block">Overlaps</span>
+          <span className="text-sm font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
+            {cohort.conflictCount}
+          </span>
+        </div>
+      </div>
+
+      {/* Body Details: Adjustments, Conflicts & Faculty */}
+      <div className="p-4 sm:p-3.5 space-y-3 text-xs overflow-y-auto">
+        {cohort.conflictCount > 0 && conflictSummary && (
+          <div className="flex items-start gap-2 px-2.5 py-2 rounded-xl bg-[var(--status-conflict-surface)] border border-[var(--status-conflict-border)] text-[11px] text-[var(--status-conflict)]">
+            <AlertCircleIcon className="w-3.5 h-3.5 text-[var(--status-conflict)] shrink-0 mt-0.5" />
+            <span className="leading-snug">{conflictSummary}</span>
+          </div>
+        )}
+
+        {hasAdjustments && (
+          <div className="space-y-1.5">
+            {cohort.retakeCount > 0 && (
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[11px] text-[var(--ink-muted)] shrink-0">Retake:</span>
+                {retakeList.map((cCode) => (
+                  <span
+                    key={cCode}
+                    className="font-mono text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-[var(--status-retake-surface)] text-[var(--status-retake)] border border-[var(--status-retake-border)]"
+                  >
+                    {cCode}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {cohort.customCount > 0 && (
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[11px] text-[var(--ink-muted)] shrink-0">Edited:</span>
+                {customList.map((cCode) => (
+                  <span
+                    key={cCode}
+                    className="font-mono text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-[var(--status-custom-surface)] text-[var(--status-custom)] border border-[var(--status-custom-border)]"
+                  >
+                    {cCode}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {cohort.othersCount > 0 && (
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span className="text-[11px] text-[var(--ink-muted)] shrink-0">Cross-batch:</span>
+                {othersList.map((cCode) => (
+                  <span
+                    key={cCode}
+                    className="font-mono text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]"
+                  >
+                    {cCode}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {teachers.length > 0 && (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-[11px] text-[var(--ink-muted)]">
+              <span>Faculty</span>
+              <span className="font-mono tabular-nums">{teachers.length}</span>
             </div>
-
-            {/* Mobile/Tablet (< lg) View Switcher */}
-            <div className="lg:hidden shrink-0">
-              {viewSwitcher}
+            <div className="flex flex-wrap gap-1.5">
+              {teachers.map((teacher) => (
+                <span
+                  key={teacher.initials}
+                  className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[var(--surface-elevated)] border border-[var(--surface-border)] text-[11px] font-mono font-medium text-[var(--ink-primary)]"
+                  title={`Faculty: ${teacher.initials}`}
+                >
+                  {teacher.initials}
+                </span>
+              ))}
             </div>
           </div>
+        )}
+      </div>
 
-          {/* Calendar Navigation for Grid Modes: Positioned on the left so buttons NEVER shift */}
-          {isGridMode && onPrev && onNext && onToday && (
-            <div className="flex items-center gap-1.5 sm:gap-2 flex-nowrap shrink-0">
-              <span className="hidden lg:block h-4 w-px bg-[var(--surface-border)] mx-0.5" />
+      {/* Footer Action: Direct link to Setup */}
+      {onOpenSetup && (
+        <div className="px-4 sm:px-3.5 py-3 sm:py-2.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] sm:pb-2.5 border-t border-[var(--surface-border-subtle)] bg-[var(--surface-ground)]/50">
+          <button
+            type="button"
+            onClick={() => {
+              setIsOverviewOpen(false);
+              onOpenSetup();
+            }}
+            className="w-full h-10 sm:h-8 px-3 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-xs font-medium text-[var(--ink-primary)] transition-colors cursor-pointer flex items-center justify-center gap-1.5 active:scale-[0.99]"
+          >
+            <SlidersIcon className="w-3.5 h-3.5 text-[var(--accent-text)]" />
+            <span>Change batch &amp; courses</span>
+          </button>
+        </div>
+      )}
+    </>
+  );
 
-              <div className="inline-flex items-center bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-lg p-0.5 shadow-2xs shrink-0">
-                <button
-                  type="button"
-                  onClick={onPrev}
-                  className="p-1 rounded-md text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-card)] transition-colors cursor-pointer"
-                  title={
-                    viewMode === "three-day"
-                      ? "Previous 3 days"
-                      : viewMode === "day"
-                      ? "Previous day"
-                      : "Previous week"
-                  }
-                  aria-label="Previous"
-                >
-                  <ChevronLeftIcon className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onNext}
-                  className="p-1 rounded-md text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-card)] transition-colors cursor-pointer"
-                  title={
-                    viewMode === "three-day"
-                      ? "Next 3 days"
-                      : viewMode === "day"
-                      ? "Next day"
-                      : "Next week"
-                  }
-                  aria-label="Next"
-                >
-                  <ChevronRightIcon className="w-3.5 h-3.5" />
-                </button>
+  return (
+    <div className="space-y-2">
+      {/* Primary Header Row: Single-Row Identity (left) + Right-Aligned View Switcher (all viewports!) */}
+      <div className="flex items-center justify-between gap-2 sm:gap-3">
+        {/* Left: Cohort Title + Quiet Metadata (Tappable on Mobile -> Native Bottom Sheet) */}
+        <div className="min-w-0 flex-1">
+          {isMobile ? (
+            <button
+              type="button"
+              onClick={() => setIsOverviewOpen(true)}
+              aria-label="Open routine overview"
+              className="text-left min-w-0 max-w-full py-0.5 rounded-lg active:opacity-75 transition-opacity cursor-pointer block outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)]"
+            >
+              <div className="flex items-center gap-1 min-w-0">
+                <h1 className="font-sans font-semibold text-[14.5px] text-[var(--ink-primary)] tracking-tight truncate">
+                  {mobileHeadingLabel}
+                </h1>
+                {extraCount > 0 && (
+                  <span className="inline-flex items-center px-1 py-0.2 rounded text-[10px] font-mono font-medium bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)] shrink-0">
+                    +{extraCount}
+                  </span>
+                )}
+                <InfoIcon className="w-3 h-3 text-[var(--ink-faint)] shrink-0 ml-0.5" />
+              </div>
+              <div className="flex items-center gap-1 text-[11px] text-[var(--ink-muted)] truncate mt-0.5">
+                <span className="tabular-nums">
+                  {totalCourses} {totalCourses === 1 ? "course" : "courses"}
+                </span>
+                <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+                <span className="tabular-nums">{classesPerWeek}/wk</span>
+                {cohort.conflictCount > 0 && (
+                  <>
+                    <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+                    <span className="font-medium text-[var(--status-conflict)]">
+                      {cohort.conflictCount} overlap{cohort.conflictCount > 1 ? "s" : ""}
+                    </span>
+                  </>
+                )}
+              </div>
+            </button>
+          ) : (
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <h1 className="font-sans font-semibold text-lg text-[var(--ink-primary)] tracking-tight truncate">
+                  {headingLabel}
+                </h1>
+
+                {extraCount > 0 && (
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] font-mono font-medium bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)] shrink-0">
+                    +{extraCount}
+                  </span>
+                )}
+
+                <Popover.Root open={isOverviewOpen} onOpenChange={setIsOverviewOpen}>
+                  <Popover.Trigger asChild>
+                    <button
+                      type="button"
+                      aria-label="View routine overview"
+                      title="Routine overview"
+                      className={`w-6 h-6 rounded-lg inline-flex items-center justify-center transition-colors cursor-pointer shrink-0 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)] ${
+                        isOverviewOpen
+                          ? "bg-[var(--surface-elevated)] text-[var(--ink-primary)]"
+                          : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)]"
+                      }`}
+                    >
+                      <InfoIcon className="w-3.5 h-3.5" />
+                    </button>
+                  </Popover.Trigger>
+
+                  <Popover.Portal>
+                    <Popover.Content
+                      align="start"
+                      sideOffset={8}
+                      collisionPadding={12}
+                      className="z-50 w-[340px] rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-card)] shadow-xl overflow-hidden text-[var(--ink-primary)] animate-in fade-in zoom-in-95 duration-150 outline-hidden"
+                    >
+                      {overviewBody}
+                    </Popover.Content>
+                  </Popover.Portal>
+                </Popover.Root>
               </div>
 
-              {/* Date Label */}
-              <AnimatePresence mode="wait" initial={false}>
-                {dateRangeLabel && (
-                  <motion.span
-                    key={dateRangeLabel}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.12 }}
-                    className="text-xs sm:text-[13px] font-sans font-semibold text-[var(--ink-primary)] tracking-tight tabular-nums ml-0.5 whitespace-nowrap shrink-0"
-                  >
-                    {dateRangeLabel}
-                  </motion.span>
+              <div className="flex items-center gap-1.5 flex-wrap text-xs text-[var(--ink-muted)]">
+                <span className="tabular-nums">
+                  {totalCourses} {totalCourses === 1 ? "course" : "courses"}
+                </span>
+                <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+                <span className="tabular-nums">{classesPerWeek} classes/wk</span>
+                <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+                <span>
+                  {semesterShort} ({routineVersion})
+                </span>
+                {cohort.conflictCount > 0 && (
+                  <>
+                    <span className="text-[var(--ink-faint)]" aria-hidden="true">·</span>
+                    <button
+                      type="button"
+                      onClick={() => setIsOverviewOpen(true)}
+                      className="inline-flex items-center gap-1 font-medium text-[var(--status-conflict)] hover:underline cursor-pointer"
+                    >
+                      <AlertCircleIcon className="w-3 h-3 shrink-0" />
+                      <span>
+                        {cohort.conflictCount} overlap{cohort.conflictCount > 1 ? "s" : ""}
+                      </span>
+                    </button>
+                  </>
                 )}
-              </AnimatePresence>
-
-              {/* Today Button right after the date */}
-              <AnimatePresence initial={false}>
-                {!isCurrentWeek && (
-                  <motion.button
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.15 }}
-                    type="button"
-                    onClick={onReturnToCurrentWeek}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-sans font-medium bg-[var(--surface-elevated)] hover:bg-[var(--surface-card)] text-[var(--ink-primary)] border border-[var(--surface-border)] shadow-2xs hover:border-[var(--brand-border)] transition-all cursor-pointer active:scale-95 ml-1 shrink-0"
-                    title="Return to today"
-                  >
-                    <RotateCcwIcon className="w-3 h-3 text-[var(--brand-primary)] shrink-0" />
-                    <span>Today</span>
-                  </motion.button>
-                )}
-              </AnimatePresence>
+              </div>
             </div>
           )}
         </div>
 
-        {/* Right Side: View Switcher (Desktop Only >= lg) */}
-        <div className="hidden lg:flex items-center justify-end shrink-0">
-          {viewSwitcher}
-        </div>
+        {/* Right: View Switcher (Right-Aligned on the Same Row on Mobile & Desktop!) */}
+        <div className="shrink-0">{viewSwitcher}</div>
       </div>
 
-      {/* Well-Designed Dropdown / Collapsible Area (Whole Timetable Scope) */}
-      <AnimatePresence initial={false}>
-        {!isCollapsed && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="pt-3 mt-3 border-t border-[var(--surface-border-subtle)] space-y-2.5">
-              {/* 3-Column Academic Metrics Grid */}
-              <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
-                {/* 1. Total Courses */}
-                <div className="bg-[var(--surface-elevated)]/60 border border-[var(--surface-border)] rounded-xl p-1.5 sm:p-3 min-w-0">
-                  <div className="flex items-center gap-1 sm:gap-1.5 text-[var(--ink-muted)] mb-0.5 sm:mb-1">
-                    <BookOpenIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink-muted)] shrink-0" />
-                    <span className="text-[8.5px] sm:text-[10px] font-sans font-bold uppercase tracking-wider truncate">Courses</span>
-                  </div>
-                  <span className="text-[11px] min-[420px]:text-xs sm:text-sm font-bold font-mono text-[var(--ink-primary)] block tabular-nums truncate">
-                    {totalCourses} {totalCourses === 1 ? "Course" : "Courses"}
-                  </span>
-                  <span className="text-[8.5px] sm:text-[10px] text-[var(--ink-muted)] block truncate mt-0.5">
-                    Enrolled
-                  </span>
-                </div>
+      {/* Mobile Native Bottom Sheet for Routine Overview */}
+      {isMobile && (
+        <ResponsiveSheet
+          open={isOverviewOpen}
+          onOpenChange={setIsOverviewOpen}
+          title="Routine Overview"
+        >
+          {overviewBody}
+        </ResponsiveSheet>
+      )}
 
-                {/* 2. Classes Per Week */}
-                <div className="bg-[var(--surface-elevated)]/60 border border-[var(--surface-border)] rounded-xl p-1.5 sm:p-3 min-w-0">
-                  <div className="flex items-center gap-1 sm:gap-1.5 text-[var(--ink-muted)] mb-0.5 sm:mb-1">
-                    <ClockIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink-muted)] shrink-0" />
-                    <span className="text-[8.5px] sm:text-[10px] font-sans font-bold uppercase tracking-wider truncate">Schedule</span>
-                  </div>
-                  <span className="text-[11px] min-[420px]:text-xs sm:text-sm font-bold font-mono text-[var(--ink-primary)] block tabular-nums truncate">
-                    {classesPerWeek} Cls/wk
-                  </span>
-                  <span className="text-[8.5px] sm:text-[10px] text-[var(--ink-muted)] block truncate mt-0.5">
-                    Weekly sessions
-                  </span>
-                </div>
+      {/* Calendar Date Navigation Bar (Grid Modes Only: Day, 3-Day, Week) */}
+      {isGridMode && onPrev && onNext && onToday && (
+        <div className="flex items-center gap-2 pt-0.5">
+          <div className="inline-flex items-center bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl p-0.5 shadow-2xs shrink-0">
+            <button
+              type="button"
+              onClick={onPrev}
+              className="p-1.5 rounded-lg text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] transition-colors cursor-pointer"
+              title={
+                viewMode === "three-day"
+                  ? "Previous 3 days"
+                  : viewMode === "day"
+                  ? "Previous day"
+                  : "Previous week"
+              }
+              aria-label="Previous"
+            >
+              <ChevronLeftIcon className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={onNext}
+              className="p-1.5 rounded-lg text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] transition-colors cursor-pointer"
+              title={
+                viewMode === "three-day"
+                  ? "Next 3 days"
+                  : viewMode === "day"
+                  ? "Next day"
+                  : "Next week"
+              }
+              aria-label="Next"
+            >
+              <ChevronRightIcon className="w-3.5 h-3.5" />
+            </button>
+          </div>
 
-                {/* 3. Routine Version */}
-                <div className="bg-[var(--surface-elevated)]/60 border border-[var(--surface-border)] rounded-xl p-1.5 sm:p-3 min-w-0">
-                  <div className="flex items-center gap-1 sm:gap-1.5 text-[var(--ink-muted)] mb-0.5 sm:mb-1">
-                    <CalendarIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink-muted)] shrink-0" />
-                    <span className="text-[8.5px] sm:text-[10px] font-sans font-bold uppercase tracking-wider truncate">CAC Routine</span>
-                  </div>
-                  <span className="text-[9.5px] min-[390px]:text-[10px] min-[420px]:text-xs sm:text-sm font-bold font-mono text-[var(--ink-primary)] block truncate">
-                    Version - {cohort.routineVersion || "V4.1"}
-                  </span>
-                  <span className="text-[8.5px] sm:text-[10px] text-[var(--ink-muted)] block truncate mt-0.5">
-                    {semesterShort}
-                  </span>
-                </div>
-              </div>
+          <AnimatePresence mode="wait" initial={false}>
+            {dateRangeLabel && (
+              <motion.span
+                key={dateRangeLabel}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.12 }}
+                className="text-xs sm:text-sm font-sans font-medium text-[var(--ink-primary)] tracking-tight tabular-nums whitespace-nowrap shrink-0"
+              >
+                {dateRangeLabel}
+              </motion.span>
+            )}
+          </AnimatePresence>
 
-              {/* Space-Efficient Adjustments & Overlap Shelf */}
-              <div className="px-2.5 sm:px-3 py-1.5 sm:py-2.5 bg-[var(--surface-elevated)]/50 border border-[var(--surface-border)] rounded-xl flex flex-wrap items-center justify-between gap-2.5 text-xs shadow-2xs">
-                {/* Left: Active Adjustments (Retakes, Custom, Cross-batch) or Standard Status */}
-                {cohort.retakeCount > 0 || cohort.customCount > 0 || cohort.othersCount > 0 ? (
-                  <div className="flex items-center gap-2 flex-wrap min-w-0">
-                    {cohort.retakeCount > 0 && (
-                      <div className="inline-flex items-center gap-1.5">
-                        <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[var(--ink-muted)] shrink-0">
-                          Retake:
-                        </span>
-                        <div className="flex items-center gap-1 flex-wrap">
-                          {retakeList.map((cCode) => (
-                            <span
-                              key={cCode}
-                              className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-primary)] border border-[var(--surface-border)]"
-                            >
-                              {cCode}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {cohort.customCount > 0 && (
-                      <div className="inline-flex items-center gap-1.5">
-                        {cohort.retakeCount > 0 && <span className="text-[var(--ink-faint)]">·</span>}
-                        <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[var(--ink-muted)] shrink-0">
-                          Customized:
-                        </span>
-                        <div className="flex items-center gap-1 flex-wrap">
-                          {customList.map((cCode) => (
-                            <span
-                              key={cCode}
-                              className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[var(--surface-card)] text-[var(--ink-secondary)] border border-[var(--surface-border)]"
-                            >
-                              {cCode}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {cohort.othersCount > 0 && (
-                      <div className="inline-flex items-center gap-1.5">
-                        {(cohort.retakeCount > 0 || cohort.customCount > 0) && (
-                          <span className="text-[var(--ink-faint)]">·</span>
-                        )}
-                        <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[var(--ink-muted)] shrink-0">
-                          Cross-Batch:
-                        </span>
-                        <div className="flex items-center gap-1 flex-wrap">
-                          {othersList.map((cCode) => (
-                            <span
-                              key={cCode}
-                              className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md bg-[var(--surface-card)] text-[var(--ink-secondary)] border border-[var(--surface-border)]"
-                            >
-                              {cCode}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-[var(--ink-secondary)] font-sans">
-                    <span>Enrolled in standard courses</span>
-                  </div>
-                )}
-
-                {/* Right: Concise Overlap Notice (Monochrome, zero green dots) */}
-                <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono text-[var(--ink-secondary)] shrink-0">
-                  <span>{cohort.conflictCount > 0 ? conflictSummary : "0 Overlaps"}</span>
-                </div>
-              </div>
-
-              {/* Teachers / Faculty Shelf at the bottom */}
-              {teachers.length > 0 && (
-                <div className="bg-[var(--surface-elevated)]/50 border border-[var(--surface-border)] rounded-xl p-2.5 sm:p-3 space-y-2 shadow-2xs">
-                  {/* Header Row */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 text-[var(--ink-muted)]">
-                      <UserIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
-                      <span className="text-[10px] font-sans font-bold uppercase tracking-wider">
-                        Teachers
-                      </span>
-                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-[var(--surface-card)] text-[var(--ink-primary)] border border-[var(--surface-border)] tabular-nums">
-                        {teachers.length}
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-sans text-[var(--ink-muted)] hidden sm:inline">
-                      Faculty in routine · Profiles coming soon
-                    </span>
-                  </div>
-
-                  {/* Teacher Profiles List: Circular Picture with Name Below */}
-                  <div className="flex flex-wrap items-center gap-3.5 sm:gap-4.5 pt-0.5">
-                    {teachers.map((teacher) => (
-                      <div
-                        key={teacher.initials}
-                        role="button"
-                        tabIndex={0}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.stopPropagation();
-                          }
-                        }}
-                        className="flex flex-col items-center gap-1.5 group cursor-pointer active:scale-95 transition-all select-none focus:outline-hidden"
-                        title={`Faculty: ${teacher.initials} · Profile coming soon`}
-                      >
-                        {/* Circular Profile Picture (Displays initial now, ready for photo) */}
-                        <div
-                          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-[var(--surface-card)] to-[var(--surface-elevated)] border-2 border-[var(--surface-border)] flex items-center justify-center shrink-0 font-sans font-bold text-sm sm:text-base text-[var(--ink-primary)] shadow-2xs overflow-hidden select-none"
-                          aria-hidden="true"
-                        >
-                          {teacher.photoUrl ? (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img
-                              src={teacher.photoUrl}
-                              alt={teacher.initials}
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <span className={teacher.avatarInitial.length > 1 ? "text-xs tracking-tight" : "text-sm sm:text-base"}>
-                              {teacher.avatarInitial}
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Teacher's Name / Initials Below */}
-                        <span className="font-mono text-xs font-bold text-[var(--ink-primary)] tracking-tight text-center truncate max-w-[64px] sm:max-w-[72px]">
-                          {teacher.initials}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <AnimatePresence initial={false}>
+            {!isCurrentWeek && (
+              <motion.button
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.15 }}
+                type="button"
+                onClick={onReturnToCurrentWeek}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-sans font-medium bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)] border border-[var(--surface-border)] shadow-2xs transition-all cursor-pointer active:scale-95 shrink-0"
+                title="Return to today"
+              >
+                <RotateCcwIcon className="w-3 h-3 text-[var(--ink-secondary)] shrink-0" />
+                <span>Today</span>
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 }

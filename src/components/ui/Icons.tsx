@@ -186,7 +186,7 @@ export function RoutineKitMark({ className = "w-7 h-7", size, ...props }: IconPr
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 32 32"
+      viewBox="0 0 64 64"
       fill="none"
       className={className}
       width={size || 28}
@@ -194,27 +194,28 @@ export function RoutineKitMark({ className = "w-7 h-7", size, ...props }: IconPr
       aria-hidden="true"
       {...props}
     >
+      <rect width="64" height="64" rx="16" fill="#0F766E" />
       <rect
-        width="32"
-        height="32"
-        rx="9"
-        fill="var(--logo-bg, #09090b)"
-        className="fill-zinc-950 dark:fill-zinc-100 transition-colors"
+        x="0.75"
+        y="0.75"
+        width="62.5"
+        height="62.5"
+        rx="15.25"
+        stroke="#FFFFFF"
+        strokeOpacity="0.1"
+        strokeWidth="1.5"
       />
-      {/* Clean minimal 'R' monogram - high contrast in both themes */}
       <path
-        d="M10 24.5V8.5C10 7.67 10.67 7 11.5 7H16.5C19.8 7 22 9.1 22 12C22 14.9 19.8 17 16.5 17H10"
-        stroke="var(--logo-ink, #ffffff)"
-        className="stroke-white dark:stroke-zinc-950 transition-colors"
-        strokeWidth="3"
+        d="M21.5 46.5V18.5C21.5 17.95 21.95 17.5 22.5 17.5H33.5C39.6 17.5 43.5 21.1 43.5 26.25C43.5 31.4 39.6 35 33.5 35H21.5"
+        stroke="#FFFFFF"
+        strokeWidth="5.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M16 17L21.5 24.5"
-        stroke="var(--logo-ink, #ffffff)"
-        className="stroke-white dark:stroke-zinc-950 transition-colors"
-        strokeWidth="3"
+        d="M33.2 35L42.8 46.5"
+        stroke="#FFFFFF"
+        strokeWidth="5.2"
         strokeLinecap="round"
       />
     </svg>

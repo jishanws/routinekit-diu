@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { StudentSetup } from "@/types/routine";
 import { validateSetupSchema, exportSetupToFile, forgetSetup } from "@/lib/storage/setupStore";
 import { TransferIcon, DownloadIcon, AlertCircleIcon, CheckIcon, XIcon } from "@/components/ui/Icons";
+import ResponsiveSheet from "@/components/ui/ResponsiveSheet";
 
 interface ImportExportModalProps {
   currentSetup: StudentSetup;
@@ -72,27 +73,28 @@ export default function ImportExportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm sm:backdrop-blur-xs overscroll-contain transition-opacity">
-      <div className="bg-[var(--surface-card)] border-t sm:border border-[var(--surface-border)] rounded-t-[28px] sm:rounded-2xl w-full max-w-xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-250">
-        {/* Mobile Tactile Drag Handle */}
-        <div className="sm:hidden pt-3 pb-1.5 flex justify-center shrink-0 cursor-grab">
-          <div className="w-12 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full" />
-        </div>
-
-        {/* Header */}
-        <div className="px-5 sm:px-6 py-3 sm:py-4 border-b border-[var(--surface-border)] flex items-center justify-between">
+    <ResponsiveSheet
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+      title="Transfer & Backup Setup"
+      maxWidthClass="max-w-xl"
+    >
+      {/* Header */}
+      <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-b border-[var(--surface-border)] flex items-center justify-between shrink-0">
           <div className="space-y-0.5">
-            <h2 className="text-xl font-bold font-mono text-[var(--ink-primary)] tracking-tight">
+            <h2 className="text-base sm:text-lg font-semibold font-sans text-[var(--ink-primary)] tracking-tight">
               Transfer &amp; Backup Setup
             </h2>
-            <p className="text-xs text-[var(--ink-secondary)]">
+            <p className="text-xs text-[var(--ink-muted)]">
               Move your configured routine between devices or save a local JSON backup.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[var(--surface-elevated)] border border-[var(--surface-border)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-ground)] transition-all cursor-pointer active:scale-95 shadow-2xs"
+            className="w-8 h-8 rounded-xl hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer active:scale-95 shrink-0"
             aria-label="Close"
           >
             <XIcon className="w-4 h-4" />
@@ -182,7 +184,7 @@ export default function ImportExportModal({
                 <button
                   type="button"
                   onClick={handleConfirmImport}
-                  className="mt-2 w-full py-2 bg-[var(--brand-primary)] text-white text-xs font-semibold rounded-lg hover:bg-[var(--brand-primary-hover)] transition-colors shadow-2xs cursor-pointer"
+                  className="mt-2 w-full py-2 bg-[var(--accent-primary)] text-white text-xs font-medium rounded-xl hover:bg-[var(--brand-accent-hover)] transition-colors cursor-pointer"
                 >
                   Apply &amp; Replace Current Routine
                 </button>
@@ -204,16 +206,15 @@ export default function ImportExportModal({
         </div>
 
         {/* Footer */}
-        <div className="px-5 sm:px-6 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] sm:pb-3.5 border-t border-[var(--surface-border)] bg-[var(--surface-elevated)] flex justify-end">
+        <div className="px-5 sm:px-6 py-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] sm:pb-3.5 border-t border-[var(--surface-border)] bg-[var(--surface-elevated)] flex justify-end shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-5 py-2 text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl cursor-pointer transition-colors text-center"
+            className="w-full sm:w-auto h-10 sm:h-8.5 px-5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl cursor-pointer transition-colors text-center"
           >
             Close
           </button>
         </div>
-      </div>
-    </div>
+    </ResponsiveSheet>
   );
 }

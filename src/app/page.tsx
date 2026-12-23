@@ -497,15 +497,15 @@ export default function Home() {
       isOffline={isOffline}
     >
       {loading ? (
-        <div className="flex flex-col items-center justify-center py-24 text-center bg-[var(--surface-card)] rounded-2xl border border-[var(--surface-border)] shadow-card">
-          <div className="w-8 h-8 border-2 border-[var(--brand-primary)] border-t-transparent rounded-full animate-spin mb-4" />
-          <h3 className="font-semibold text-[var(--ink-primary)]">Loading RoutineKit...</h3>
-          <p className="text-xs text-[var(--ink-muted)] mt-1 font-mono">Fetching verified DIU CSE timetable</p>
+        <div className="max-w-3xl mx-auto flex flex-col items-center justify-center py-24 text-center bg-[var(--surface-card)] rounded-2xl border border-[var(--surface-border)]">
+          <div className="w-7 h-7 border-2 border-[var(--accent-primary)] border-t-transparent rounded-full animate-spin mb-3.5" />
+          <h3 className="text-sm font-medium text-[var(--ink-primary)]">Loading timetable…</h3>
+          <p className="text-xs text-[var(--ink-muted)] mt-1">Fetching verified DIU CSE schedule</p>
         </div>
       ) : error ? (
-        <div className="p-8 bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl text-center shadow-2xs">
-          <p className="font-semibold text-[var(--ink-primary)]">Unable to load routine dataset</p>
-          <p className="text-sm text-[var(--ink-secondary)] mt-1">{error}</p>
+        <div className="max-w-3xl mx-auto p-8 bg-[var(--surface-card)] border border-[var(--status-conflict-border)] rounded-2xl text-center">
+          <p className="text-sm font-medium text-[var(--status-conflict)]">Unable to load routine dataset</p>
+          <p className="text-xs text-[var(--ink-muted)] mt-1">{error}</p>
         </div>
       ) : routine ? (
         <div className="space-y-4">
@@ -533,11 +533,11 @@ export default function Home() {
 
           {/* Unmatched Courses Warning if selections have no matches */}
           {derivedSchedule.unmatchedSelections.length > 0 && (
-            <div className="p-3.5 bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-2xl text-xs text-[var(--ink-secondary)] shadow-2xs">
-              <span className="font-semibold text-[var(--ink-primary)]">Unverified course choices:</span>
-              <p className="font-mono text-[11px] mt-0.5">
-                The following selections had no matching classes in this routine: {derivedSchedule.unmatchedSelections.join(", ")}
-              </p>
+            <div className="max-w-3xl mx-auto px-3.5 py-2.5 bg-[var(--status-retake-surface)] border border-[var(--status-retake-border)] rounded-xl text-xs text-[var(--status-retake)]">
+              <span className="font-medium">Unmatched selections:</span>{" "}
+              <span className="font-mono text-[11px]">
+                {derivedSchedule.unmatchedSelections.join(", ")}
+              </span>
             </div>
           )}
 
