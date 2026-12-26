@@ -9,11 +9,11 @@
   "end_date": "2026-12-31",
   "timezone": "Asia/Dhaka",
   "routine_version": "V5.0",
-  "source_notice_url": "",
-  "source_pdf_url": "",
-  "fetched_at": "2026-12-26T15:10:17.918141+00:00",
-  "published_at": "2026-12-26T15:10:20.271757+00:00",
-  "source_checksum": "local-file-checksum",
+  "source_notice_url": "https://webbackend.daffodilvarsity.edu.bd/department/eee/notice-detail/4048",
+  "source_pdf_url": "https://webbackend.daffodilvarsity.edu.bd/download-file/4427",
+  "fetched_at": "2026-12-26T19:46:44.115275+00:00",
+  "published_at": "2026-12-26T19:46:48.632360+00:00",
+  "source_checksum": "4a2aafde835e18771d2f47069f7a1041e1d5b2cccad92b87c43519b409ac3c10",
   "classes": [
     {
       "id": "eee_5da1cab71449",
