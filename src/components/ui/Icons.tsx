@@ -30,7 +30,7 @@ import {
   Search,
   RotateCcw,
   ArrowRight,
-  Share2,
+  Share,
   Layers,
   BookOpen,
   Star,
@@ -43,59 +43,59 @@ export interface IconProps extends React.SVGProps<SVGSVGElement> {
   size?: number | string;
 }
 
-export function CalendarIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function CalendarIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Calendar className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function GridIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function GridIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <LayoutGrid className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function SlidersIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function SlidersIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <SlidersHorizontal className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function DownloadIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function DownloadIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Download className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function TransferIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function TransferIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <ArrowLeftRight className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function ClockIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function ClockIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Clock className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function MapPinIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function MapPinIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <MapPin className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function UserIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function UserIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <User className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function RadioIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function RadioIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Radio className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function AlertCircleIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function AlertCircleIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <AlertCircle className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function ChevronRightIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function ChevronRightIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <ChevronRight className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function ChevronLeftIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function ChevronLeftIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <ChevronLeft className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function ChevronDownIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function ChevronDownIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <ChevronDown className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function ChevronUpIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function ChevronUpIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <ChevronUp className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
@@ -103,79 +103,79 @@ export function CheckIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...
   return <Check className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function CoffeeIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function CoffeeIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Coffee className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function SparklesIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function SparklesIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Sparkles className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function MoonIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function MoonIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Moon className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function SunIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function SunIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Sun className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function InfoIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function InfoIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Info className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function BellIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function BellIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Bell className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function HelpCircleIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function HelpCircleIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <HelpCircle className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function TrashIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function TrashIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Trash2 className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function PlusIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function PlusIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Plus className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function FileTextIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function FileTextIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <FileText className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function ImageIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function ImageIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <LucideImage className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function XIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function XIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <X className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function SearchIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function SearchIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Search className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function RotateCcwIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function RotateCcwIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <RotateCcw className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function ArrowRightIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function ArrowRightIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <ArrowRight className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function ShareIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
-  return <Share2 className={className} size={size} strokeWidth={strokeWidth} {...props} />;
+export function ShareIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
+  return <Share className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function LayersIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function LayersIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Layers className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function CopyIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function CopyIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <Copy className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
-export function BookOpenIcon({ className = "w-4 h-4", size, strokeWidth = 1.75, ...props }: IconProps) {
+export function BookOpenIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
   return <BookOpen className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
@@ -194,7 +194,13 @@ export function RoutineKitMark({ className = "w-7 h-7", size, ...props }: IconPr
       aria-hidden="true"
       {...props}
     >
-      <rect width="64" height="64" rx="16" fill="#0F766E" />
+      <defs>
+        <linearGradient id="rk-minimal-bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#12847B" />
+          <stop offset="100%" stopColor="#0C635C" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#rk-minimal-bg)" />
       <rect
         x="0.75"
         y="0.75"
@@ -202,7 +208,7 @@ export function RoutineKitMark({ className = "w-7 h-7", size, ...props }: IconPr
         height="62.5"
         rx="15.25"
         stroke="#FFFFFF"
-        strokeOpacity="0.1"
+        strokeOpacity="0.12"
         strokeWidth="1.5"
       />
       <path
