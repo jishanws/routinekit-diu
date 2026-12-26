@@ -1,9 +1,10 @@
 {
+  "department": "CSE",
   "current_version": "V5.1",
   "semester_id": "2026-fall",
   "semester_label": "Fall 2026",
   "source_date": "2026-12-26",
-  "last_successful_refresh": "2026-12-26T10:40:33.909823+00:00",
+  "last_successful_refresh": "2026-12-26T15:09:22.528816+00:00",
   "is_stale": false,
   "under_review": false,
   "total_classes": 1631,

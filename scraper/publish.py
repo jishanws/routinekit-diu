@@ -2,24 +2,94 @@ import json
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 
-from scraper.config import PUBLIC_DATA_DIR, LAST_GOOD_DIR, SEMESTER_CONFIG
+from scraper.config import (
+    DEPARTMENTS,
+    DEPARTMENTS_DATA_DIR,
+    LAST_GOOD_DIR,
+    PUBLIC_DATA_DIR,
+    SEMESTER_CONFIG,
+    get_department_config,
+)
+
+
+def _write_departments_manifest() -> None:
+    """Writes public/data/departments.json summarizing all published departments."""
+    items = []
+    for dept_id, cfg in DEPARTMENTS.items():
+        dept_dir = DEPARTMENTS_DATA_DIR / dept_id
+        status_file = dept_dir / "status.json"
+        routine_file = dept_dir / "routine-latest.json"
+
+        # Fall back to legacy root files for CSE if not yet mirrored
+        if not routine_file.exists() and dept_id == "cse" and (PUBLIC_DATA_DIR / "routine-latest.json").exists():
+            routine_file = PUBLIC_DATA_DIR / "routine-latest.json"
+            status_file = PUBLIC_DATA_DIR / "status.json"
+
+        if not routine_file.exists():
+            continue
+
+        version = ""
+        total_classes = 0
+        if status_file.exists():
+            try:
+                st = json.loads(status_file.read_text(encoding="utf-8"))
+                version = st.get("current_version", "")
+                total_classes = st.get("total_classes", 0)
+            except Exception:
+                pass
+
+        items.append({
+            "id": cfg["id"],
+            "code": cfg["code"],
+            "name": cfg["name"],
+            "short_name": cfg["short_name"],
+            "cohort_label": cfg["cohort_label"],
+            "routine_url": f"/data/departments/{dept_id}/routine-latest.json",
+            "status_url": f"/data/departments/{dept_id}/status.json",
+            "routine_version": version,
+            "total_classes": total_classes,
+            "academic_days": cfg["required_days"],
+            "slots": cfg["slots"],
+        })
+
+    manifest = {
+        "schema_version": "1.0",
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "departments": items,
+    }
+    (PUBLIC_DATA_DIR / "departments.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
 
 
 def publish_success_dataset(
     classes: List[Dict[str, Any]],
     metadata: Dict[str, Any],
     pdf_path: Path,
+    dept_id: str = "cse",
+    teachers: Optional[Dict[str, Dict[str, str]]] = None,
 ) -> None:
+    dept_cfg = get_department_config(dept_id)
+    dept_key = dept_cfg["id"]
+    dept_code = dept_cfg["code"]
+
+    dept_public_dir = DEPARTMENTS_DATA_DIR / dept_key
+    dept_last_good_dir = LAST_GOOD_DIR / dept_key
+
     PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    LAST_GOOD_DIR.mkdir(parents=True, exist_ok=True)
+    dept_public_dir.mkdir(parents=True, exist_ok=True)
+    dept_last_good_dir.mkdir(parents=True, exist_ok=True)
 
     now_iso = datetime.now(timezone.utc).isoformat()
 
-    # Build clean PublishedRoutine payload
-    published_routine = {
+    published_routine: Dict[str, Any] = {
         "schema_version": "1.0",
+        "department": dept_code,
+        "department_name": dept_cfg["name"],
+        "cohort_label": dept_cfg["cohort_label"],
         "semester_id": SEMESTER_CONFIG["id"],
         "semester_label": SEMESTER_CONFIG["label"],
         "start_date": SEMESTER_CONFIG["start_date"],
@@ -36,32 +106,28 @@ def publish_success_dataset(
             for c in classes
         ],
     }
+    if teachers:
+        published_routine["teachers"] = teachers
 
-    # Write routine-latest.json
-    target_routine_json = PUBLIC_DATA_DIR / "routine-latest.json"
-    target_routine_json.write_text(
-        json.dumps(published_routine, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
+    routine_json_text = json.dumps(published_routine, indent=2, ensure_ascii=False)
 
-    # Backup to last_known_good.json
-    backup_routine_json = LAST_GOOD_DIR / "last_known_good.json"
-    backup_routine_json.write_text(
-        json.dumps(published_routine, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
+    # 1. Write per-department routine-latest.json and last_known_good.json
+    target_dept_json = dept_public_dir / "routine-latest.json"
+    target_dept_json.write_text(routine_json_text, encoding="utf-8")
+    (dept_last_good_dir / "last_known_good.json").write_text(routine_json_text, encoding="utf-8")
 
-    # Backup PDF and copy to public if exists
+    # 2. Backup PDF per-department
     if pdf_path.exists():
-        target_last_good = LAST_GOOD_DIR / "last_known_good.pdf"
+        target_last_good = dept_last_good_dir / "last_known_good.pdf"
         if pdf_path.resolve() != target_last_good.resolve():
             shutil.copy2(pdf_path, target_last_good)
-        target_public = PUBLIC_DATA_DIR / "routine-latest.pdf"
-        if pdf_path.resolve() != target_public.resolve():
-            shutil.copy2(pdf_path, target_public)
+        target_public_pdf = dept_public_dir / "routine-latest.pdf"
+        if pdf_path.resolve() != target_public_pdf.resolve():
+            shutil.copy2(pdf_path, target_public_pdf)
 
-    # Update status.json
+    # 3. Write per-department status.json
     status_data = {
+        "department": dept_code,
         "current_version": metadata.get("routine_version", "V1.0"),
         "semester_id": SEMESTER_CONFIG["id"],
         "semester_label": SEMESTER_CONFIG["label"],
@@ -70,23 +136,39 @@ def publish_success_dataset(
         "is_stale": False,
         "under_review": False,
         "total_classes": len(classes),
-        "notes": f"Successfully parsed and published from DIU CSE notice ({metadata.get('routine_version', '')}).",
+        "notes": f"Successfully parsed and published from DIU {dept_code} notice ({metadata.get('routine_version', '')}).",
     }
+    status_text = json.dumps(status_data, indent=2, ensure_ascii=False)
+    (dept_public_dir / "status.json").write_text(status_text, encoding="utf-8")
 
-    (PUBLIC_DATA_DIR / "status.json").write_text(
-        json.dumps(status_data, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
+    # 4. Backward-compatible root publish for CSE
+    if dept_cfg.get("legacy_root_publish"):
+        (PUBLIC_DATA_DIR / "routine-latest.json").write_text(routine_json_text, encoding="utf-8")
+        (LAST_GOOD_DIR / "last_known_good.json").write_text(routine_json_text, encoding="utf-8")
+        (PUBLIC_DATA_DIR / "status.json").write_text(status_text, encoding="utf-8")
+        if pdf_path.exists():
+            legacy_lg_pdf = LAST_GOOD_DIR / "last_known_good.pdf"
+            if pdf_path.resolve() != legacy_lg_pdf.resolve():
+                shutil.copy2(pdf_path, legacy_lg_pdf)
+            legacy_pub_pdf = PUBLIC_DATA_DIR / "routine-latest.pdf"
+            if pdf_path.resolve() != legacy_pub_pdf.resolve():
+                shutil.copy2(pdf_path, legacy_pub_pdf)
 
-    print(f"Successfully published {len(classes)} classes to {target_routine_json}")
+    _write_departments_manifest()
+    print(f"Successfully published {len(classes)} {dept_code} classes to {target_dept_json}")
 
 
-def record_failure_status(error_message: str) -> None:
+def record_failure_status(error_message: str, dept_id: str = "cse") -> None:
     """
     On failure, preserves existing routine-latest.json and flags under_review / is_stale in status.json
     """
-    PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    status_file = PUBLIC_DATA_DIR / "status.json"
+    dept_cfg = get_department_config(dept_id)
+    dept_key = dept_cfg["id"]
+    dept_code = dept_cfg["code"]
+
+    dept_public_dir = DEPARTMENTS_DATA_DIR / dept_key
+    dept_public_dir.mkdir(parents=True, exist_ok=True)
+    status_file = dept_public_dir / "status.json"
 
     prev_status = {}
     if status_file.exists():
@@ -96,6 +178,7 @@ def record_failure_status(error_message: str) -> None:
             pass
 
     status_data = {
+        "department": dept_code,
         "current_version": prev_status.get("current_version", "V1.0"),
         "semester_id": prev_status.get("semester_id", SEMESTER_CONFIG["id"]),
         "semester_label": prev_status.get("semester_label", SEMESTER_CONFIG["label"]),
@@ -104,11 +187,13 @@ def record_failure_status(error_message: str) -> None:
         "is_stale": True,
         "under_review": True,
         "error_reason": error_message,
-        "notes": f"Scraper failure encountered: {error_message}. Preserving previous good dataset.",
+        "notes": f"Scraper failure encountered for {dept_code}: {error_message}. Preserving previous good dataset.",
     }
 
-    status_file.write_text(
-        json.dumps(status_data, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
-    print(f"Recorded failure status without overwriting routine dataset: {error_message}")
+    status_text = json.dumps(status_data, indent=2, ensure_ascii=False)
+    status_file.write_text(status_text, encoding="utf-8")
+
+    if dept_cfg.get("legacy_root_publish"):
+        (PUBLIC_DATA_DIR / "status.json").write_text(status_text, encoding="utf-8")
+
+    print(f"Recorded {dept_code} failure status without overwriting routine dataset: {error_message}")

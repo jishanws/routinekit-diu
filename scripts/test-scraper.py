@@ -19,6 +19,12 @@ from scraper.parser import (
     is_lab_cell,
 )
 from scraper.validator import validate_routine_dataset
+from scraper.eee_parser import (
+    normalize_eee_room,
+    parse_eee_lts,
+    parse_eee_course_cell,
+    merge_consecutive_eee_slots,
+)
 
 
 class TestScraperParser(unittest.TestCase):
@@ -110,6 +116,50 @@ class TestScraperParser(unittest.TestCase):
         )
         self.assertFalse(is_valid2)
         self.assertTrue(any("Too many unparsed course cells" in e for e in report2["errors"]))
+
+    def test_eee_parser_helpers_and_merging(self):
+        self.assertEqual(normalize_eee_room("301"), "EEE-301")
+        self.assertEqual(normalize_eee_room("Civil-A (303) Chemistry Lab"), "CIVIL-A (303) CHEMISTRY LAB")
+        self.assertEqual(parse_eee_lts("2-2 B"), ("2-2", "B", ""))
+        self.assertEqual(parse_eee_lts("1-2 E1"), ("1-2", "E", "E1"))
+        self.assertEqual(parse_eee_lts("3-2 R"), ("3-2", "RE", ""))
+        self.assertEqual(parse_eee_course_cell("0713-325 D"), ("0713-325", "D"))
+        self.assertEqual(parse_eee_course_cell("0713-224 B1"), ("0713-224", "B1"))
+
+        raw = [
+            {
+                "id": "a",
+                "courseCode": "0713-224",
+                "batch": "2-2",
+                "section": "B",
+                "subsection": "B1",
+                "day": "Sunday",
+                "startTime": "09:30",
+                "endTime": "10:30",
+                "room": "EEE-101",
+                "instructor": "SH",
+                "classType": "lab",
+                "rawSlot": "09:30-10:30",
+            },
+            {
+                "id": "b",
+                "courseCode": "0713-224",
+                "batch": "2-2",
+                "section": "B",
+                "subsection": "B1",
+                "day": "Sunday",
+                "startTime": "10:30",
+                "endTime": "11:30",
+                "room": "EEE-101",
+                "instructor": "SH",
+                "classType": "lab",
+                "rawSlot": "10:30-11:30",
+            },
+        ]
+        merged = merge_consecutive_eee_slots(raw)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["startTime"], "09:30")
+        self.assertEqual(merged[0]["endTime"], "11:30")
 
 
 if __name__ == "__main__":

@@ -17,16 +17,26 @@ export interface RoutineClass {
   day: DayOfWeek;
   startTime: string; // 24-hr format "HH:MM" e.g. "08:30"
   endTime: string; // 24-hr format "HH:MM" e.g. "10:00"
-  room: string; // e.g. "AB4-602"
-  instructor: string; // e.g. "MNA" or full name
+  room: string; // e.g. "AB4-602" or "EEE-301"
+  instructor: string; // e.g. "MNA" or "SKS"
+  instructorName?: string; // Full faculty name when provided in official PDF
+  instructorEmail?: string; // Official DIU email when provided in PDF
   classType: ClassType;
   rawSlot?: string; // e.g. "08:30-10:00" from source
   slotIndex?: number; // mapped time slot index
   isCustom?: boolean;
 }
 
+export interface TeacherDirectoryEntry {
+  name: string;
+  email?: string;
+}
+
 export interface PublishedRoutine {
   schema_version: string;
+  department?: string; // e.g. "CSE", "EEE"
+  department_name?: string; // e.g. "Electrical & Electronic Engineering"
+  cohort_label?: string; // e.g. "Batch" (CSE) or "Level-Term" (EEE)
   semester_id: string; // e.g. "2026-fall"
   semester_label: string; // e.g. "Fall 2026"
   start_date: string; // "YYYY-MM-DD" e.g. "2026-09-01"
@@ -38,6 +48,7 @@ export interface PublishedRoutine {
   fetched_at: string; // ISO 8601
   published_at: string; // ISO 8601
   source_checksum: string; // sha256
+  teachers?: Record<string, TeacherDirectoryEntry>;
   classes: RoutineClass[];
 }
 

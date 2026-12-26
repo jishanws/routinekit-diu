@@ -381,8 +381,18 @@ export default function ClassDetailModal({
                           <>
                             <span className="text-[var(--ink-faint)]">·</span>
                             <span className="font-sans text-[var(--ink-secondary)]">
-                              {session.instructor}
+                              {session.instructorName
+                                ? `${session.instructor} (${session.instructorName})`
+                                : session.instructor}
                             </span>
+                            {session.instructorEmail && (
+                              <a
+                                href={`mailto:${session.instructorEmail}`}
+                                className="text-[11px] text-[var(--accent-text)] hover:underline truncate max-w-[200px]"
+                              >
+                                {session.instructorEmail}
+                              </a>
+                            )}
                           </>
                         )}
                       </div>

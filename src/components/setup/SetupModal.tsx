@@ -20,6 +20,13 @@ import {
 } from "@/lib/routine/schedule";
 import { ACADEMIC_DAYS, formatTimeSlot12 } from "@/lib/routine/calendarLayout";
 import { getCourseTitle } from "@/lib/routine/courseCatalog";
+import {
+  COMING_SOON_DEPARTMENTS,
+  SUPPORTED_DEPARTMENTS,
+  getDepartmentMeta,
+  normalizeDepartmentCode,
+} from "@/lib/routine/departments";
+import { fetchPublishedRoutine, getCachedRoutine } from "@/lib/routine/loader";
 import ResponsiveSheet from "@/components/ui/ResponsiveSheet";
 import {
   XIcon,
@@ -53,6 +60,14 @@ function getAvailableBatches(routine: PublishedRoutine): string[] {
       }
     });
     cached = Array.from(set).sort((a, b) => {
+      // EEE Level-Term format (e.g. "1-1", "2-2", "4-3") sorts ascending
+      const ltA = a.match(/^(\d+)-(\d+)$/);
+      const ltB = b.match(/^(\d+)-(\d+)$/);
+      if (ltA && ltB) {
+        const diffL = parseInt(ltA[1], 10) - parseInt(ltB[1], 10);
+        if (diffL !== 0) return diffL;
+        return parseInt(ltA[2], 10) - parseInt(ltB[2], 10);
+      }
       const numA = parseInt(a, 10);
       const numB = parseInt(b, 10);
       if (!isNaN(numA) && !isNaN(numB)) return numB - numA;
@@ -116,7 +131,41 @@ export default function SetupModal({
   onSave,
 }: SetupModalProps) {
   // Department state (defaults to "CSE")
-  const [department, setDepartment] = useState<string>(currentSetup.department || "CSE");
+  const [department, setDepartment] = useState<string>(
+    normalizeDepartmentCode(currentSetup.department)
+  );
+  const [activeRoutine, setActiveRoutine] = useState<PublishedRoutine>(routine);
+  const [isLoadingDept, setIsLoadingDept] = useState(false);
+
+  const deptMeta = useMemo(() => getDepartmentMeta(department), [department]);
+  const cohortWord = deptMeta.cohortLabel; // "Batch" (CSE) or "Level-Term" (EEE)
+
+  const handleDepartmentChange = async (nextDeptRaw: string) => {
+    const nextDept = normalizeDepartmentCode(nextDeptRaw);
+    if (nextDept === department) return;
+    setDepartment(nextDept);
+    setBatch("none");
+    setSection("none");
+    setCourses([]);
+    setSelectedCourseCode("");
+    setSelectedOfferingKey("");
+    setSearchQuery("");
+
+    const cached = getCachedRoutine(nextDept);
+    if (cached) {
+      setActiveRoutine(cached);
+    }
+
+    setIsLoadingDept(true);
+    try {
+      const loaded = await fetchPublishedRoutine(nextDept);
+      setActiveRoutine(loaded);
+    } catch (err) {
+      console.error(`Failed to load ${nextDept} routine:`, err);
+    } finally {
+      setIsLoadingDept(false);
+    }
+  };
 
   // Base batch and section state (defaults to "none", always whole sections A, B, C)
   const [batch, setBatch] = useState<string>(currentSetup.batch || "none");
@@ -180,14 +229,14 @@ export default function SetupModal({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Distinct student batches (cached per routine instance)
-  const availableBatches = useMemo(() => getAvailableBatches(routine), [routine]);
+  // Distinct student batches / level-terms (cached per routine instance)
+  const availableBatches = useMemo(() => getAvailableBatches(activeRoutine), [activeRoutine]);
 
   // Distinct base sections for the selected batch (always whole sections: A, B, C, etc.)
   const availableSectionsForBatch = useMemo(() => {
     if (!batch || batch.toLowerCase() === "none") return [];
     const bUpper = batch.trim().toUpperCase();
-    const batchClasses = routine.classes.filter(
+    const batchClasses = activeRoutine.classes.filter(
       (c) => c.batch.trim().toUpperCase() === bUpper
     );
 
@@ -199,10 +248,10 @@ export default function SetupModal({
     });
 
     return Array.from(set).sort();
-  }, [routine, batch]);
+  }, [activeRoutine, batch]);
 
   // Distinct courses in the routine with courseCode (cached per routine instance)
-  const allCourses = useMemo(() => getAllCourses(routine), [routine]);
+  const allCourses = useMemo(() => getAllCourses(activeRoutine), [activeRoutine]);
 
   // Filtered courses based on search query and retake-only toggle
   const filteredCourses = useMemo(() => {
@@ -225,7 +274,7 @@ export default function SetupModal({
     if (!selectedCourseCode) return [];
 
     const cleanTargetCode = formatCourseCode(selectedCourseCode);
-    const candidateClasses = getRoutineCourseCodeMap(routine).get(cleanTargetCode) || [];
+    const candidateClasses = getRoutineCourseCodeMap(activeRoutine).get(cleanTargetCode) || [];
 
     const map = new Map<string, RoutineClass[]>();
     candidateClasses.forEach((c) => {
@@ -282,7 +331,7 @@ export default function SetupModal({
     });
 
     return offerings;
-  }, [routine, selectedCourseCode, batch, retakeOnlyFilter]);
+  }, [activeRoutine, selectedCourseCode, batch, retakeOnlyFilter]);
 
   const effectiveOfferingKey = useMemo(() => {
     if (!selectedCourseCode) return "";
@@ -303,7 +352,7 @@ export default function SetupModal({
     }
     const sections = Array.from(
       new Set(
-        routine.classes
+        activeRoutine.classes
           .filter((c) => c.batch.toUpperCase() === newBatch.toUpperCase() && c.section)
           .map((c) => c.section)
       )
@@ -312,7 +361,7 @@ export default function SetupModal({
     if (sections.length > 0) {
       const defaultSec = sections.includes(section) ? section : sections[0];
       setSection(defaultSec);
-      const batchCourses = getCoursesForBatchAndSection(routine, newBatch, defaultSec);
+      const batchCourses = getCoursesForBatchAndSection(activeRoutine, newBatch, defaultSec);
       setCourses(batchCourses);
     } else {
       setSection("none");
@@ -322,7 +371,7 @@ export default function SetupModal({
   const handleSectionChange = (newSection: string) => {
     setSection(newSection);
     if (batch !== "none" && newSection !== "none") {
-      const batchCourses = getCoursesForBatchAndSection(routine, batch, newSection);
+      const batchCourses = getCoursesForBatchAndSection(activeRoutine, batch, newSection);
       setCourses(batchCourses);
     }
   };
@@ -396,15 +445,15 @@ export default function SetupModal({
       courses,
       customCourseSchedules,
       customOverrides: currentSetup.customOverrides,
-      semester_id: routine.semester_id,
-      routine_version_seen: routine.routine_version,
+      semester_id: activeRoutine.semester_id,
+      routine_version_seen: activeRoutine.routine_version,
       saved_at: new Date().toISOString(),
     };
-  }, [currentSetup, department, batch, section, courses, customCourseSchedules, routine]);
+  }, [currentSetup, department, batch, section, courses, customCourseSchedules, activeRoutine]);
 
   const previewSchedule = useMemo(() => {
-    return derivePersonalSchedule(routine, draftSetup);
-  }, [routine, draftSetup]);
+    return derivePersonalSchedule(activeRoutine, draftSetup);
+  }, [activeRoutine, draftSetup]);
 
   const handleSaveAndApply = () => {
     onSave(draftSetup);
@@ -469,32 +518,34 @@ export default function SetupModal({
                   <DropdownMenu.Label className="px-2.5 py-1 text-[11px] font-sans font-medium text-[var(--ink-muted)]">
                     Department
                   </DropdownMenu.Label>
-                  <DropdownMenu.Item
-                    onSelect={() => setDepartment("CSE")}
-                    className={`px-2.5 py-2 rounded-lg text-xs font-sans flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
-                      department === "CSE"
-                        ? "bg-[var(--accent-surface)] text-[var(--accent-text)] font-medium"
-                        : "hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)]"
-                    }`}
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-mono font-medium">CSE</span>
-                      <span className="text-[11px] text-[var(--ink-muted)]">
-                        Computer Science
-                      </span>
-                    </div>
-                    {department === "CSE" && (
-                      <CheckIcon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
-                    )}
-                  </DropdownMenu.Item>
+                  {SUPPORTED_DEPARTMENTS.map((dept) => {
+                    const isSelected = department === dept.code;
+                    return (
+                      <DropdownMenu.Item
+                        key={dept.code}
+                        onSelect={() => handleDepartmentChange(dept.code)}
+                        className={`px-2.5 py-2 rounded-lg text-xs font-sans flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
+                          isSelected
+                            ? "bg-[var(--accent-surface)] text-[var(--accent-text)] font-medium"
+                            : "hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)]"
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono font-medium">{dept.code}</span>
+                          <span className="text-[11px] text-[var(--ink-muted)]">
+                            {dept.shortName}
+                          </span>
+                        </div>
+                        {isSelected && (
+                          <CheckIcon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
+                        )}
+                      </DropdownMenu.Item>
+                    );
+                  })}
 
                   <div className="h-px bg-[var(--surface-border-subtle)] my-1" />
 
-                  {[
-                    { code: "SWE", label: "Software Engineering" },
-                    { code: "EEE", label: "Electrical & Electronic" },
-                    { code: "BBA", label: "Business Administration" },
-                  ].map((dept) => (
+                  {COMING_SOON_DEPARTMENTS.map((dept) => (
                     <div
                       key={dept.code}
                       className="px-2.5 py-1.5 rounded-lg text-xs font-sans flex items-center justify-between opacity-50 cursor-not-allowed select-none text-[var(--ink-muted)]"
@@ -527,7 +578,11 @@ export default function SetupModal({
                   }`}
                 >
                   <span>
-                    {batch === "none" ? "Batch" : `Batch ${batch}`}
+                    {isLoadingDept
+                      ? "Loading…"
+                      : batch === "none"
+                      ? cohortWord
+                      : `${cohortWord} ${batch}`}
                   </span>
                   <ChevronDownIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
                 </button>
@@ -539,7 +594,7 @@ export default function SetupModal({
                   className="z-[120] pointer-events-auto min-w-[160px] max-h-64 overflow-y-auto bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
                 >
                   <DropdownMenu.Label className="px-2.5 py-1 text-[11px] font-sans font-medium text-[var(--ink-muted)]">
-                    Select batch
+                    Select {cohortWord.toLowerCase()}
                   </DropdownMenu.Label>
                   <DropdownMenu.Item
                     onSelect={() => handleBatchChange("none")}
@@ -567,7 +622,9 @@ export default function SetupModal({
                             : "hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)]"
                         }`}
                       >
-                        <span className="tabular-nums">Batch {b}</span>
+                        <span className="tabular-nums">
+                          {cohortWord} {b}
+                        </span>
                         {isSelected && (
                           <CheckIcon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
                         )}
@@ -603,7 +660,7 @@ export default function SetupModal({
                   className="z-[120] pointer-events-auto min-w-[160px] max-h-64 overflow-y-auto bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
                 >
                   <DropdownMenu.Label className="px-2.5 py-1 text-[11px] font-sans font-medium text-[var(--ink-muted)]">
-                    Batch {batch} sections
+                    {cohortWord} {batch} sections
                   </DropdownMenu.Label>
                   <DropdownMenu.Item
                     onSelect={() => handleSectionChange("none")}

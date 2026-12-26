@@ -29,7 +29,7 @@ jobs:
 
       - name: Run routine scraper pipeline
         run: |
-          python scraper/scraper.py
+          python scraper/scraper.py --dept all
 
       - name: Commit and push changes if routine updated
         run: |
@@ -40,6 +40,6 @@ jobs:
             echo "No routine updates detected. Dataset is already current."
           else
             VERSION=$(jq -r '.current_version' public/data/status.json 2>/dev/null || echo "latest")
-            git commit -m "chore(data): auto-refresh DIU CSE routine ($VERSION)"
+            git commit -m "chore(data): auto-refresh DIU routines ($VERSION)"
             git push
           fi

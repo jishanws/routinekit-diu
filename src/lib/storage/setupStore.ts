@@ -52,6 +52,7 @@ export function validateSetupSchema(data: unknown): {
     schema_version: String(obj.schema_version || "1.0"),
     semester_id: String(obj.semester_id || "2026-fall"),
     mode: obj.mode as SetupMode,
+    department: obj.department ? String(obj.department).toUpperCase() : "CSE",
     batch: obj.batch ? String(obj.batch) : undefined,
     section: obj.section ? String(obj.section) : undefined,
     courses: Array.isArray(obj.courses)

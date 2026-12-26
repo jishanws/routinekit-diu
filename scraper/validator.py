@@ -1,6 +1,6 @@
 import re
 from typing import List, Dict, Any, Optional, Tuple
-from scraper.config import DAYS_MAP
+from scraper.config import DAYS_MAP, get_department_config
 
 REQUIRED_ACADEMIC_DAYS = {"Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"}
 
@@ -13,11 +13,16 @@ def _to_minutes(t: str) -> int:
 def validate_routine_dataset(
     classes: List[Dict[str, Any]],
     diagnostics: Optional[Dict[str, Any]] = None,
+    dept_id: str = "cse",
 ) -> Tuple[bool, Dict[str, Any]]:
     """
     Validates parsed routine dataset against strict integrity rules before publishing.
     Returns (is_valid, validation_report).
     """
+    dept_cfg = get_department_config(dept_id)
+    required_days = set(dept_cfg.get("required_days", REQUIRED_ACADEMIC_DAYS))
+    min_classes = int(dept_cfg.get("min_classes", 400))
+
     errors: List[str] = []
     warnings: List[str] = []
 
@@ -25,18 +30,19 @@ def validate_routine_dataset(
         return False, {"error": "Routine dataset is completely empty."}
 
     # 1. Minimum class count sanity threshold
-    if len(classes) < 400:
-        errors.append(f"Class count ({len(classes)}) is suspiciously low (< 400).")
+    if len(classes) < min_classes:
+        errors.append(f"Class count ({len(classes)}) is suspiciously low (< {min_classes}).")
 
-    # 2. All 6 DIU academic days (Sat-Thu) must be present
+    # 2. Required academic days must be present
     present_days = {c.get("day") for c in classes}
-    missing_days = sorted(REQUIRED_ACADEMIC_DAYS - present_days)
+    missing_days = sorted(required_days - present_days)
     if missing_days:
         errors.append(f"Missing academic days in parsed routine: {missing_days}")
 
     valid_days = set(DAYS_MAP.values())
     time_regex = re.compile(r"^\d{2}:\d{2}$")
-    course_regex = re.compile(r"^[A-Z]{2,6}\s*\d{3,4}$", re.I)
+    # Support both standard letter+digit codes (CSE 311, EEE 101) and BNQF numeric codes (0713-325)
+    course_regex = re.compile(r"^([A-Z]{2,6}\s*-?\s*\d{3,4}|\d{4}-\d{3,4})$", re.I)
 
     seen_ids = set()
     duplicate_ids = 0
@@ -94,7 +100,7 @@ def validate_routine_dataset(
     if duplicate_ids > 0:
         errors.append(f"Found {duplicate_ids} duplicate class IDs.")
 
-    # 4. Detect same-room, same-time double bookings (strong signal of column-shift corruption)
+    # 4. Detect same-room, same-time double bookings (excluding co-taught same course + teacher stacked cells)
     room_clashes = 0
     for (day, room), slot_list in room_schedule.items():
         if len(slot_list) < 2:
@@ -105,6 +111,12 @@ def validate_routine_dataset(
                 if max(_to_minutes(a["startTime"]), _to_minutes(b["startTime"])) < min(
                     _to_minutes(a["endTime"]), _to_minutes(b["endTime"])
                 ):
+                    # Combined/stacked sections sharing the exact same course & instructor in one room
+                    if (
+                        a.get("courseCode") == b.get("courseCode")
+                        and a.get("instructor") == b.get("instructor")
+                    ):
+                        continue
                     room_clashes += 1
 
     if room_clashes > 10:
@@ -132,6 +144,7 @@ def validate_routine_dataset(
 
     report = {
         "is_valid": is_valid,
+        "department": dept_cfg["code"],
         "total_classes": len(classes),
         "unique_batches": len(set(c.get("batch") for c in classes)),
         "unique_sections": len(set(f"{c.get('batch')}_{c.get('section')}" for c in classes)),

@@ -6,7 +6,7 @@ import requests
 from bs4 import BeautifulSoup
 import urllib3
 
-from scraper.config import NOTICE_URL, ALLOWED_DOMAINS, LAST_GOOD_DIR
+from scraper.config import ALLOWED_DOMAINS, LAST_GOOD_DIR, get_department_config
 
 # Suppress insecure request warnings if server lacks full cert chain
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -26,13 +26,17 @@ def is_allowed_domain(url: str) -> bool:
     return any(hostname == allowed or hostname.endswith("." + allowed) for allowed in ALLOWED_DOMAINS)
 
 
-def discover_latest_routine_notice() -> dict:
+def discover_latest_routine_notice(dept_id: str = "cse") -> dict:
     """
-    Scrapes the DIU CSE notice board and finds the newest Class Routine notice,
+    Scrapes the DIU department notice board and finds the newest Class Routine notice,
     strictly excluding exam or improvement routines.
     """
-    print(f"Fetching DIU CSE notice board: {NOTICE_URL}")
-    response = SESSION.get(NOTICE_URL, timeout=30, verify=False)
+    dept_cfg = get_department_config(dept_id)
+    notice_url = dept_cfg["notice_url"]
+    dept_code = dept_cfg["code"]
+
+    print(f"Fetching DIU {dept_code} notice board: {notice_url}")
+    response = SESSION.get(notice_url, timeout=30, verify=False)
     response.raise_for_status()
 
     soup = BeautifulSoup(response.text, "html.parser")
@@ -45,18 +49,18 @@ def discover_latest_routine_notice() -> dict:
 
         # Match class routine, exclude exams / improvement / tests
         if "class routine" in text_lower and not any(
-            ex in text_lower for ex in ["exam", "improvement", "midterm", "final exam"]
+            ex in text_lower for ex in ["exam", "improvement", "midterm", "mid-term", "final exam"]
         ):
-            full_url = urljoin(NOTICE_URL, href)
+            full_url = urljoin(notice_url, href)
             candidates.append({"text": text, "url": full_url})
 
     if not candidates:
-        raise RuntimeError("No valid class routine notices found on DIU notice board.")
+        raise RuntimeError(f"No valid class routine notices found on DIU {dept_code} notice board.")
 
     latest = candidates[0]
-    print(f"Discovered routine notice: {latest['text']} -> {latest['url']}")
+    print(f"Discovered {dept_code} routine notice: {latest['text']} -> {latest['url']}")
 
-    # Extract version if present in text e.g. "Version 4.1" or "V4.1"
+    # Extract version if present in text e.g. "Version 5.0" or "V4.1"
     v_match = re.search(r"(?:Version|V)\s*(\d+(?:\.\d+)?)", latest["text"], re.IGNORECASE)
     routine_version = f"V{v_match.group(1)}" if v_match else "V1.0"
 
@@ -95,7 +99,7 @@ def download_routine_pdf(pdf_url: str, dest_path: Path) -> dict:
     """
     Downloads routine PDF with strict safety checks:
     - Domain allowlist
-    - 30s timeout
+    - 45s timeout
     - Content size check (10KB to 25MB)
     - Returns SHA256 checksum and bytes written
     """
@@ -106,7 +110,6 @@ def download_routine_pdf(pdf_url: str, dest_path: Path) -> dict:
     response = SESSION.get(pdf_url, timeout=45, stream=True, verify=False)
     response.raise_for_status()
 
-    # Content length verification if provided by header
     content_len = response.headers.get("Content-Length")
     if content_len:
         size_bytes = int(content_len)
@@ -140,8 +143,13 @@ def download_routine_pdf(pdf_url: str, dest_path: Path) -> dict:
     }
 
 
-def get_last_known_good_pdf() -> Path | None:
-    fallback_file = LAST_GOOD_DIR / "last_known_good.pdf"
-    if fallback_file.exists():
-        return fallback_file
+def get_last_known_good_pdf(dept_id: str = "cse") -> Path | None:
+    dept_key = (dept_id or "cse").strip().lower()
+    dept_fallback = LAST_GOOD_DIR / dept_key / "last_known_good.pdf"
+    if dept_fallback.exists():
+        return dept_fallback
+    if dept_key == "cse":
+        legacy_fallback = LAST_GOOD_DIR / "last_known_good.pdf"
+        if legacy_fallback.exists():
+            return legacy_fallback
     return None

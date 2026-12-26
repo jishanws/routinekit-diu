@@ -9,6 +9,7 @@ import {
   CohortBreakdown,
 } from "@/types/routine";
 import { fetchPublishedRoutine, fetchRoutineStatus, getCachedRoutine } from "@/lib/routine/loader";
+import { getDepartmentMeta, normalizeDepartmentCode } from "@/lib/routine/departments";
 import {
   derivePersonalSchedule,
   checkRoutineVersionDrift,
@@ -56,8 +57,9 @@ export default function Home() {
     // 1. Instant Cache Hydration: If routine was cached, load immediately in 0ms!
     Promise.resolve().then(() => {
       if (!isMounted) return;
-      const cachedRoutine = getCachedRoutine();
       const saved = loadSavedSetup();
+      const targetDept = normalizeDepartmentCode(saved?.department);
+      const cachedRoutine = getCachedRoutine(targetDept);
 
       if (cachedRoutine) {
         setRoutine(cachedRoutine);
@@ -82,12 +84,14 @@ export default function Home() {
 
     // 2. Network verification / background refresh
     async function init() {
-      const cachedRoutine = getCachedRoutine();
+      const savedInit = loadSavedSetup();
+      const targetDept = normalizeDepartmentCode(savedInit?.department);
+      const cachedRoutine = getCachedRoutine(targetDept);
       try {
         if (!cachedRoutine && isMounted) {
           setLoading(true);
         }
-        const routineData = await fetchPublishedRoutine();
+        const routineData = await fetchPublishedRoutine(targetDept);
         if (!isMounted) return;
         setRoutine(routineData);
 
@@ -165,10 +169,11 @@ export default function Home() {
 
     async function checkUpdate() {
       try {
-        const status = await fetchRoutineStatus();
+        const activeDept = normalizeDepartmentCode(setup.department);
+        const status = await fetchRoutineStatus(activeDept);
         if (isCancelled || !status.current_version) return;
         if (routine && routine.routine_version !== status.current_version) {
-          const updatedRoutine = await fetchPublishedRoutine();
+          const updatedRoutine = await fetchPublishedRoutine(activeDept);
           if (!isCancelled) {
             setRoutine(updatedRoutine);
           }
@@ -196,7 +201,7 @@ export default function Home() {
       window.removeEventListener("focus", handleFocus);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [routine]);
+  }, [routine, setup.department]);
 
   // Check and handle incoming share links (hash #share=... or #s=... or query params)
   useEffect(() => {
@@ -289,8 +294,20 @@ export default function Home() {
   }, [routine, activeSetup]);
 
   const handleSaveSetup = (newSetup: StudentSetup) => {
+    const prevDept = normalizeDepartmentCode(setup.department);
+    const nextDept = normalizeDepartmentCode(newSetup.department);
     setSetup(newSetup);
     saveSetup(newSetup);
+
+    if (nextDept !== prevDept) {
+      const cached = getCachedRoutine(nextDept);
+      if (cached) {
+        setRoutine(cached);
+      }
+      fetchPublishedRoutine(nextDept)
+        .then((loaded) => setRoutine(loaded))
+        .catch((err) => console.error(`Failed to switch routine to ${nextDept}:`, err));
+    }
   };
 
   const handleApplyShared = () => {
@@ -420,11 +437,12 @@ export default function Home() {
     const retakeCnt = retakeCourses.size;
     const othersCnt = othersCourses.size;
 
+    const cohortWord = getDepartmentMeta(activeSetup.department).cohortLabel;
     let base = "Not Configured";
     if (hasBatch && hasSection) {
-      base = `Batch ${activeSetup.batch} · ${activeSetup.section}`;
+      base = `${cohortWord} ${activeSetup.batch} · ${activeSetup.section}`;
     } else if (hasBatch) {
-      base = `Batch ${activeSetup.batch}`;
+      base = `${cohortWord} ${activeSetup.batch}`;
     } else if (activeSetup.courses.length > 0) {
       base = `${activeSetup.courses.length} Course${activeSetup.courses.length > 1 ? "s" : ""}`;
     }
@@ -449,6 +467,7 @@ export default function Home() {
   }, [
     derivedSchedule.items,
     derivedSchedule.conflicts.length,
+    activeSetup.department,
     activeSetup.batch,
     activeSetup.section,
     activeSetup.mode,
@@ -461,11 +480,12 @@ export default function Home() {
     const hasBatch = activeSetup.batch && activeSetup.batch !== "none";
     const hasSection = activeSetup.section && activeSetup.section !== "none";
 
+    const cohortWord = getDepartmentMeta(activeSetup.department).cohortLabel;
     let base = "Not Configured";
     if (hasBatch && hasSection) {
-      base = `Batch ${activeSetup.batch}_${activeSetup.section}`;
+      base = `${cohortWord} ${activeSetup.batch}_${activeSetup.section}`;
     } else if (hasBatch) {
-      base = `Batch ${activeSetup.batch}`;
+      base = `${cohortWord} ${activeSetup.batch}`;
     } else if (activeSetup.courses.length > 0) {
       base = `${activeSetup.courses.length} course${activeSetup.courses.length > 1 ? "s" : ""}`;
     }
@@ -482,7 +502,7 @@ export default function Home() {
     }
 
     return tags.length > 0 ? `${base} (${tags.join(", ")})` : base;
-  }, [cohortBreakdown, activeSetup.batch, activeSetup.section, activeSetup.courses.length]);
+  }, [cohortBreakdown, activeSetup.department, activeSetup.batch, activeSetup.section, activeSetup.courses.length]);
 
   return (
     <AppShell

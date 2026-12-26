@@ -1,9 +1,10 @@
 // RoutineKit Service Worker (Offline First & Fast Timetable Access)
-const CACHE_NAME = "routinekit-v2";
+const CACHE_NAME = "routinekit-v3";
 const DATA_CACHE_NAME = "routinekit-data-v2";
 
 const PRECACHE_ASSETS = [
   "/",
+  "/rooms",
   "/manifest.json",
   "/favicon.ico",
   "/icon.svg",
@@ -104,7 +105,7 @@ self.addEventListener("fetch", (event) => {
           return networkResponse;
         })
         .catch(() => {
-          return caches.match("/").then((cachedHome) => cachedHome || caches.match(request));
+          return caches.match(request).then((cachedPage) => cachedPage || caches.match("/"));
         })
     );
     return;

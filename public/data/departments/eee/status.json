@@ -1,0 +1,12 @@
+{
+  "department": "EEE",
+  "current_version": "V5.0",
+  "semester_id": "2026-fall",
+  "semester_label": "Fall 2026",
+  "source_date": "2026-12-26",
+  "last_successful_refresh": "2026-12-26T15:10:20.271757+00:00",
+  "is_stale": false,
+  "under_review": false,
+  "total_classes": 566,
+  "notes": "Successfully parsed and published from DIU EEE notice (V5.0)."
+}

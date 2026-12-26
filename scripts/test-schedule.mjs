@@ -733,7 +733,7 @@ const cse314Setup = {
   mode: "courses",
   batch: "none",
   section: "none",
-  courses: [{ courseCode: "CSE314", batch: "General", section: "RE_A1(1.5C)", isRetake: true }],
+  courses: [{ courseCode: "CSE314", batch: "RE", section: "A1(1.5C)", isRetake: true }],
   saved_at: new Date().toISOString(),
 };
 const cse314Derived = derivePersonalSchedule(routine, cse314Setup);

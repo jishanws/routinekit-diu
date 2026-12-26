@@ -63,6 +63,7 @@ export function parseBuildingCode(
     const r = parts.slice(1).join("-").trim();
     let label = b;
     if (b === "KT") label = "Knowledge Tower";
+    else if (b === "EEE") label = "EEE Building";
     else if (b === "ANX1") label = "Annex 1";
     else if (b === "ANX2") label = "Annex 2";
     else if (b === "ANX") label = "Annex Building";

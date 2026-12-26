@@ -36,6 +36,8 @@ import {
   Star,
   ExternalLink,
   Copy,
+  DoorOpen,
+  Building2,
 } from "lucide-react";
 
 export interface IconProps extends React.SVGProps<SVGSVGElement> {
@@ -179,10 +181,19 @@ export function BookOpenIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, .
   return <BookOpen className={className} size={size} strokeWidth={strokeWidth} {...props} />;
 }
 
+export function DoorOpenIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
+  return <DoorOpen className={className} size={size} strokeWidth={strokeWidth} {...props} />;
+}
+
+export function BuildingIcon({ className = "w-4 h-4", size, strokeWidth = 1.6, ...props }: IconProps) {
+  return <Building2 className={className} size={size} strokeWidth={strokeWidth} {...props} />;
+}
+
 /**
  * RoutineKit Official Academic Mark & Crest
  */
 export function RoutineKitMark({ className = "w-7 h-7", size, ...props }: IconProps) {
+  const gradId = React.useId();
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -195,12 +206,12 @@ export function RoutineKitMark({ className = "w-7 h-7", size, ...props }: IconPr
       {...props}
     >
       <defs>
-        <linearGradient id="rk-minimal-bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradId} x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#12847B" />
           <stop offset="100%" stopColor="#0C635C" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="16" fill="url(#rk-minimal-bg)" />
+      <rect width="64" height="64" rx="16" fill={`url(#${gradId})`} />
       <rect
         x="0.75"
         y="0.75"

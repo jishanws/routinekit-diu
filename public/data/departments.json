@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-26T15:10:20.274437+00:00",
+  "departments": [
+    {
+      "id": "cse",
+      "code": "CSE",
+      "name": "Computer Science & Engineering",
+      "short_name": "Computer Science",
+      "cohort_label": "Batch",
+      "routine_url": "/data/departments/cse/routine-latest.json",
+      "status_url": "/data/departments/cse/status.json",
+      "routine_version": "V5.1",
+      "total_classes": 1631,
+      "academic_days": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "slots": [
+        {
+          "slot_index": 0,
+          "raw": "08:30-10:00",
+          "start": "08:30",
+          "end": "10:00"
+        },
+        {
+          "slot_index": 1,
+          "raw": "10:00-11:30",
+          "start": "10:00",
+          "end": "11:30"
+        },
+        {
+          "slot_index": 2,
+          "raw": "11:30-01:00",
+          "start": "11:30",
+          "end": "13:00"
+        },
+        {
+          "slot_index": 3,
+          "raw": "01:00-02:30",
+          "start": "13:00",
+          "end": "14:30"
+        },
+        {
+          "slot_index": 4,
+          "raw": "02:30-04:00",
+          "start": "14:30",
+          "end": "16:00"
+        },
+        {
+          "slot_index": 5,
+          "raw": "04:00-05:30",
+          "start": "16:00",
+          "end": "17:30"
+        }
+      ]
+    },
+    {
+      "id": "eee",
+      "code": "EEE",
+      "name": "Electrical & Electronic Engineering",
+      "short_name": "Electrical & Electronic",
+      "cohort_label": "Level-Term",
+      "routine_url": "/data/departments/eee/routine-latest.json",
+      "status_url": "/data/departments/eee/status.json",
+      "routine_version": "V5.0",
+      "total_classes": 566,
+      "academic_days": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+      ],
+      "slots": [
+        {
+          "slot_index": 0,
+          "raw": "08:30-09:30",
+          "start": "08:30",
+          "end": "09:30"
+        },
+        {
+          "slot_index": 1,
+          "raw": "09:30-10:30",
+          "start": "09:30",
+          "end": "10:30"
+        },
+        {
+          "slot_index": 2,
+          "raw": "10:30-11:30",
+          "start": "10:30",
+          "end": "11:30"
+        },
+        {
+          "slot_index": 3,
+          "raw": "11:30-12:30",
+          "start": "11:30",
+          "end": "12:30"
+        },
+        {
+          "slot_index": 4,
+          "raw": "01:00-02:00",
+          "start": "13:00",
+          "end": "14:00"
+        },
+        {
+          "slot_index": 5,
+          "raw": "02:00-03:00",
+          "start": "14:00",
+          "end": "15:00"
+        },
+        {
+          "slot_index": 6,
+          "raw": "03:00-04:00",
+          "start": "15:00",
+          "end": "16:00"
+        },
+        {
+          "slot_index": 7,
+          "raw": "04:00-05:00",
+          "start": "16:00",
+          "end": "17:00"
+        },
+        {
+          "slot_index": 8,
+          "raw": "05:00-06:00",
+          "start": "17:00",
+          "end": "18:00"
+        }
+      ]
+    }
+  ]
+}
