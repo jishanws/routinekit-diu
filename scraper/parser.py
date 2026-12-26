@@ -1,11 +1,24 @@
 import re
 import hashlib
 from pathlib import Path
-from typing import List, Dict, Any, Optional
-import pdfplumber
+from typing import List, Dict, Any, Optional, Tuple
 
 from scraper.config import SLOT_MAPPINGS, DAYS_MAP
 from scraper.course_catalog import lookup_course_title
+
+KNOWN_HEADER_CELLS = {
+    "room",
+    "course",
+    "teacher",
+    "routine",
+    "effective from",
+    "slot",
+    "time",
+    "day",
+    "sl",
+    "no",
+    "-",
+}
 
 
 def clean_text(val: Any) -> str:
@@ -15,39 +28,127 @@ def clean_text(val: Any) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def parse_course_cell(cell_text: str):
+def _to_24h(hour_str: str, min_str: str) -> str:
+    """Converts DIU daytime slot hours (08:30..07:00) into 24-hour HH:MM."""
+    h = int(hour_str)
+    m = int(min_str)
+    # DIU classes run between 07:00 and 21:00; hours 01..06 are always PM (13..18)
+    if 1 <= h <= 6:
+        h += 12
+    return f"{h:02d}:{m:02d}"
+
+
+def extract_slot_mappings_from_row(row: List[Any]) -> Optional[List[Dict[str, Any]]]:
     """
-    Parses cell text like 'CSE311(64_D)' or 'CSE 311(64_D1)' or 'CSE223(RE_A(3C))'.
-    Returns (course_code, raw_section)
+    Detects a PDF time-slot header row (e.g. '08:30-10:00', '10:00-11:30', ...)
+    and dynamically builds SLOT_MAPPINGS so Ramadan or revised slot timings are
+    parsed accurately instead of silently using stale hardcoded times.
+    """
+    if not row:
+        return None
+
+    time_range_re = re.compile(r"(\d{1,2})\s*:\s*(\d{2})\s*[-–—]\s*(\d{1,2})\s*:\s*(\d{2})")
+    found_slots: List[Dict[str, Any]] = []
+    seen_ranges = set()
+
+    for idx, cell in enumerate(row):
+        text = clean_text(cell)
+        if not text:
+            continue
+        m = time_range_re.search(text)
+        if not m:
+            continue
+        sh, sm, eh, em = m.group(1), m.group(2), m.group(3), m.group(4)
+        start_24 = _to_24h(sh, sm)
+        end_24 = _to_24h(eh, em)
+        if start_24 >= end_24:
+            continue
+        slot_index = idx // 3
+        range_key = (slot_index, start_24, end_24)
+        if range_key in seen_ranges:
+            continue
+        seen_ranges.add(range_key)
+        found_slots.append({
+            "slot_index": slot_index,
+            "raw": f"{int(sh):02d}:{int(sm):02d}-{int(eh):02d}:{int(em):02d}",
+            "start": start_24,
+            "end": end_24,
+        })
+
+    # Require at least 4 distinct time slots to treat the row as a valid slot header
+    if len(found_slots) >= 4:
+        found_slots.sort(key=lambda s: s["slot_index"])
+        return found_slots
+    return None
+
+
+def parse_course_cell(cell_text: str) -> Tuple[Optional[str], Optional[str]]:
+    """
+    Parses cell text like:
+      'CSE311(64_D)'
+      'CSE 311(64_D1)'
+      'CSE223(RE_A(3C))'
+      'CSE416(RE_A(2C'   (unclosed trailing parenthesis from PDF margin clip)
+    Returns (course_code, raw_section).
     """
     cleaned = clean_text(cell_text)
-    match = re.match(r"^([A-Z]{2,6}\s*\d{3,4})\s*\((.*)\)$", cleaned, re.IGNORECASE)
+    if not cleaned:
+        return None, None
+
+    # Allow optional closing parenthesis at the end in case the PDF clipped the final ')'
+    match = re.match(r"^([A-Z]{2,6}\s*\d{3,4})\s*\((.+?)\)?$", cleaned, re.IGNORECASE)
     if not match:
         return None, None
+
     raw_code = match.group(1).strip()
-    # Normalize course code to have a single space between letters and numbers, e.g. 'CSE 311'
     code_match = re.match(r"^([A-Z]+)\s*(\d+)$", raw_code, re.IGNORECASE)
     if code_match:
         norm_code = f"{code_match.group(1).upper()} {code_match.group(2)}"
     else:
         norm_code = raw_code.upper()
+
     raw_section = match.group(2).strip()
+    # Balance any unclosed credit parenthesis inside raw_section, e.g. 'RE_A(2C' -> 'RE_A(2C)'
+    if raw_section.count("(") > raw_section.count(")"):
+        raw_section += ")" * (raw_section.count("(") - raw_section.count(")"))
+
     return norm_code, raw_section
 
 
 def parse_section_info(raw_section: str) -> Dict[str, str]:
     """
-    Extracts batch, main section, and subsection.
+    Extracts batch, main section, and subsection cleanly without leaking retake labs
+    into 'General'.
     Examples:
-      '64_D' -> batch: '64', section: 'D', subsection: ''
-      '64_D1' -> batch: '64', section: 'D', subsection: 'D1'
-      '67_F2' -> batch: '67', section: 'F', subsection: 'F2'
-      'RE_A(3C)' -> batch: 'RE', section: 'A', subsection: '3C'
-      'RE_B' -> batch: 'RE', section: 'B', subsection: ''
+      '64_D'         -> batch: '64', section: 'D', subsection: ''
+      '64_D1'        -> batch: '64', section: 'D', subsection: 'D1'
+      '67_F2'        -> batch: '67', section: 'F', subsection: 'F2'
+      'RE_A(3C)'     -> batch: 'RE', section: 'A', subsection: '3C'
+      'RE_A1(1.5C)'  -> batch: 'RE', section: 'A1(1.5C)', subsection: '1.5C'
+      'RE_A(2C'      -> batch: 'RE', section: 'A(2C)', subsection: '2C'
+      '63_RE_A'      -> batch: 'RE', section: '63_A', subsection: ''
+      'RE_B'         -> batch: 'RE', section: 'B', subsection: ''
     """
     cleaned = clean_text(raw_section).replace(" ", "")
+    # Repair any unclosed parenthesis like 'RE_A(2C' or 'RE_A1(1.5C'
+    if cleaned.count("(") > cleaned.count(")"):
+        cleaned += ")" * (cleaned.count("(") - cleaned.count(")"))
 
-    # Normal pattern: 64_D or 64_D1 or 64_D2
+    # 1. Batch-prefixed retake: e.g. '63_RE_A' or '63_RE_A1(1.5C)'
+    m_batch_re = re.match(r"^(\d+)_RE_([A-Z]\d*)(?:\((.*?)\))?$", cleaned, re.IGNORECASE)
+    if m_batch_re:
+        orig_batch = m_batch_re.group(1)
+        sec_part = m_batch_re.group(2).upper()
+        credit_sub = (m_batch_re.group(3) or "").upper()
+        section_val = f"{orig_batch}_{sec_part}({credit_sub})" if credit_sub else f"{orig_batch}_{sec_part}"
+        return {
+            "batch": "RE",
+            "section": section_val,
+            "subsection": credit_sub,
+            "full_section": f"RE_{section_val}",
+        }
+
+    # 2. Normal numeric cohort pattern: '64_D' or '64_D1' or '64_D2'
     m1 = re.match(r"^(\d+)_([A-Z])([A-Z]?\d*)$", cleaned, re.IGNORECASE)
     if m1:
         batch = m1.group(1)
@@ -61,20 +162,32 @@ def parse_section_info(raw_section: str) -> Dict[str, str]:
             "full_section": f"{batch}_{sec_letter}",
         }
 
-    # Retake / Special pattern: RE_A or RE_A(3C)
-    m2 = re.match(r"^([A-Z0-9]+)_([A-Z])(?:\((.*?)\))?$", cleaned, re.IGNORECASE)
+    # 3. Retake / Special pattern with optional subsection digit & credit/track tag:
+    #    'RE_A', 'RE_A(3C)', 'RE_A1(1.5C)', 'RE_A1(1C)', 'RE_A(3C)(IC)'
+    m2 = re.match(r"^([A-Z0-9]+)_([A-Z])(\d*)(?:\((.*)\))?$", cleaned, re.IGNORECASE)
     if m2:
         batch = m2.group(1).upper()
-        sec = m2.group(2).upper()
-        sub = m2.group(3) or ""
+        sec_letter = m2.group(2).upper()
+        sec_digit = m2.group(3) or ""
+        credit_raw = (m2.group(4) or "").strip()
+
+        # Preserve subsection digit + credit tag in section when digit or non-3C lab credit exists
+        # so distinct tracks like RE_A1(1.5C) and RE_A1(1C) never collide in SetupModal or schedule derivation.
+        if sec_digit:
+            sec_name = f"{sec_letter}{sec_digit}({credit_raw})" if credit_raw else f"{sec_letter}{sec_digit}"
+        elif credit_raw and credit_raw.upper() not in {"3C"}:
+            sec_name = f"{sec_letter}({credit_raw})"
+        else:
+            sec_name = sec_letter
+
         return {
             "batch": batch,
-            "section": sec,
-            "subsection": sub,
-            "full_section": f"{batch}_{sec}",
+            "section": sec_name,
+            "subsection": credit_raw,
+            "full_section": f"{batch}_{sec_name}",
         }
 
-    # Fallback for arbitrary section strings
+    # Fallback for truly arbitrary section strings
     return {
         "batch": "General",
         "section": cleaned,
@@ -94,8 +207,9 @@ def is_lab_cell(room_str: str, course_code: str) -> bool:
     room_upper = (room_str or "").upper()
     if "LAB" in room_upper:
         return True
-    # Course codes ending in even numbers or specific known lab codes often indicate labs,
-    # but the primary source indicator in DIU CSE routine is the room description.
+    title = lookup_course_title(course_code).upper()
+    if "LAB" in title:
+        return True
     return False
 
 
@@ -104,16 +218,13 @@ def detect_day_from_page(text: str) -> Optional[str]:
         return None
     upper = text.upper()
     for key, day_name in DAYS_MAP.items():
-        # Match day as standalone word
         if re.search(r"\b" + key + r"\b", upper):
             return day_name
     return None
 
 
 def detect_day_from_row(row: List[Any]) -> Optional[str]:
-    """
-    Checks if a table row represents a day divider (e.g. ['SATURDAY'] or ['SUNDAY']).
-    """
+    """Checks if a table row represents a day divider (e.g. ['SATURDAY'] or ['SUNDAY'])."""
     if not row:
         return None
     row_text = " ".join([clean_text(c) for c in row if c]).strip().upper()
@@ -126,14 +237,30 @@ def detect_day_from_row(row: List[Any]) -> Optional[str]:
     return None
 
 
-def generate_class_id(batch: str, section: str, subsection: str, course_code: str, day: str, start_time: str, room: str) -> str:
+def generate_class_id(
+    batch: str,
+    section: str,
+    subsection: str,
+    course_code: str,
+    day: str,
+    start_time: str,
+    room: str,
+) -> str:
     key = f"{batch}_{section}_{subsection}_{course_code}_{day}_{start_time}_{room}".lower()
     return hashlib.md5(key.encode("utf-8")).hexdigest()[:12]
 
 
-def extract_raw_classes(pdf_path: Path) -> List[Dict[str, Any]]:
+def extract_raw_classes(
+    pdf_path: Path,
+    diagnostics: Optional[Dict[str, Any]] = None,
+) -> List[Dict[str, Any]]:
     classes: List[Dict[str, Any]] = []
+    unparsed_cells: List[Dict[str, Any]] = []
     current_day: Optional[str] = None
+    active_slots: List[Dict[str, Any]] = list(SLOT_MAPPINGS)
+    detected_slot_headers = 0
+
+    import pdfplumber
 
     print(f"Parsing PDF tables from: {pdf_path}")
     with pdfplumber.open(pdf_path) as pdf:
@@ -152,6 +279,13 @@ def extract_raw_classes(pdf_path: Path) -> List[Dict[str, Any]]:
                         current_day = day_in_row
                         continue
 
+                    # Dynamically verify / adopt time slot headers from PDF
+                    row_slots = extract_slot_mappings_from_row(row)
+                    if row_slots:
+                        active_slots = row_slots
+                        detected_slot_headers += 1
+                        continue
+
                     if not current_day:
                         day_on_page = detect_day_from_page(page.extract_text() or "")
                         if day_on_page:
@@ -163,14 +297,12 @@ def extract_raw_classes(pdf_path: Path) -> List[Dict[str, Any]]:
                     if len(row) < 3:
                         continue
 
-                    # Pad to 18 columns to guarantee slot mapping without shifting
+                    max_cols = max((s["slot_index"] + 1) * 3 for s in active_slots)
                     row_cleaned = [clean_text(cell) for cell in row]
-                    if len(row_cleaned) < 18:
-                        row_cleaned += [""] * (18 - len(row_cleaned))
-                    row_cleaned = row_cleaned[:18]
+                    if len(row_cleaned) < max_cols:
+                        row_cleaned += [""] * (max_cols - len(row_cleaned))
 
-                    # Process the 6 time slots
-                    for slot_info in SLOT_MAPPINGS:
+                    for slot_info in active_slots:
                         slot_idx = slot_info["slot_index"]
                         base_idx = slot_idx * 3
 
@@ -181,12 +313,20 @@ def extract_raw_classes(pdf_path: Path) -> List[Dict[str, Any]]:
                         if not course_cell:
                             continue
 
-                        # Skip header rows containing 'Room', 'Course', 'Teacher'
-                        if course_cell.lower() in ["course", "routine", "effective from"]:
+                        if course_cell.lower() in KNOWN_HEADER_CELLS:
                             continue
 
                         course_code, raw_sec = parse_course_cell(course_cell)
                         if not course_code or not raw_sec:
+                            # Record dropped non-empty course-like cells for validator visibility
+                            if re.search(r"[A-Z]{2,5}\s*\d{3}", course_cell, re.I):
+                                unparsed_cells.append({
+                                    "page": page_idx,
+                                    "day": current_day,
+                                    "slot": slot_info["raw"],
+                                    "raw": course_cell,
+                                    "room": room_cell,
+                                })
                             continue
 
                         sec_info = parse_section_info(raw_sec)
@@ -196,6 +336,7 @@ def extract_raw_classes(pdf_path: Path) -> List[Dict[str, Any]]:
                             teacher = ""
 
                         class_type = "lab" if is_lab_cell(room_cell, course_code) else "theory"
+                        course_title = lookup_course_title(course_code)
 
                         cls_id = generate_class_id(
                             sec_info["batch"],
@@ -210,7 +351,7 @@ def extract_raw_classes(pdf_path: Path) -> List[Dict[str, Any]]:
                         item = {
                             "id": cls_id,
                             "courseCode": course_code,
-                            "courseTitle": "",
+                            "courseTitle": course_title,
                             "batch": sec_info["batch"],
                             "section": sec_info["section"],
                             "subsection": sec_info["subsection"],
@@ -226,7 +367,13 @@ def extract_raw_classes(pdf_path: Path) -> List[Dict[str, Any]]:
                         }
                         classes.append(item)
 
-    print(f"Extracted {len(classes)} raw class instances from PDF.")
+    if diagnostics is not None:
+        diagnostics["unparsed_cells"] = unparsed_cells
+        diagnostics["detected_slot_headers"] = detected_slot_headers
+
+    if unparsed_cells:
+        print(f"WARNING: {len(unparsed_cells)} course-like cells could not be parsed.")
+    print(f"Extracted {len(classes)} raw class instances from PDF (slot headers verified: {detected_slot_headers}).")
     return classes
 
 
@@ -238,7 +385,6 @@ def merge_consecutive_lab_slots(raw_classes: List[Dict[str, Any]]) -> List[Dict[
     if not raw_classes:
         return []
 
-    # Sort strictly chronologically by day, batch, section, slotIndex
     sorted_classes = sorted(
         raw_classes,
         key=lambda x: (
@@ -273,7 +419,6 @@ def merge_consecutive_lab_slots(raw_classes: List[Dict[str, Any]]) -> List[Dict[
         )
 
         if is_same_meeting:
-            # Extend previous meeting to current meeting's end time
             prev["endTime"] = item["endTime"]
             prev["rawSlot"] = f"{prev['startTime']}-{item['endTime']}"
         else:

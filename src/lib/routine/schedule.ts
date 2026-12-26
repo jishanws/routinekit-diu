@@ -63,13 +63,17 @@ export function formatRetakeSection(
   // Strip duplicate RE_ prefixes
   sec = sec.replace(/^(?:RE_)+/i, "RE_");
 
-  // If section already mentions credit, e.g. "RE_A1(1.5C)" or "RE_A(3C)"
+  const b = (batch || "").trim().toUpperCase();
+  const isRE = b === "RE" || b.startsWith("RE_") || sec.toUpperCase().startsWith("RE");
+
+  // If section already mentions credit, e.g. "RE_A1(1.5C)", "RE_A(3C)", or "A1(1.5C)"
   if (/\(\d+(?:\.\d+)?\s*C\)/i.test(sec)) {
+    if (isRE && !sec.toUpperCase().startsWith("RE_")) {
+      return `RE_${sec.replace(/^RE_?/i, "")}`;
+    }
     return sec;
   }
 
-  const b = (batch || "").trim().toUpperCase();
-  const isRE = b === "RE" || b.startsWith("RE_") || sec.toUpperCase().startsWith("RE");
   if (isRE) {
     const cleanLetter = sec.replace(/^RE_?/i, "");
     let credit = 3;
@@ -400,6 +404,17 @@ export function derivePersonalSchedule(
       const cRetakeSec = formatRetakeSection(c.batch, c.section, inferDefaultCredit(c.classType)).toUpperCase();
       const stripParen = (s: string) => s.replace(/\([^)]*\)/g, "").replace(/\s+/g, "").toUpperCase();
 
+      // Never merge two distinct credit tracks (e.g. RE_A1(1.5C) vs RE_A1(1C))
+      const extractCreditTag = (s: string) => {
+        const m = s.match(/\((\d+(?:\.\d+)?)\s*C\)?/i);
+        return m ? parseFloat(m[1]) : null;
+      };
+      const selCreditTag = extractCreditTag(secMatch);
+      const candCreditTag = extractCreditTag(cSec) ?? (cSub ? extractCreditTag(`(${cSub})`) : null);
+      if (selCreditTag !== null && candCreditTag !== null && selCreditTag !== candCreditTag) {
+        return false;
+      }
+
       return (
         cSec === secMatch ||
         (cSub && cSub === secMatch) ||
@@ -513,6 +528,7 @@ export function derivePersonalSchedule(
   // Detect time conflicts among derived items
   const conflicts: ScheduleConflict[] = [];
   const conflictMap = new Map<string, Set<string>>();
+  const isLabPartition = (sub?: string) => Boolean(sub && /^[A-Z]\d+$/i.test(sub.trim()));
 
   for (let i = 0; i < items.length; i++) {
     for (let j = i + 1; j < items.length; j++) {
@@ -520,6 +536,21 @@ export function derivePersonalSchedule(
       const b = items[j];
 
       if (a.day === b.day && timesOverlap(a.startTime, a.endTime, b.startTime, b.endTime)) {
+        // Mutually exclusive lab sub-groups of the same batch & section (e.g. B1 vs B2)
+        // are parallel lab tracks, not a true schedule clash for a student.
+        const isParallelLabSplit =
+          a.batch &&
+          b.batch &&
+          a.batch.trim().toUpperCase() === b.batch.trim().toUpperCase() &&
+          a.section.trim().toUpperCase() === b.section.trim().toUpperCase() &&
+          isLabPartition(a.subsection) &&
+          isLabPartition(b.subsection) &&
+          a.subsection!.trim().toUpperCase() !== b.subsection!.trim().toUpperCase();
+
+        if (isParallelLabSplit) {
+          continue;
+        }
+
         conflicts.push({
           classIdA: a.id,
           classIdB: b.id,

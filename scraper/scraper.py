@@ -1,4 +1,5 @@
 import argparse
+import json
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -9,6 +10,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scraper.config import LAST_GOOD_DIR
 from scraper.downloader import (
     discover_latest_routine_notice,
     download_routine_pdf,
@@ -60,16 +62,28 @@ def run_pipeline(local_pdf: str | None = None) -> int:
                 if not fallback_pdf or not fallback_pdf.exists():
                     raise RuntimeError(f"Online fetch failed and no fallback PDF found. Reason: {net_err}")
                 pdf_path = fallback_pdf
-                print(f"Proceeding with fallback PDF: {pdf_path}")
+                # Preserve the last-known-good routine version instead of downgrading to a hardcoded default
+                last_good_json = LAST_GOOD_DIR / "last_known_good.json"
+                if last_good_json.exists():
+                    try:
+                        prev_data = json.loads(last_good_json.read_text(encoding="utf-8"))
+                        if prev_data.get("routine_version"):
+                            metadata["routine_version"] = prev_data["routine_version"]
+                        if prev_data.get("source_checksum"):
+                            metadata["checksum"] = prev_data["source_checksum"]
+                    except Exception:
+                        pass
+                print(f"Proceeding with fallback PDF: {pdf_path} (version {metadata['routine_version']})")
 
         # 1. Table Extraction
-        raw_classes = extract_raw_classes(pdf_path)
+        diagnostics: dict = {}
+        raw_classes = extract_raw_classes(pdf_path, diagnostics=diagnostics)
 
         # 2. Lab Merging
         classes = merge_consecutive_lab_slots(raw_classes)
 
         # 3. Validation
-        is_valid, report = validate_routine_dataset(classes)
+        is_valid, report = validate_routine_dataset(classes, diagnostics=diagnostics)
         print(f"Validation Result: Valid={is_valid}")
         print(f"Total Classes: {report['total_classes']}, Batches: {report['unique_batches']}, Sections: {report['unique_sections']}")
 

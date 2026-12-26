@@ -147,7 +147,7 @@ export default function ShareModal({
               <button
                 type="button"
                 onClick={handleCopy}
-                className={`h-9 px-3 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95 shrink-0 ${
+                className={`h-10 sm:h-9 px-3.5 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95 shrink-0 ${
                   copied
                     ? "bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]"
                     : "bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)] border-[var(--surface-border)] hover:border-[var(--brand-border)]"
@@ -184,7 +184,7 @@ export default function ShareModal({
           {/* QR Code Container */}
           <div className="p-4 rounded-xl border border-[var(--surface-border)] bg-[var(--surface-elevated)]/50 flex flex-col items-center justify-center text-center space-y-2.5">
             {qrDataUrl ? (
-              <div className="p-2.5 bg-white rounded-xl shadow-2xs border border-zinc-200 dark:border-zinc-800">
+              <div className="p-2.5 bg-white rounded-xl border border-[var(--surface-border)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={qrDataUrl}

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { ScheduleItem, DayOfWeek, ClassCustomOverride, CustomClassMeeting } from "@/types/routine";
 import { formatBatchSectionBadge } from "@/lib/routine/schedule";
 import { getCourseTitle } from "@/lib/routine/courseCatalog";
+import { parseBuildingCode } from "@/components/timetable/DayAgendaView";
 import { ACADEMIC_DAYS, sortClassesByDayAndTime, formatTimeSlot12, parseTimeInput } from "@/lib/routine/calendarLayout";
 import ResponsiveSheet from "@/components/ui/ResponsiveSheet";
 import {
@@ -350,6 +351,9 @@ export default function ClassDetailModal({
 
               <div className="space-y-2">
                 {courseMeetings.map((session, index) => {
+                  const building = parseBuildingCode(session.room);
+                  const showBuilding =
+                    building && building.label.toUpperCase() !== (session.room || "").trim().toUpperCase();
                   return (
                     <div
                       key={session.id || index}
@@ -364,10 +368,15 @@ export default function ClassDetailModal({
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3 text-[var(--ink-muted)] shrink-0">
+                      <div className="flex items-center gap-2 text-[var(--ink-muted)] shrink-0 flex-wrap">
                         <span className="font-mono font-medium text-[var(--ink-primary)]">
                           {session.room || "TBA"}
                         </span>
+                        {showBuilding && (
+                          <span className="text-[11px] text-[var(--ink-muted)]">
+                            ({building.label})
+                          </span>
+                        )}
                         {session.instructor && session.instructor !== "-" && (
                           <>
                             <span className="text-[var(--ink-faint)]">·</span>
@@ -391,12 +400,12 @@ export default function ClassDetailModal({
                   return (
                   <div
                     key={meeting.id || index}
-                    className="p-3.5 sm:p-4 bg-[var(--surface-ground)] rounded-2xl border border-[var(--surface-border)] space-y-3 shadow-2xs transition-all"
+                    className="p-3.5 sm:p-4 bg-[var(--surface-ground)]/60 rounded-xl border border-[var(--surface-border)] space-y-3 transition-all"
                   >
                     <div className="flex items-center justify-between pb-2 border-b border-[var(--surface-border-subtle)]">
-                      <div className="flex items-center gap-2 font-mono">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink-secondary)]" />
-                        <span className="text-xs font-bold text-[var(--ink-primary)]">
+                      <div className="flex items-center gap-2 font-sans">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)]" />
+                        <span className="text-xs font-medium text-[var(--ink-primary)]">
                           Session {index + 1}
                         </span>
                       </div>
@@ -405,7 +414,7 @@ export default function ClassDetailModal({
                         <button
                           type="button"
                           onClick={() => removeMeeting(index)}
-                          className="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-[var(--surface-border)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-card)] cursor-pointer active:scale-95 transition-all shadow-2xs"
+                          className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[var(--ink-muted)] hover:text-[var(--status-conflict)] hover:bg-[var(--status-conflict-surface)] cursor-pointer active:scale-95 transition-colors"
                           title="Remove this session"
                           aria-label="Remove session"
                         >
@@ -542,10 +551,10 @@ export default function ClassDetailModal({
                 <button
                   type="button"
                   onClick={addMeeting}
-                  className="w-full py-2.5 border border-dashed border-[var(--surface-border)] hover:border-[var(--ink-muted)] bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] text-xs font-mono font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs active:scale-[0.99]"
+                  className="w-full py-2.5 border border-dashed border-[var(--surface-border)] hover:border-[var(--brand-border)] bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] text-xs font-sans font-medium rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.99]"
                 >
                   <PlusIcon className="w-3.5 h-3.5" />
-                  <span>Add Session</span>
+                  <span>Add session</span>
                 </button>
               </div>
             </div>

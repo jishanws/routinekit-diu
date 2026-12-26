@@ -127,10 +127,10 @@ export default function ThreeDayGridView({
                   }`}
                 >
                   {/* 1. Day of Week on Top */}
-                  <div className={`text-[11px] font-sans uppercase tracking-wider transition-colors ${
+                  <div className={`text-[11px] font-sans transition-colors ${
                     dayMeta.isToday
-                      ? "text-[var(--ink-primary)] font-semibold"
-                      : "text-[var(--ink-muted)] font-medium group-hover:text-[var(--ink-primary)]"
+                      ? "text-[var(--accent-text)] font-medium"
+                      : "text-[var(--ink-muted)] font-normal group-hover:text-[var(--ink-primary)]"
                   }`}>
                     {dayMeta.dayOfWeek.slice(0, 3)}
                   </div>

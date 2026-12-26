@@ -6,6 +6,8 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ScheduleItem } from "@/types/routine";
 import { formatBatchSectionBadge } from "@/lib/routine/schedule";
 import { formatTimeSlot12 } from "@/lib/routine/calendarLayout";
+import { getCourseTitle } from "@/lib/routine/courseCatalog";
+import { getCourseColor } from "@/lib/routine/colors";
 import { SearchIcon, XIcon } from "@/components/ui/Icons";
 
 interface CourseSearchDialogProps {
@@ -75,55 +77,67 @@ export default function CourseSearchDialog({
                 No matching enrolled classes found.
               </Command.Empty>
 
-              <Command.Group heading="Enrolled Timetable Classes" className="text-[10px] font-sans font-bold uppercase tracking-wider text-[var(--ink-muted)] px-3 py-1.5">
+              <Command.Group heading="Enrolled classes" className="text-[11px] font-sans font-medium text-[var(--ink-muted)] px-3 py-1.5">
                 {items.map((item) => {
                   const badge = formatBatchSectionBadge(item);
                   const timeFormatted = `${formatTimeSlot12(item.startTime)} – ${formatTimeSlot12(item.endTime)}`;
                   const hasConflict = Boolean(item.conflictsWith && item.conflictsWith.length > 0);
+                  const resolvedTitle =
+                    (item.courseTitle || "").trim() || getCourseTitle(item.courseCode);
+                  const railColor = hasConflict
+                    ? "var(--status-conflict)"
+                    : getCourseColor(item.courseCode).rail;
 
                   return (
                     <Command.Item
                       key={item.id}
-                      value={`${item.courseCode} ${item.instructor || ""} ${item.room || ""} ${item.day} ${badge}`}
+                      value={`${resolvedTitle} ${item.courseCode} ${item.instructor || ""} ${item.room || ""} ${item.day} ${badge}`}
                       onSelect={() => {
                         onSelectClass(item);
                         onClose();
                       }}
-                      className="px-3 py-2.5 sm:px-3.5 sm:py-2.5 rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 cursor-pointer select-none transition-colors data-[selected=true]:bg-[var(--brand-surface)] data-[selected=true]:text-[var(--brand-primary)] group border border-transparent data-[selected=true]:border-[var(--brand-border)]"
+                      className="px-3 py-2.5 sm:px-3.5 sm:py-2.5 rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 cursor-pointer select-none transition-colors data-[selected=true]:bg-[var(--surface-elevated)] group border border-transparent data-[selected=true]:border-[var(--surface-border)]"
                     >
                       <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
                         <div
-                          className="w-1.5 h-7 sm:h-8 rounded-full shrink-0 mt-0.5 sm:mt-0 bg-[var(--brand-primary)]"
+                          className="w-1 h-7 sm:h-8 rounded-full shrink-0 mt-0.5 sm:mt-0"
+                          style={{ backgroundColor: railColor }}
                         />
 
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-mono font-bold text-sm text-[var(--ink-primary)] group-data-[selected=true]:text-[var(--brand-primary)]">
-                              {item.courseCode}
-                            </span>
-                            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-[var(--surface-elevated)] border border-[var(--surface-border)] text-[var(--ink-secondary)]">
-                              {badge}
+                            <span className="font-sans font-medium text-sm text-[var(--ink-primary)] truncate">
+                              {resolvedTitle || item.courseCode}
                             </span>
                             {item.isRetake && (
-                              <span className="text-[9px] font-mono font-semibold px-1 py-0.2 rounded bg-[var(--status-retake-surface)] text-[var(--status-retake)] border border-[var(--status-retake-border)]">
-                                RETAKE
+                              <span className="text-[10px] font-sans font-medium px-1.5 py-0.5 rounded-md bg-[var(--status-retake-surface)] text-[var(--status-retake)] border border-[var(--status-retake-border)]">
+                                Retake
                               </span>
                             )}
                             {hasConflict && (
-                              <span className="text-[9px] font-mono font-medium px-1.5 py-0.2 rounded bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)]">
-                                OVERLAP
+                              <span className="text-[10px] font-sans font-medium px-1.5 py-0.5 rounded-md bg-[var(--status-conflict-surface)] text-[var(--status-conflict)] border border-[var(--status-conflict-border)]">
+                                Overlap
                               </span>
                             )}
+                          </div>
+                          <div className="flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)] mt-0.5">
+                            {resolvedTitle && (
+                              <>
+                                <span className="font-mono">{item.courseCode}</span>
+                                <span className="text-[var(--ink-faint)]">·</span>
+                              </>
+                            )}
+                            <span>{badge}</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Right Details on Desktop / Bottom Row on Mobile */}
-                      <div className="flex items-center sm:flex-col sm:items-end justify-between text-right shrink-0 font-mono text-[11px] text-[var(--ink-muted)] pl-4 sm:pl-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-[var(--surface-border-subtle)]/50">
-                        <span className="font-semibold text-[var(--ink-secondary)]">
+                      <div className="flex items-center sm:flex-col sm:items-end justify-between text-right shrink-0 font-mono text-[11px] text-[var(--ink-muted)] pl-3.5 sm:pl-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-[var(--surface-border-subtle)]/50">
+                        <span className="font-medium text-[var(--ink-secondary)]">
                           {item.day.slice(0, 3)} · {timeFormatted}
                         </span>
-                        <div className="flex items-center gap-1.5 text-[10px]">
+                        <div className="flex items-center gap-1.5 text-[10.5px]">
                           {item.room && <span>{item.room}</span>}
                           {item.instructor && <span>· {item.instructor}</span>}
                         </div>

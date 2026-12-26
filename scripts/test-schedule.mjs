@@ -722,6 +722,50 @@ if (!teacherMap.has("KMA") || !teacherMap.has("NSH") || !teacherMap.has("ZAH")) 
 }
 console.log("  → Verified avatar initials, class counts, course assignments, multi-instructor splitting (+, /, &, ,), and TBA filtering successfully!");
 
+// 13. Regression Tests: Credit-Track Isolation & Parallel Lab Split Non-Conflict
+console.log("✓ Testing credit-track isolation (RE_A1(1.5C) vs RE_A1(1C)) and parallel lab splits:");
+if (formatRetakeSection("RE", "A1(1.5C)") !== "RE_A1(1.5C)") {
+  throw new Error(`Expected RE_A1(1.5C), got ${formatRetakeSection("RE", "A1(1.5C)")}`);
+}
+const cse314Setup = {
+  schema_version: "1.0",
+  semester_id: routine.semester_id,
+  mode: "courses",
+  batch: "none",
+  section: "none",
+  courses: [{ courseCode: "CSE314", batch: "General", section: "RE_A1(1.5C)", isRetake: true }],
+  saved_at: new Date().toISOString(),
+};
+const cse314Derived = derivePersonalSchedule(routine, cse314Setup);
+if (cse314Derived.items.length !== 1 || cse314Derived.items[0].day !== "Monday") {
+  throw new Error(
+    `Expected exactly 1 Monday meeting for CSE314 RE_A1(1.5C) without leaking RE_A1(1C), got ${cse314Derived.items.length}`
+  );
+}
+
+// Verify ALL regular cohorts have 0 false conflicts from mutually exclusive A1/A2 lab splits
+const regularCohorts = new Set();
+for (const c of routine.classes) {
+  if (/^\d+$/.test(c.batch)) regularCohorts.add(`${c.batch}:::${c.section}`);
+}
+for (const cohortKey of regularCohorts) {
+  const [b, s] = cohortKey.split(":::");
+  const cohortCourses = getCoursesForBatchAndSection(routine, b, s);
+  const res = derivePersonalSchedule(routine, {
+    schema_version: "1.0",
+    semester_id: routine.semester_id,
+    mode: "batch-section",
+    batch: b,
+    section: s,
+    courses: cohortCourses,
+    saved_at: new Date().toISOString(),
+  });
+  if (res.conflicts.length > 0) {
+    throw new Error(`Unexpected false conflict for regular cohort ${b}_${s}: ${res.conflicts[0].reason}`);
+  }
+}
+console.log(`  → Verified credit-track isolation and 0 false conflicts across all ${regularCohorts.size} regular cohorts!`);
+
 console.log("=== ALL SCHEDULE LOGIC & SEARCH-AND-ADD CHECKS PASSED ===");
 
 

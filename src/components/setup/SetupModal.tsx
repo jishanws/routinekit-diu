@@ -18,7 +18,7 @@ import {
   formatRetakeSection,
   getRoutineCourseCodeMap,
 } from "@/lib/routine/schedule";
-import { ACADEMIC_DAYS } from "@/lib/routine/calendarLayout";
+import { ACADEMIC_DAYS, formatTimeSlot12 } from "@/lib/routine/calendarLayout";
 import { getCourseTitle } from "@/lib/routine/courseCatalog";
 import ResponsiveSheet from "@/components/ui/ResponsiveSheet";
 import {
@@ -445,46 +445,46 @@ export default function SetupModal({
           </button>
         </div>
 
-        {/* Quick Batch Setup Bar (Pure Dropdowns Only) */}
-        <div className="px-4 sm:px-7 py-2 sm:py-2.5 bg-[var(--surface-elevated)]/50 border-b border-[var(--surface-border)] flex items-center justify-between gap-1.5 sm:gap-2.5 shrink-0 overflow-x-auto no-scrollbar">
+        {/* Quick Batch Setup Bar */}
+        <div className="px-4 sm:px-6 py-2.5 bg-[var(--surface-ground)]/60 border-b border-[var(--surface-border)] flex items-center justify-between gap-2 shrink-0 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Department Select Dropdown */}
             <DropdownMenu.Root modal={false}>
               <DropdownMenu.Trigger asChild>
                 <button
                   type="button"
-                  className="inline-flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] border border-[var(--surface-border)] hover:border-[var(--brand-border)] rounded-xl text-xs font-mono font-semibold text-[var(--ink-primary)] shadow-2xs transition-all cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/20 active:scale-95"
+                  className="inline-flex items-center justify-between gap-1.5 h-8.5 sm:h-8 px-2.5 sm:px-3 bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] border border-[var(--surface-border)] hover:border-[var(--brand-border)] rounded-xl text-xs font-sans font-medium text-[var(--ink-primary)] transition-colors cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)] active:scale-95"
                   title="Select academic department"
                 >
                   <span>{department}</span>
-                  <ChevronDownIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink-muted)] shrink-0" />
+                  <ChevronDownIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
                 </button>
               </DropdownMenu.Trigger>
               <DropdownMenu.Portal>
                 <DropdownMenu.Content
                   align="start"
                   sideOffset={6}
-                  className="z-[120] pointer-events-auto min-w-[200px] bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
+                  className="z-[120] pointer-events-auto min-w-[210px] bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
                 >
-                  <DropdownMenu.Label className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                    Academic Department
+                  <DropdownMenu.Label className="px-2.5 py-1 text-[11px] font-sans font-medium text-[var(--ink-muted)]">
+                    Department
                   </DropdownMenu.Label>
                   <DropdownMenu.Item
                     onSelect={() => setDepartment("CSE")}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs font-mono flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
+                    className={`px-2.5 py-2 rounded-lg text-xs font-sans flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
                       department === "CSE"
-                        ? "bg-[var(--brand-surface)] text-[var(--brand-primary)] font-bold"
+                        ? "bg-[var(--accent-surface)] text-[var(--accent-text)] font-medium"
                         : "hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)]"
                     }`}
                   >
                     <div className="flex items-center gap-1.5">
-                      <span>CSE</span>
-                      <span className="text-[10px] font-sans text-[var(--ink-muted)]">
-                        (Computer Science &amp; Engineering)
+                      <span className="font-mono font-medium">CSE</span>
+                      <span className="text-[11px] text-[var(--ink-muted)]">
+                        Computer Science
                       </span>
                     </div>
                     {department === "CSE" && (
-                      <CheckIcon className="w-3.5 h-3.5 text-[var(--brand-primary)] shrink-0" />
+                      <CheckIcon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
                     )}
                   </DropdownMenu.Item>
 
@@ -497,16 +497,16 @@ export default function SetupModal({
                   ].map((dept) => (
                     <div
                       key={dept.code}
-                      className="px-2.5 py-1.5 rounded-xl text-xs font-mono flex items-center justify-between opacity-50 cursor-not-allowed select-none text-[var(--ink-muted)]"
+                      className="px-2.5 py-1.5 rounded-lg text-xs font-sans flex items-center justify-between opacity-50 cursor-not-allowed select-none text-[var(--ink-muted)]"
                       title={`${dept.label} routine coming soon`}
                     >
                       <div className="flex items-center gap-1.5">
-                        <span>{dept.code}</span>
-                        <span className="text-[10px] font-sans truncate max-w-[100px]">
-                          ({dept.label})
+                        <span className="font-mono">{dept.code}</span>
+                        <span className="text-[11px] truncate max-w-[105px]">
+                          {dept.label}
                         </span>
                       </div>
-                      <span className="text-[9px] font-sans font-semibold px-1.5 py-0.2 rounded bg-[var(--surface-elevated)] text-[var(--ink-muted)] shrink-0">
+                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[var(--surface-elevated)] text-[var(--ink-muted)] shrink-0">
                         Soon
                       </span>
                     </div>
@@ -520,34 +520,38 @@ export default function SetupModal({
               <DropdownMenu.Trigger asChild>
                 <button
                   type="button"
-                  className="inline-flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] border border-[var(--surface-border)] hover:border-[var(--brand-border)] rounded-xl text-xs font-mono font-semibold text-[var(--ink-primary)] shadow-2xs transition-all cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/20 active:scale-95"
+                  className={`inline-flex items-center justify-between gap-1.5 h-8.5 sm:h-8 px-2.5 sm:px-3 border rounded-xl text-xs font-sans font-medium transition-colors cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)] active:scale-95 ${
+                    batch !== "none"
+                      ? "bg-[var(--surface-card)] border-[var(--surface-border)] hover:border-[var(--brand-border)] text-[var(--ink-primary)]"
+                      : "bg-[var(--surface-card)] border-[var(--surface-border)] hover:border-[var(--brand-border)] text-[var(--ink-muted)]"
+                  }`}
                 >
                   <span>
                     {batch === "none" ? "Batch" : `Batch ${batch}`}
                   </span>
-                  <ChevronDownIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink-muted)] shrink-0" />
+                  <ChevronDownIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
                 </button>
               </DropdownMenu.Trigger>
               <DropdownMenu.Portal>
                 <DropdownMenu.Content
                   align="start"
                   sideOffset={6}
-                  className="z-[120] pointer-events-auto min-w-[150px] max-h-60 overflow-y-auto bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
+                  className="z-[120] pointer-events-auto min-w-[160px] max-h-64 overflow-y-auto bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
                 >
-                  <DropdownMenu.Label className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                    Select Batch
+                  <DropdownMenu.Label className="px-2.5 py-1 text-[11px] font-sans font-medium text-[var(--ink-muted)]">
+                    Select batch
                   </DropdownMenu.Label>
                   <DropdownMenu.Item
                     onSelect={() => handleBatchChange("none")}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs font-mono flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
+                    className={`px-2.5 py-2 rounded-lg text-xs font-sans flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
                       batch === "none"
-                        ? "bg-[var(--brand-surface)] text-[var(--brand-primary)] font-bold"
+                        ? "bg-[var(--accent-surface)] text-[var(--accent-text)] font-medium"
                         : "hover:bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                     }`}
                   >
                     <span>None</span>
                     {batch === "none" && (
-                      <CheckIcon className="w-3.5 h-3.5 text-[var(--brand-primary)] shrink-0" />
+                      <CheckIcon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
                     )}
                   </DropdownMenu.Item>
                   <div className="h-px bg-[var(--surface-border-subtle)] my-1" />
@@ -557,15 +561,15 @@ export default function SetupModal({
                       <DropdownMenu.Item
                         key={b}
                         onSelect={() => handleBatchChange(b)}
-                        className={`px-2.5 py-1.5 rounded-xl text-xs font-mono flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
+                        className={`px-2.5 py-2 rounded-lg text-xs font-sans flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
                           isSelected
-                            ? "bg-[var(--brand-surface)] text-[var(--brand-primary)] font-bold"
+                            ? "bg-[var(--accent-surface)] text-[var(--accent-text)] font-medium"
                             : "hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)]"
                         }`}
                       >
-                        <span>Batch {b}</span>
+                        <span className="tabular-nums">Batch {b}</span>
                         {isSelected && (
-                          <CheckIcon className="w-3.5 h-3.5 text-[var(--brand-primary)] shrink-0" />
+                          <CheckIcon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
                         )}
                       </DropdownMenu.Item>
                     );
@@ -580,39 +584,43 @@ export default function SetupModal({
                 <button
                   type="button"
                   disabled={batch === "none"}
-                  className="inline-flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-[var(--surface-card)] hover:bg-[var(--surface-elevated)] border border-[var(--surface-border)] hover:border-[var(--brand-border)] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-[var(--surface-card)] disabled:hover:border-[var(--surface-border)] rounded-xl text-xs font-mono font-semibold text-[var(--ink-primary)] shadow-2xs transition-all cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/20 active:scale-95"
+                  className={`inline-flex items-center justify-between gap-1.5 h-8.5 sm:h-8 px-2.5 sm:px-3 border rounded-xl text-xs font-sans font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)] active:scale-95 ${
+                    section !== "none"
+                      ? "bg-[var(--surface-card)] border-[var(--surface-border)] hover:border-[var(--brand-border)] text-[var(--ink-primary)]"
+                      : "bg-[var(--surface-card)] border-[var(--surface-border)] hover:border-[var(--brand-border)] text-[var(--ink-muted)]"
+                  }`}
                 >
                   <span>
                     {section === "none" ? "Section" : `Sec ${section}`}
                   </span>
-                  <ChevronDownIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--ink-muted)] shrink-0" />
+                  <ChevronDownIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
                 </button>
               </DropdownMenu.Trigger>
               <DropdownMenu.Portal>
                 <DropdownMenu.Content
                   align="start"
                   sideOffset={6}
-                  className="z-[120] pointer-events-auto min-w-[150px] max-h-60 overflow-y-auto bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-2xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
+                  className="z-[120] pointer-events-auto min-w-[160px] max-h-64 overflow-y-auto bg-[var(--surface-card)] border border-[var(--surface-border)] rounded-xl shadow-xl p-1.5 space-y-0.5 animate-in fade-in zoom-in-95 duration-150 text-[var(--ink-primary)]"
                 >
-                  <DropdownMenu.Label className="px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                    Sections (Batch {batch})
+                  <DropdownMenu.Label className="px-2.5 py-1 text-[11px] font-sans font-medium text-[var(--ink-muted)]">
+                    Batch {batch} sections
                   </DropdownMenu.Label>
                   <DropdownMenu.Item
                     onSelect={() => handleSectionChange("none")}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs font-mono flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
+                    className={`px-2.5 py-2 rounded-lg text-xs font-sans flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
                       section === "none"
-                        ? "bg-[var(--brand-surface)] text-[var(--brand-primary)] font-bold"
+                        ? "bg-[var(--accent-surface)] text-[var(--accent-text)] font-medium"
                         : "hover:bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                     }`}
                   >
                     <span>None</span>
                     {section === "none" && (
-                      <CheckIcon className="w-3.5 h-3.5 text-[var(--brand-primary)] shrink-0" />
+                      <CheckIcon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
                     )}
                   </DropdownMenu.Item>
                   <div className="h-px bg-[var(--surface-border-subtle)] my-1" />
                   {availableSectionsForBatch.length === 0 ? (
-                    <div className="px-2.5 py-2 text-xs text-[var(--ink-muted)] italic font-mono">
+                    <div className="px-2.5 py-2 text-xs text-[var(--ink-muted)] italic">
                       No sections available
                     </div>
                   ) : (
@@ -622,15 +630,15 @@ export default function SetupModal({
                         <DropdownMenu.Item
                           key={s}
                           onSelect={() => handleSectionChange(s)}
-                          className={`px-2.5 py-1.5 rounded-xl text-xs font-mono flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
+                          className={`px-2.5 py-2 rounded-lg text-xs font-sans flex items-center justify-between cursor-pointer outline-hidden select-none transition-colors ${
                             isSelected
-                              ? "bg-[var(--brand-surface)] text-[var(--brand-primary)] font-bold"
+                              ? "bg-[var(--accent-surface)] text-[var(--accent-text)] font-medium"
                               : "hover:bg-[var(--surface-elevated)] text-[var(--ink-primary)]"
                           }`}
                         >
                           <span>Section {s}</span>
                           {isSelected && (
-                            <CheckIcon className="w-3.5 h-3.5 text-[var(--brand-primary)] shrink-0" />
+                            <CheckIcon className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
                           )}
                         </DropdownMenu.Item>
                       );
@@ -645,12 +653,11 @@ export default function SetupModal({
           <button
             type="button"
             onClick={() => setIsResetConfirmOpen(true)}
-            className="text-xs font-mono font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1 sm:gap-1.5 border border-[var(--surface-border)] bg-[var(--surface-card)] shadow-2xs active:scale-95 shrink-0"
+            className="h-8.5 sm:h-8 px-2.5 text-xs font-sans font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-elevated)] rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 active:scale-95 shrink-0"
             title="Reset batch, section, and all added courses"
           >
-            <RotateCcwIcon className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)]" />
-            <span className="hidden sm:inline">Reset All</span>
-            <span className="sm:hidden">Reset</span>
+            <RotateCcwIcon className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Reset</span>
           </button>
         </div>
 
@@ -669,34 +676,34 @@ export default function SetupModal({
           )}
 
           {/* Mobile View Toggle: Enrolled Courses vs Search & Add */}
-          <div className="lg:hidden p-1 bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-xl flex items-center text-xs font-semibold shadow-2xs shrink-0">
+          <div className="lg:hidden p-0.5 bg-[var(--surface-elevated)] border border-[var(--surface-border)] rounded-xl flex items-center text-xs shrink-0">
             <button
               type="button"
               onClick={() => setMobileTab("enrolled")}
-              className={`flex-1 py-1.5 px-3 rounded-lg text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`flex-1 py-1.5 px-3 rounded-[10px] text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 mobileTab === "enrolled"
-                  ? "bg-[var(--surface-card)] text-[var(--ink-primary)] font-bold shadow-xs"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  ? "bg-[var(--surface-card)] text-[var(--ink-primary)] font-medium shadow-2xs"
+                  : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              <span>Enrolled Courses</span>
-              <span className="px-1.5 py-0.2 rounded-md bg-[var(--surface-elevated)] text-[10px] font-mono">
+              <span>Enrolled</span>
+              <span className="px-1.5 py-0.2 rounded-md bg-[var(--surface-elevated)] text-[10.5px] font-mono tabular-nums">
                 {courses.length}
               </span>
               {previewSchedule.conflicts.length > 0 && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink-muted)] shrink-0" title="Overlaps present" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-conflict)] shrink-0" title="Overlaps present" />
               )}
             </button>
             <button
               type="button"
               onClick={() => setMobileTab("search")}
-              className={`flex-1 py-1.5 px-3 rounded-lg text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+              className={`flex-1 py-1.5 px-3 rounded-[10px] text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                 mobileTab === "search"
-                  ? "bg-[var(--surface-card)] text-[var(--ink-primary)] font-bold shadow-xs"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  ? "bg-[var(--surface-card)] text-[var(--ink-primary)] font-medium shadow-2xs"
+                  : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              <span>+ Add Course</span>
+              <span>Add course</span>
             </button>
           </div>
 
@@ -948,22 +955,24 @@ export default function SetupModal({
                                   return (
                                     <div
                                       key={ci}
-                                      className="text-xs font-mono px-2 py-1 rounded-md bg-[var(--surface-card)] border border-[var(--surface-border-subtle)] text-[var(--ink-secondary)] inline-flex items-center gap-1.5 shadow-2xs whitespace-nowrap"
+                                      className="text-[11.5px] px-2 py-1 rounded-lg bg-[var(--surface-ground)]/80 border border-[var(--surface-border-subtle)] text-[var(--ink-secondary)] inline-flex items-center gap-1.5 whitespace-nowrap"
                                     >
-                                      <span className="font-bold text-[var(--ink-primary)]">
+                                      <span className="font-sans font-medium text-[var(--ink-primary)]">
                                         {cls.day.slice(0, 3)}
                                       </span>
-                                      <span className="tabular-nums">{cls.startTime}–{cls.endTime}</span>
+                                      <span className="font-mono text-[11px] tabular-nums">
+                                        {formatTimeSlot12(cls.startTime)} – {formatTimeSlot12(cls.endTime)}
+                                      </span>
                                       {cls.subsection && cls.subsection !== off.section && (
-                                        <span className="text-[10px] px-1 py-0.2 rounded bg-[var(--surface-elevated)] text-[var(--ink-secondary)] font-semibold border border-[var(--surface-border-subtle)]">
+                                        <span className="text-[10px] font-mono px-1 rounded bg-[var(--surface-elevated)] text-[var(--ink-secondary)]">
                                           {cls.subsection}
                                         </span>
                                       )}
                                       {cls.room && (
-                                        <span className="text-[var(--ink-muted)] font-normal">· {cls.room}</span>
+                                        <span className="font-mono text-[11px] text-[var(--ink-muted)]">· {cls.room}</span>
                                       )}
                                       {hasTeacher && (
-                                        <span className="text-[var(--ink-primary)] font-semibold">
+                                        <span className="font-sans text-[11px] font-medium text-[var(--ink-secondary)]">
                                           · {cls.instructor.trim()}
                                         </span>
                                       )}
@@ -1127,12 +1136,16 @@ export default function SetupModal({
         </div>
 
         {/* Modal Footer Controls */}
-        <div className="px-4 sm:px-7 py-2.5 sm:py-3.5 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:pb-3.5 border-t border-[var(--surface-border)] bg-[var(--surface-card)] flex items-center justify-between gap-2 shrink-0">
-          <div className="flex items-center gap-1.5 sm:gap-3 text-xs font-mono text-[var(--ink-secondary)] min-w-0">
+        <div className="px-4 sm:px-6 py-2.5 sm:py-3.5 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:pb-3.5 border-t border-[var(--surface-border)] bg-[var(--surface-card)] flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2 text-xs text-[var(--ink-muted)] min-w-0">
             <span className="flex items-center gap-1.5 truncate">
-              <span className="w-2 h-2 rounded-full bg-[var(--ink-secondary)] shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] shrink-0" />
               <span className="truncate">
-                Total: <strong className="text-[var(--ink-primary)]">{previewSchedule.items.length}</strong> <span className="hidden sm:inline">Classes</span>
+                <strong className="font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
+                  {previewSchedule.items.length}
+                </strong>{" "}
+                <span className="hidden sm:inline">weekly classes</span>
+                <span className="sm:hidden">cls/wk</span>
               </span>
             </span>
             {previewSchedule.conflicts.length > 0 && (
