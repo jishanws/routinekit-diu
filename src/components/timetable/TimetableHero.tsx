@@ -196,7 +196,7 @@ export default function TimetableHero({
             {headingLabel}
           </p>
           <p className="text-xs sm:text-[11px] text-[var(--ink-muted)] truncate">
-            {semesterShort} · CAC {routineVersion}
+            {semesterShort} · CSE {routineVersion}
           </p>
         </div>
         <span className="text-[11px] sm:text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)] shrink-0">
