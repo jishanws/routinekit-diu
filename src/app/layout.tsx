@@ -65,13 +65,20 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem("routinekit_theme");
+                  var raw = localStorage.getItem("routinekit_theme");
                   var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-                  if (saved === "dark" || (!saved && prefersDark)) {
+                  var map = { dark: "midnight", light: "studio", everforest: "midnight", obsidian: "midnight", ristretto: "midnight", alabaster: "studio", parchment: "campus" };
+                  var valid = { studio: 1, campus: 1, midnight: 1, library: 1 };
+                  var theme = (raw && map[raw]) || (raw && valid[raw] ? raw : (prefersDark ? "midnight" : "studio"));
+                  var isDark = theme === "midnight" || theme === "library";
+                  document.documentElement.setAttribute("data-theme", theme);
+                  if (isDark) {
                     document.documentElement.classList.add("dark");
                   } else {
                     document.documentElement.classList.remove("dark");
                   }
+                  var canvas = localStorage.getItem("routinekit_canvas") === "plain" ? "plain" : "textured";
+                  document.documentElement.setAttribute("data-canvas", canvas);
                 } catch (e) {}
               })();
             `,
@@ -104,11 +111,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col relative selection:bg-[var(--brand-surface)] selection:text-[var(--brand-primary)]">
-        {/* Dual-Aurora Ambient Lighting Canvas */}
-        <div className="ambient-glow" aria-hidden="true" />
-        {/* Subtle Physical Academic Paper Texture */}
-        <div className="paper-texture" aria-hidden="true" />
+      <body className="min-h-full flex flex-col relative selection:bg-[var(--brand-accent-surface)] selection:text-[var(--brand-primary)]">
+        {/* RoutineKit Architectural Campus Canvas */}
+        <div className="campus-canvas" aria-hidden="true" />
 
         {/* App Root Content */}
         <div className="relative z-10 flex flex-col flex-1">

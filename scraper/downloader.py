@@ -36,23 +36,30 @@ def discover_latest_routine_notice(dept_id: str = "cse") -> dict:
     dept_code = dept_cfg["code"]
 
     print(f"Fetching DIU {dept_code} notice board: {notice_url}")
-    response = SESSION.get(notice_url, timeout=30, verify=False)
-    response.raise_for_status()
-
-    soup = BeautifulSoup(response.text, "html.parser")
     candidates = []
 
-    for link in soup.find_all("a", href=True):
-        text = link.get_text(" ", strip=True)
-        href = link.get("href", "").strip()
-        text_lower = text.lower()
+    # Check first 3 pages of notice board (newer exam/advising notices can push class routine to page 2)
+    for page_num in range(1, 4):
+        page_url = notice_url if page_num == 1 else f"{notice_url}?page={page_num}"
+        response = SESSION.get(page_url, timeout=30, verify=False)
+        response.raise_for_status()
 
-        # Match class routine, exclude exams / improvement / tests
-        if "class routine" in text_lower and not any(
-            ex in text_lower for ex in ["exam", "improvement", "midterm", "mid-term", "final exam"]
-        ):
-            full_url = urljoin(notice_url, href)
-            candidates.append({"text": text, "url": full_url})
+        soup = BeautifulSoup(response.text, "html.parser")
+        for link in soup.find_all("a", href=True):
+            text = link.get_text(" ", strip=True)
+            href = link.get("href", "").strip()
+            text_lower = text.lower()
+
+            # Match undergraduate class routine, exclude exams / improvement / graduate M.Sc. routines
+            if "class routine" in text_lower and not any(
+                ex in text_lower
+                for ex in ["exam", "improvement", "midterm", "mid-term", "final exam", "m.sc", "msc", "cyber security"]
+            ):
+                full_url = urljoin(notice_url, href)
+                candidates.append({"text": text, "url": full_url})
+
+        if candidates:
+            break
 
     if not candidates:
         raise RuntimeError(f"No valid class routine notices found on DIU {dept_code} notice board.")
@@ -145,9 +152,10 @@ def download_routine_pdf(pdf_url: str, dest_path: Path) -> dict:
 
 def get_last_known_good_pdf(dept_id: str = "cse") -> Path | None:
     dept_key = (dept_id or "cse").strip().lower()
-    dept_fallback = LAST_GOOD_DIR / dept_key / "last_known_good.pdf"
-    if dept_fallback.exists():
-        return dept_fallback
+    for ext in (".xlsx", ".pdf"):
+        dept_fallback = LAST_GOOD_DIR / dept_key / f"last_known_good{ext}"
+        if dept_fallback.exists():
+            return dept_fallback
     if dept_key == "cse":
         legacy_fallback = LAST_GOOD_DIR / "last_known_good.pdf"
         if legacy_fallback.exists():

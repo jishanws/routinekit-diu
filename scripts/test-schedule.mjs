@@ -15,6 +15,7 @@ import {
   extractTeachersFromSchedule,
 } from "../src/lib/routine/schedule.ts";
 import { formatAcademicWeekRange, parseTimeInput } from "../src/lib/routine/calendarLayout.ts";
+import { diffPersonalSchedules } from "../src/lib/routine/diff.ts";
 import { DEFAULT_SETUP } from "../src/lib/storage/setupStore.ts";
 
 const routine = JSON.parse(readFileSync("./public/data/routine-latest.json", "utf-8"));
@@ -765,6 +766,54 @@ for (const cohortKey of regularCohorts) {
   }
 }
 console.log(`  → Verified credit-track isolation and 0 false conflicts across all ${regularCohorts.size} regular cohorts!`);
+
+// 14. Routine Version Diff Engine checks
+console.log("✓ Testing routine version personal schedule diff engine:");
+const diffBase = [
+  {
+    id: "m1",
+    courseCode: "CSE 316",
+    batch: "66",
+    section: "B",
+    day: "Monday",
+    startTime: "08:30",
+    endTime: "10:00",
+    room: "KT-515",
+    instructor: "DAN",
+    classType: "theory",
+    origin: "batch",
+    isRetake: false,
+  },
+  {
+    id: "m2",
+    courseCode: "CSE 323",
+    batch: "66",
+    section: "B",
+    day: "Tuesday",
+    startTime: "10:00",
+    endTime: "11:30",
+    room: "KT-303",
+    instructor: "ABC",
+    classType: "theory",
+    origin: "batch",
+    isRetake: false,
+  },
+];
+const diffUpdated = [
+  { ...diffBase[0], room: "KT-220" },
+  { ...diffBase[1], day: "Wednesday", startTime: "11:30", endTime: "13:00" },
+];
+const diffRes = diffPersonalSchedules(diffBase, diffUpdated);
+if (diffRes.changes.length !== 2) {
+  throw new Error(`Expected 2 diff changes, got ${diffRes.changes.length}`);
+}
+if (!diffRes.changes.some((c) => c.kind === "room-changed" && c.detail.includes("KT-515 → KT-220"))) {
+  throw new Error(`Missing room-changed diff: ${JSON.stringify(diffRes.changes)}`);
+}
+if (!diffRes.changes.some((c) => c.kind === "time-changed")) {
+  throw new Error(`Missing time-changed diff: ${JSON.stringify(diffRes.changes)}`);
+}
+console.log("  → Verified room-changed and time-changed personal schedule diffs!");
 
 console.log("=== ALL SCHEDULE LOGIC & SEARCH-AND-ADD CHECKS PASSED ===");
 

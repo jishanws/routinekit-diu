@@ -1,10 +1,11 @@
 "use client";
 
-import React, { ReactNode, useState } from "react";
+import React, { ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import AppFooter from "@/components/layout/AppFooter";
 import NotificationPopover from "@/components/notifications/NotificationPopover";
+import GlobalSearchDialog from "@/components/search/GlobalSearchDialog";
 import {
   APP_NAV_ITEMS,
   AppSectionId,
@@ -17,6 +18,7 @@ import {
   DownloadIcon,
   BellIcon,
   ShareIcon,
+  SearchIcon,
 } from "@/components/ui/Icons";
 import { PublishedRoutine } from "@/types/routine";
 
@@ -54,20 +56,33 @@ export default function AppShell({
   children,
 }: AppShellProps) {
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+  // Global Cmd+K / Ctrl+K shortcut to open unified quick search
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const hasUnread = Boolean(versionDrift?.hasDrift);
   const currentNav =
     APP_NAV_ITEMS.find((item) => item.id === activeSection) || APP_NAV_ITEMS[0];
 
   return (
-    <div className="min-h-screen bg-[var(--surface-page)] text-[var(--ink-primary)] transition-colors flex font-sans relative">
+    <div className="min-h-screen bg-transparent text-[var(--ink-primary)] transition-colors flex font-sans relative">
       {/* Desktop Slim Left Sidebar (md+) */}
       <DesktopSidebar activeSection={activeSection} routine={routine} />
 
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen pb-[64px] md:pb-0">
         {/* Clean Top Masthead */}
-        <header className="sticky top-0 z-40 h-[52px] md:h-[56px] border-b border-[var(--surface-border)] bg-[var(--surface-card)]/90 backdrop-blur-md flex items-center pt-safe transform-gpu">
+        <header className="sticky top-0 z-40 h-[52px] md:h-[56px] border-b border-[var(--surface-border)] bg-[var(--surface-card)]/78 backdrop-blur-xl flex items-center pt-safe transform-gpu">
           <div className="max-w-4xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
             {/* Left: Brand on Mobile (< md), Subtle Section Title on Desktop (md+) */}
             <div className="flex items-center gap-2 min-w-0 shrink-0">
@@ -94,6 +109,21 @@ export default function AppShell({
 
             {/* Right: Context Action Bar */}
             <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+              {/* Unified Global Search Trigger (⌘K) */}
+              <button
+                type="button"
+                onClick={() => setIsSearchOpen(true)}
+                title="Quick search courses, teachers, and rooms (⌘K)"
+                aria-label="Quick search"
+                className="h-8 w-8 sm:w-auto sm:px-2.5 rounded-xl hover:bg-[var(--surface-elevated)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] text-xs font-medium transition-colors cursor-pointer active:scale-95 flex items-center justify-center gap-1.5 shrink-0 outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)]"
+              >
+                <SearchIcon className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden md:inline">Search</span>
+                <kbd className="hidden lg:inline-flex items-center px-1 py-0.5 rounded font-mono text-[10px] text-[var(--ink-faint)] bg-[var(--surface-elevated)] border border-[var(--surface-border)]">
+                  ⌘K
+                </kbd>
+              </button>
+
               {/* Manage Routine Button */}
               {onOpenSetup && (
                 <button
@@ -215,6 +245,13 @@ export default function AppShell({
 
       {/* Native Mobile Bottom Tab Bar (< md) */}
       <MobileBottomNav activeSection={activeSection} />
+
+      {/* Unified Global Quick Search (⌘K) */}
+      <GlobalSearchDialog
+        open={isSearchOpen}
+        onOpenChange={setIsSearchOpen}
+        routine={routine}
+      />
     </div>
   );
 }

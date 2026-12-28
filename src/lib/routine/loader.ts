@@ -1,4 +1,4 @@
-import { PublishedRoutine, RoutineStatusInfo } from "@/types/routine";
+import { PublishedRoutine, PublishedTeachersDirectory, RoutineStatusInfo } from "@/types/routine";
 import { DepartmentCode, getDepartmentMeta, normalizeDepartmentCode } from "@/lib/routine/departments";
 
 const LEGACY_CACHED_ROUTINE_KEY = "routinekit_cached_routine";
@@ -6,6 +6,7 @@ const LEGACY_CACHED_STATUS_KEY = "routinekit_cached_status";
 
 const inMemoryRoutines = new Map<DepartmentCode, PublishedRoutine>();
 const inMemoryStatuses = new Map<DepartmentCode, RoutineStatusInfo>();
+const inMemoryTeachers = new Map<DepartmentCode, PublishedTeachersDirectory>();
 
 function getRoutineStorageKey(dept: DepartmentCode): string {
   return dept === "CSE" ? LEGACY_CACHED_ROUTINE_KEY : `routinekit_cached_routine_${dept.toLowerCase()}`;
@@ -185,5 +186,49 @@ export async function fetchRoutineStatus(department?: string): Promise<RoutineSt
     const cached = getCachedStatus(dept);
     if (cached) return cached;
     throw err;
+  }
+}
+
+function getTeachersStorageKey(dept: DepartmentCode): string {
+  return `routinekit_cached_teachers_${dept.toLowerCase()}`;
+}
+
+export function getCachedTeachers(department?: string): PublishedTeachersDirectory | null {
+  const dept = normalizeDepartmentCode(department);
+  const mem = inMemoryTeachers.get(dept);
+  if (mem) return mem;
+  if (typeof window === "undefined") return null;
+
+  try {
+    const raw = localStorage.getItem(getTeachersStorageKey(dept));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as PublishedTeachersDirectory;
+    if (parsed && parsed.teachers) {
+      inMemoryTeachers.set(dept, parsed);
+      return parsed;
+    }
+  } catch {}
+  return null;
+}
+
+export async function fetchDepartmentTeachers(
+  department?: string
+): Promise<PublishedTeachersDirectory | null> {
+  const dept = normalizeDepartmentCode(department);
+  const meta = getDepartmentMeta(dept);
+
+  try {
+    const res = await fetch(meta.teachersUrl, { cache: "default" });
+    if (!res.ok) return getCachedTeachers(dept);
+    const data: PublishedTeachersDirectory = await res.json();
+    inMemoryTeachers.set(dept, data);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem(getTeachersStorageKey(dept), JSON.stringify(data));
+      } catch {}
+    }
+    return data;
+  } catch {
+    return getCachedTeachers(dept);
   }
 }

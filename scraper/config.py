@@ -81,6 +81,20 @@ DEPARTMENTS = {
         "min_classes": 200,
         "slots": EEE_SLOT_MAPPINGS,
         "legacy_root_publish": False,
+        "file_ext": ".pdf",
+    },
+    "swe": {
+        "id": "swe",
+        "code": "SWE",
+        "name": "Software Engineering",
+        "short_name": "Software Engineering",
+        "cohort_label": "Batch",
+        "notice_url": "https://webbackend.daffodilvarsity.edu.bd/department/swe/notice",
+        "required_days": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        "min_classes": 300,
+        "slots": SLOT_MAPPINGS,
+        "legacy_root_publish": False,
+        "file_ext": ".xlsx",
     },
 }
 

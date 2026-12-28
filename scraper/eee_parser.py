@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from scraper.config import DAYS_MAP
+from scraper.course_catalog import lookup_course_title
 from scraper.parser import _to_24h, clean_text
 
 
@@ -325,6 +326,7 @@ def extract_eee_classes(
                                     subsection,
                                 ),
                                 "courseCode": course_code,
+                                "courseTitle": lookup_course_title(course_code),
                                 "batch": batch,
                                 "section": section,
                                 "day": current_day,

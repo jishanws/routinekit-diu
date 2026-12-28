@@ -7,13 +7,35 @@ export default function AppFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-8 border-t border-[var(--surface-border-subtle)] py-4 sm:py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] text-xs text-[var(--ink-muted)]">
-      <div className="max-w-4xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-        {/* Left Side: University affiliation & Open Source Star */}
-        <div className="flex items-center gap-1.5 justify-center sm:justify-start">
-          <span>
-            Built for <span className="sm:hidden">DIU</span><span className="hidden sm:inline">Daffodil International University</span> · Open source on
-          </span>
+    <footer className="mt-6 md:mt-8 border-t border-[var(--surface-border-subtle)] py-3 md:py-5 text-[11px] md:text-xs text-[var(--ink-muted)]">
+      {/* Ultra-compact native single line on mobile (< md) */}
+      <div className="md:hidden max-w-4xl w-full mx-auto px-3.5 flex items-center justify-center gap-1.5 text-[var(--ink-faint)]">
+        <span>RoutineKit · DIU</span>
+        <span className="opacity-40">·</span>
+        <a
+          href="https://github.com/jishanws/routinekit-diu"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-[var(--ink-muted)] hover:text-[var(--accent-text)] transition-colors font-medium"
+        >
+          <GithubIcon className="w-3 h-3 shrink-0" />
+          <span>GitHub</span>
+        </a>
+        <span className="opacity-40">·</span>
+        <a
+          href="https://jishan.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[var(--ink-muted)] hover:text-[var(--accent-text)] transition-colors font-medium"
+        >
+          Jishan
+        </a>
+      </div>
+
+      {/* Full editorial footer on desktop (md+) */}
+      <div className="hidden md:flex max-w-4xl w-full mx-auto px-6 lg:px-8 items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5">
+          <span>Built for Daffodil International University · Open source on</span>
           <a
             href="https://github.com/jishanws/routinekit-diu"
             target="_blank"
@@ -29,8 +51,7 @@ export default function AppFooter() {
           </a>
         </div>
 
-        {/* Right Side: Copyright notice & developer link */}
-        <div className="flex items-center gap-1.5 flex-wrap justify-center sm:justify-end text-[var(--ink-muted)]">
+        <div className="flex items-center gap-1.5 text-[var(--ink-muted)]">
           <span>
             © {currentYear} RoutineKit · Developed by{" "}
             <a

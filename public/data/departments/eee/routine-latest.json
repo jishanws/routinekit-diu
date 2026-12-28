@@ -9,15 +9,16 @@
   "end_date": "2026-12-31",
   "timezone": "Asia/Dhaka",
   "routine_version": "V5.0",
-  "source_notice_url": "https://webbackend.daffodilvarsity.edu.bd/department/eee/notice-detail/4048",
-  "source_pdf_url": "https://webbackend.daffodilvarsity.edu.bd/download-file/4427",
-  "fetched_at": "2026-12-28T12:35:04.103394+00:00",
-  "published_at": "2026-12-28T12:35:08.122018+00:00",
-  "source_checksum": "4a2aafde835e18771d2f47069f7a1041e1d5b2cccad92b87c43519b409ac3c10",
+  "source_notice_url": "",
+  "source_pdf_url": "",
+  "fetched_at": "2026-12-28T13:14:06.269396+00:00",
+  "published_at": "2026-12-28T13:14:08.625096+00:00",
+  "source_checksum": "local-file-checksum",
   "classes": [
     {
       "id": "eee_5da1cab71449",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "A",
       "day": "Monday",
@@ -35,6 +36,7 @@
     {
       "id": "eee_1f9087a27ef0",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "C",
       "day": "Monday",
@@ -52,6 +54,7 @@
     {
       "id": "eee_4caa898f2e29",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "F",
       "day": "Monday",
@@ -69,6 +72,7 @@
     {
       "id": "eee_6fbe3519f95d",
       "courseCode": "0533-112",
+      "courseTitle": "Physics Laboratory",
       "batch": "1-1",
       "section": "D",
       "day": "Monday",
@@ -86,6 +90,7 @@
     {
       "id": "eee_91361a798b13",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "A",
       "day": "Monday",
@@ -103,6 +108,7 @@
     {
       "id": "eee_eb54763a5f5a",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "C",
       "day": "Monday",
@@ -120,6 +126,7 @@
     {
       "id": "eee_b96ade2f6485",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "E",
       "day": "Monday",
@@ -137,6 +144,7 @@
     {
       "id": "eee_b37e07cc72e0",
       "courseCode": "0714-322",
+      "courseTitle": "Control Systems Laboratory",
       "batch": "3-3",
       "section": "C",
       "day": "Monday",
@@ -154,6 +162,7 @@
     {
       "id": "eee_e182259dfc61",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "C",
       "day": "Monday",
@@ -170,6 +179,7 @@
     {
       "id": "eee_9defa557113c",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "A",
       "day": "Monday",
@@ -186,6 +196,7 @@
     {
       "id": "eee_63995ae848e9",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "B",
       "day": "Monday",
@@ -202,6 +213,7 @@
     {
       "id": "eee_8a74b50a9289",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "B",
       "day": "Monday",
@@ -218,6 +230,7 @@
     {
       "id": "eee_2c8bd680e1eb",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "E",
       "day": "Monday",
@@ -235,6 +248,7 @@
     {
       "id": "eee_1912e5dec3a1",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "C",
       "day": "Monday",
@@ -251,6 +265,7 @@
     {
       "id": "eee_e0b3b362c968",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "E",
       "day": "Monday",
@@ -267,6 +282,7 @@
     {
       "id": "eee_f614d0a7746e",
       "courseCode": "0713-316",
+      "courseTitle": "Power System Analysis Laboratory",
       "batch": "3-2",
       "section": "A",
       "day": "Monday",
@@ -284,6 +300,7 @@
     {
       "id": "eee_11430b1e9fd9",
       "courseCode": "0713-316",
+      "courseTitle": "Power System Analysis Laboratory",
       "batch": "3-2",
       "section": "E",
       "day": "Monday",
@@ -301,6 +318,7 @@
     {
       "id": "eee_e26bbac90af6",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "D",
       "day": "Monday",
@@ -318,6 +336,7 @@
     {
       "id": "eee_9abdfed624d4",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "E",
       "day": "Monday",
@@ -335,6 +354,7 @@
     {
       "id": "eee_d1b027c0c0a9",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "F",
       "day": "Monday",
@@ -352,6 +372,7 @@
     {
       "id": "eee_48430ceb02cc",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "C",
       "day": "Monday",
@@ -369,6 +390,7 @@
     {
       "id": "eee_eb7af6ea05ab",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "E",
       "day": "Monday",
@@ -386,6 +408,7 @@
     {
       "id": "eee_d7ff86df7800",
       "courseCode": "0714-324",
+      "courseTitle": "Digital Electronics Laboratory",
       "batch": "2-3",
       "section": "C",
       "day": "Monday",
@@ -403,6 +426,7 @@
     {
       "id": "eee_f9cf48b3047c",
       "courseCode": "0713-320",
+      "courseTitle": "Engineering Drawing and Services Design Laboratory",
       "batch": "2-3",
       "section": "A",
       "day": "Monday",
@@ -420,6 +444,7 @@
     {
       "id": "eee_7b34efee0286",
       "courseCode": "0713-320",
+      "courseTitle": "Engineering Drawing and Services Design Laboratory",
       "batch": "2-3",
       "section": "B",
       "day": "Monday",
@@ -437,6 +462,7 @@
     {
       "id": "eee_c901c83e6f65",
       "courseCode": "0713-320",
+      "courseTitle": "Engineering Drawing and Services Design Laboratory",
       "batch": "2-3",
       "section": "C",
       "day": "Monday",
@@ -454,6 +480,7 @@
     {
       "id": "eee_8d4c98a83995",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "A",
       "day": "Monday",
@@ -471,6 +498,7 @@
     {
       "id": "eee_76c0b0fe7888",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "C",
       "day": "Monday",
@@ -488,6 +516,7 @@
     {
       "id": "eee_cf6c46cee077",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "D",
       "day": "Monday",
@@ -505,6 +534,7 @@
     {
       "id": "eee_418f48cf26cc",
       "courseCode": "0613-222",
+      "courseTitle": "Programming II",
       "batch": "2-3",
       "section": "A",
       "day": "Monday",
@@ -522,6 +552,7 @@
     {
       "id": "eee_807fda73e15e",
       "courseCode": "0613-222",
+      "courseTitle": "Programming II",
       "batch": "2-3",
       "section": "B",
       "day": "Monday",
@@ -539,6 +570,7 @@
     {
       "id": "eee_a4edbd7319f0",
       "courseCode": "0713-132",
+      "courseTitle": "Circuit Simulation Laboratory",
       "batch": "1-3",
       "section": "A",
       "day": "Monday",
@@ -556,6 +588,7 @@
     {
       "id": "eee_fd020ff2d4cf",
       "courseCode": "0713-132",
+      "courseTitle": "Circuit Simulation Laboratory",
       "batch": "1-3",
       "section": "B",
       "day": "Monday",
@@ -573,6 +606,7 @@
     {
       "id": "eee_44273903bc93",
       "courseCode": "0714-314",
+      "courseTitle": "Digital Signal Processing Laboratory",
       "batch": "3-2",
       "section": "E",
       "day": "Monday",
@@ -590,6 +624,7 @@
     {
       "id": "eee_86925fc91602",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "A",
       "day": "Monday",
@@ -607,6 +642,7 @@
     {
       "id": "eee_0cd555a76b23",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "B",
       "day": "Monday",
@@ -624,6 +660,7 @@
     {
       "id": "eee_f7748a6d018a",
       "courseCode": "0714-328",
+      "courseTitle": "Power Electronics Laboratory",
       "batch": "3-3",
       "section": "C",
       "day": "Monday",
@@ -641,6 +678,7 @@
     {
       "id": "eee_1a56441f20b8",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "C",
       "day": "Monday",
@@ -657,6 +695,7 @@
     {
       "id": "eee_022c14a8bc33",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "C",
       "day": "Monday",
@@ -673,6 +712,7 @@
     {
       "id": "eee_1da0f615280e",
       "courseCode": "0709-311",
+      "courseTitle": "Engineering Economics and Accounting",
       "batch": "3-2",
       "section": "E",
       "day": "Monday",
@@ -689,6 +729,7 @@
     {
       "id": "eee_412ae18db5a7",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "C",
       "day": "Monday",
@@ -705,6 +746,7 @@
     {
       "id": "eee_f970a2f1a712",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "B",
       "day": "Monday",
@@ -721,6 +763,7 @@
     {
       "id": "eee_859e7bca0f2b",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "E",
       "day": "Monday",
@@ -737,6 +780,7 @@
     {
       "id": "eee_fbfedd7feabd",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "RE",
       "day": "Monday",
@@ -753,6 +797,7 @@
     {
       "id": "eee_91dc49e3c808",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "B",
       "day": "Monday",
@@ -769,6 +814,7 @@
     {
       "id": "eee_96e492ba3dd0",
       "courseCode": "0231-132",
+      "courseTitle": "Professional English II",
       "batch": "1-3",
       "section": "A",
       "day": "Monday",
@@ -786,6 +832,7 @@
     {
       "id": "eee_17213a82a344",
       "courseCode": "0541-131",
+      "courseTitle": "Coordinate Geometry and Vector Analysis",
       "batch": "1-3",
       "section": "A",
       "day": "Monday",
@@ -802,6 +849,7 @@
     {
       "id": "eee_f061729cb67f",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "B",
       "day": "Monday",
@@ -818,6 +866,7 @@
     {
       "id": "eee_a0be9a6eda02",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "B",
       "day": "Monday",
@@ -834,6 +883,7 @@
     {
       "id": "eee_8d7fe412f78a",
       "courseCode": "0714-131",
+      "courseTitle": "Electronics I",
       "batch": "1-3",
       "section": "A",
       "day": "Monday",
@@ -850,6 +900,7 @@
     {
       "id": "eee_73cfce398cc1",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "A",
       "day": "Monday",
@@ -866,6 +917,7 @@
     {
       "id": "eee_fa521afc8d52",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "A",
       "day": "Monday",
@@ -882,6 +934,7 @@
     {
       "id": "eee_44c2e616a20f",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "D",
       "day": "Monday",
@@ -898,6 +951,7 @@
     {
       "id": "eee_99490c6e5665",
       "courseCode": "0713-435",
+      "courseTitle": "Renewable Energy",
       "batch": "3-3",
       "section": "C",
       "day": "Monday",
@@ -914,6 +968,7 @@
     {
       "id": "eee_ae2d7bff5831",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "D",
       "day": "Monday",
@@ -930,6 +985,7 @@
     {
       "id": "eee_e792795de92e",
       "courseCode": "0714-321",
+      "courseTitle": "Control Systems",
       "batch": "3-3",
       "section": "C",
       "day": "Monday",
@@ -946,6 +1002,7 @@
     {
       "id": "eee_ccbc259b6b3c",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "D",
       "day": "Monday",
@@ -962,6 +1019,7 @@
     {
       "id": "eee_00de3acd233a",
       "courseCode": "0231-112",
+      "courseTitle": "Professional English I",
       "batch": "1-1",
       "section": "D",
       "day": "Monday",
@@ -979,6 +1037,7 @@
     {
       "id": "eee_f5d70edf7ba2",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "A",
       "day": "Monday",
@@ -995,6 +1054,7 @@
     {
       "id": "eee_d33915980a9b",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "A",
       "day": "Monday",
@@ -1011,6 +1071,7 @@
     {
       "id": "eee_a8d350d80a0b",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "A",
       "day": "Monday",
@@ -1027,6 +1088,7 @@
     {
       "id": "eee_d8e409afd617",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "D",
       "day": "Monday",
@@ -1043,6 +1105,7 @@
     {
       "id": "eee_9de558d9a660",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "A",
       "day": "Monday",
@@ -1059,6 +1122,7 @@
     {
       "id": "eee_c8dd0d7a5644",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "B",
       "day": "Monday",
@@ -1075,6 +1139,7 @@
     {
       "id": "eee_1db84aae8ba2",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "B",
       "day": "Monday",
@@ -1091,6 +1156,7 @@
     {
       "id": "eee_ce66fa9b1884",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "B",
       "day": "Monday",
@@ -1107,6 +1173,7 @@
     {
       "id": "eee_24a2c700fd72",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "A",
       "day": "Monday",
@@ -1123,6 +1190,7 @@
     {
       "id": "eee_5a1c2989d0b3",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "E",
       "day": "Monday",
@@ -1139,6 +1207,7 @@
     {
       "id": "eee_6922f2372003",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "B",
       "day": "Monday",
@@ -1155,6 +1224,7 @@
     {
       "id": "eee_39646e72fa06",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "E",
       "day": "Monday",
@@ -1171,6 +1241,7 @@
     {
       "id": "eee_fa60939accbd",
       "courseCode": "0222-131",
+      "courseTitle": "Emergence of Bangladesh",
       "batch": "1-3",
       "section": "B",
       "day": "Monday",
@@ -1187,6 +1258,7 @@
     {
       "id": "eee_c520587c32f3",
       "courseCode": "0231-132",
+      "courseTitle": "Professional English II",
       "batch": "1-3",
       "section": "B",
       "day": "Monday",
@@ -1204,6 +1276,7 @@
     {
       "id": "eee_f33f60fda9cf",
       "courseCode": "0709-311",
+      "courseTitle": "Engineering Economics and Accounting",
       "batch": "3-2",
       "section": "A",
       "day": "Monday",
@@ -1220,6 +1293,7 @@
     {
       "id": "eee_b65ae7bfb502",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "A",
       "day": "Monday",
@@ -1236,6 +1310,7 @@
     {
       "id": "eee_7081c0b361e9",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "A",
       "day": "Monday",
@@ -1252,6 +1327,7 @@
     {
       "id": "eee_6addcfe7a146",
       "courseCode": "0714-133",
+      "courseTitle": "Continuous Signals and Linear Systems",
       "batch": "1-3",
       "section": "B",
       "day": "Monday",
@@ -1268,6 +1344,7 @@
     {
       "id": "eee_fb206621b5f3",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "D",
       "day": "Monday",
@@ -1284,6 +1361,7 @@
     {
       "id": "eee_24592b114267",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-2",
       "section": "D",
       "day": "Monday",
@@ -1300,6 +1378,7 @@
     {
       "id": "eee_fb1b234dffb0",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "C",
       "day": "Monday",
@@ -1316,6 +1395,7 @@
     {
       "id": "eee_aaf1284fe3f0",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "A",
       "day": "Monday",
@@ -1332,6 +1412,7 @@
     {
       "id": "eee_1892f8c60c97",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "A",
       "day": "Monday",
@@ -1348,6 +1429,7 @@
     {
       "id": "eee_e9ffccbbc2f5",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "B",
       "day": "Monday",
@@ -1364,6 +1446,7 @@
     {
       "id": "eee_418988e44ced",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "C",
       "day": "Monday",
@@ -1380,6 +1463,7 @@
     {
       "id": "eee_5828ca5d769f",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "C",
       "day": "Monday",
@@ -1396,6 +1480,7 @@
     {
       "id": "eee_3b95e20df2ce",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "G",
       "day": "Monday",
@@ -1412,6 +1497,7 @@
     {
       "id": "eee_ae5a4da3db4e",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "C",
       "day": "Monday",
@@ -1428,6 +1514,7 @@
     {
       "id": "eee_0df3229e8561",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "G",
       "day": "Monday",
@@ -1444,6 +1531,7 @@
     {
       "id": "eee_3d94f9b60e66",
       "courseCode": "0713-441",
+      "courseTitle": "Energy Economics",
       "batch": "4-3",
       "section": "A",
       "day": "Monday",
@@ -1460,6 +1548,7 @@
     {
       "id": "eee_38f435c70859",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "G",
       "day": "Monday",
@@ -1476,6 +1565,7 @@
     {
       "id": "eee_d1bbe2d83be3",
       "courseCode": "0714-475",
+      "courseTitle": "Machine Learning and Artificial Neural Network",
       "batch": "4-3",
       "section": "A",
       "day": "Monday",
@@ -1492,6 +1582,7 @@
     {
       "id": "eee_2c03f937f918",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "F",
       "day": "Monday",
@@ -1508,6 +1599,7 @@
     {
       "id": "eee_f640ecb92802",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "F",
       "day": "Monday",
@@ -1524,6 +1616,7 @@
     {
       "id": "eee_17e42f4e745f",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "F",
       "day": "Monday",
@@ -1540,6 +1633,7 @@
     {
       "id": "eee_224d463c6f8c",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "C",
       "day": "Monday",
@@ -1556,6 +1650,7 @@
     {
       "id": "eee_26ac220932c9",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "C",
       "day": "Monday",
@@ -1572,6 +1667,7 @@
     {
       "id": "eee_71d6ee9227eb",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "F",
       "day": "Monday",
@@ -1588,6 +1684,7 @@
     {
       "id": "eee_24c331875a4f",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "C",
       "day": "Monday",
@@ -1604,6 +1701,7 @@
     {
       "id": "eee_346675d23974",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "RE",
       "day": "Monday",
@@ -1620,6 +1718,7 @@
     {
       "id": "eee_e8494c6eea27",
       "courseCode": "0709-311",
+      "courseTitle": "Engineering Economics and Accounting",
       "batch": "3-2",
       "section": "D",
       "day": "Monday",
@@ -1636,6 +1735,7 @@
     {
       "id": "eee_217909e62d55",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "D",
       "day": "Monday",
@@ -1652,6 +1752,7 @@
     {
       "id": "eee_597339d55b3e",
       "courseCode": "0713-435",
+      "courseTitle": "Renewable Energy",
       "batch": "3-3",
       "section": "A",
       "day": "Monday",
@@ -1668,6 +1769,7 @@
     {
       "id": "eee_23843447d8a1",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "D",
       "day": "Monday",
@@ -1684,6 +1786,7 @@
     {
       "id": "eee_ff2cb0ee1a09",
       "courseCode": "0714-321",
+      "courseTitle": "Control Systems",
       "batch": "3-3",
       "section": "A",
       "day": "Monday",
@@ -1700,6 +1803,7 @@
     {
       "id": "eee_047c8c11918e",
       "courseCode": "0714-327",
+      "courseTitle": "Power Electronics",
       "batch": "3-3",
       "section": "A",
       "day": "Monday",
@@ -1716,6 +1820,7 @@
     {
       "id": "eee_a79e26f177cf",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "A",
       "day": "Monday",
@@ -1732,6 +1837,7 @@
     {
       "id": "eee_143c8197334a",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "F",
       "day": "Monday",
@@ -1748,6 +1854,7 @@
     {
       "id": "eee_987d2073d3de",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "A",
       "day": "Monday",
@@ -1764,6 +1871,7 @@
     {
       "id": "eee_02118c23e63c",
       "courseCode": "0713-435",
+      "courseTitle": "Renewable Energy",
       "batch": "3-3",
       "section": "B",
       "day": "Monday",
@@ -1780,6 +1888,7 @@
     {
       "id": "eee_fbd809c0eb2c",
       "courseCode": "0714-321",
+      "courseTitle": "Control Systems",
       "batch": "3-3",
       "section": "B",
       "day": "Monday",
@@ -1796,6 +1905,7 @@
     {
       "id": "eee_66512f2b8286",
       "courseCode": "0714-327",
+      "courseTitle": "Power Electronics",
       "batch": "3-3",
       "section": "B",
       "day": "Monday",
@@ -1812,6 +1922,7 @@
     {
       "id": "eee_0099c80e6bdc",
       "courseCode": "0231-112",
+      "courseTitle": "Professional English I",
       "batch": "1-1",
       "section": "RE",
       "day": "Monday",
@@ -1829,6 +1940,7 @@
     {
       "id": "eee_c6f57ae47109",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "E",
       "day": "Monday",
@@ -1845,6 +1957,7 @@
     {
       "id": "eee_f502b18f3f82",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "RE",
       "day": "Monday",
@@ -1861,6 +1974,7 @@
     {
       "id": "eee_43ae5cc65a5f",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "RE",
       "day": "Monday",
@@ -1877,6 +1991,7 @@
     {
       "id": "eee_d40150f135ee",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "E",
       "day": "Monday",
@@ -1893,6 +2008,7 @@
     {
       "id": "eee_a178a6f14454",
       "courseCode": "0713-441",
+      "courseTitle": "Energy Economics",
       "batch": "4-3",
       "section": "B",
       "day": "Monday",
@@ -1909,6 +2025,7 @@
     {
       "id": "eee_82f94196ad24",
       "courseCode": "0714-475",
+      "courseTitle": "Machine Learning and Artificial Neural Network",
       "batch": "4-3",
       "section": "B",
       "day": "Monday",
@@ -1925,6 +2042,7 @@
     {
       "id": "eee_73b2dfff8baa",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "B",
       "day": "Saturday",
@@ -1942,6 +2060,7 @@
     {
       "id": "eee_a3a945be11eb",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "D",
       "day": "Saturday",
@@ -1959,6 +2078,7 @@
     {
       "id": "eee_b2bdc6291aa7",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "E",
       "day": "Saturday",
@@ -1976,6 +2096,7 @@
     {
       "id": "eee_3f242df766aa",
       "courseCode": "0533-112",
+      "courseTitle": "Physics Laboratory",
       "batch": "1-1",
       "section": "B",
       "day": "Saturday",
@@ -1993,6 +2114,7 @@
     {
       "id": "eee_78616923ca63",
       "courseCode": "0533-112",
+      "courseTitle": "Physics Laboratory",
       "batch": "1-1",
       "section": "D",
       "day": "Saturday",
@@ -2010,6 +2132,7 @@
     {
       "id": "eee_cde9cce34081",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "B",
       "day": "Saturday",
@@ -2027,6 +2150,7 @@
     {
       "id": "eee_0709b21b2554",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "D",
       "day": "Saturday",
@@ -2044,6 +2168,7 @@
     {
       "id": "eee_0857b739ba63",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "F",
       "day": "Saturday",
@@ -2061,6 +2186,7 @@
     {
       "id": "eee_c76f14832c16",
       "courseCode": "0714-322",
+      "courseTitle": "Control Systems Laboratory",
       "batch": "3-3",
       "section": "A",
       "day": "Saturday",
@@ -2077,6 +2203,7 @@
     {
       "id": "eee_27e36a059b88",
       "courseCode": "0714-322",
+      "courseTitle": "Control Systems Laboratory",
       "batch": "3-3",
       "section": "A",
       "day": "Saturday",
@@ -2094,6 +2221,7 @@
     {
       "id": "eee_5ac82f579c20",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "RE",
       "day": "Saturday",
@@ -2110,6 +2238,7 @@
     {
       "id": "eee_864064a14739",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "RE",
       "day": "Saturday",
@@ -2126,6 +2255,7 @@
     {
       "id": "eee_4a66b8218aae",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "E",
       "day": "Saturday",
@@ -2142,6 +2272,7 @@
     {
       "id": "eee_e36a7412b757",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "RE",
       "day": "Saturday",
@@ -2158,6 +2289,7 @@
     {
       "id": "eee_fccec857be16",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "A",
       "day": "Saturday",
@@ -2174,6 +2306,7 @@
     {
       "id": "eee_544fc0061c51",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "E",
       "day": "Saturday",
@@ -2191,6 +2324,7 @@
     {
       "id": "eee_9a928204cc82",
       "courseCode": "0714-133",
+      "courseTitle": "Continuous Signals and Linear Systems",
       "batch": "1-3",
       "section": "A",
       "day": "Saturday",
@@ -2207,6 +2341,7 @@
     {
       "id": "eee_5aa0b14bb244",
       "courseCode": "0713-316",
+      "courseTitle": "Power System Analysis Laboratory",
       "batch": "3-2",
       "section": "C",
       "day": "Saturday",
@@ -2224,6 +2359,7 @@
     {
       "id": "eee_1659cec4d771",
       "courseCode": "0713-316",
+      "courseTitle": "Power System Analysis Laboratory",
       "batch": "3-2",
       "section": "D",
       "day": "Saturday",
@@ -2241,6 +2377,7 @@
     {
       "id": "eee_5f5c1b69f5b9",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "A",
       "day": "Saturday",
@@ -2258,6 +2395,7 @@
     {
       "id": "eee_ca5d9003420c",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "B",
       "day": "Saturday",
@@ -2275,6 +2413,7 @@
     {
       "id": "eee_75f7c52d0dea",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "F",
       "day": "Saturday",
@@ -2292,6 +2431,7 @@
     {
       "id": "eee_85f98eed9454",
       "courseCode": "0714-324",
+      "courseTitle": "Digital Electronics Laboratory",
       "batch": "2-3",
       "section": "D",
       "day": "Saturday",
@@ -2309,6 +2449,7 @@
     {
       "id": "eee_0c5ea2e259e2",
       "courseCode": "0788-414",
+      "courseTitle": "Industrial Automation and Robotics",
       "batch": "4-2",
       "section": "A",
       "day": "Saturday",
@@ -2326,6 +2467,7 @@
     {
       "id": "eee_18f3130ef5c3",
       "courseCode": "0788-414",
+      "courseTitle": "Industrial Automation and Robotics",
       "batch": "4-2",
       "section": "B",
       "day": "Saturday",
@@ -2343,6 +2485,7 @@
     {
       "id": "eee_39d7181ca7ff",
       "courseCode": "0713-320",
+      "courseTitle": "Engineering Drawing and Services Design Laboratory",
       "batch": "2-3",
       "section": "C",
       "day": "Saturday",
@@ -2360,6 +2503,7 @@
     {
       "id": "eee_a9327b5611c5",
       "courseCode": "0713-320",
+      "courseTitle": "Engineering Drawing and Services Design Laboratory",
       "batch": "2-3",
       "section": "D",
       "day": "Saturday",
@@ -2377,6 +2521,7 @@
     {
       "id": "eee_98b2e1b1790f",
       "courseCode": "0714-446",
+      "courseTitle": "VLSI Circuits Laboratory",
       "batch": "4-2",
       "section": "A",
       "day": "Saturday",
@@ -2394,6 +2539,7 @@
     {
       "id": "eee_6b2172dca695",
       "courseCode": "0714-446",
+      "courseTitle": "VLSI Circuits Laboratory",
       "batch": "4-2",
       "section": "B",
       "day": "Saturday",
@@ -2411,6 +2557,7 @@
     {
       "id": "eee_fe2a16def907",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "B",
       "day": "Saturday",
@@ -2428,6 +2575,7 @@
     {
       "id": "eee_0f0b3f9c61fe",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "D",
       "day": "Saturday",
@@ -2445,6 +2593,7 @@
     {
       "id": "eee_0b529ac5a2aa",
       "courseCode": "0613-222",
+      "courseTitle": "Programming II",
       "batch": "2-3",
       "section": "C",
       "day": "Saturday",
@@ -2462,6 +2611,7 @@
     {
       "id": "eee_718ae1cb76b0",
       "courseCode": "0714-314",
+      "courseTitle": "Digital Signal Processing Laboratory",
       "batch": "3-2",
       "section": "A",
       "day": "Saturday",
@@ -2479,6 +2629,7 @@
     {
       "id": "eee_4fb81982394d",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "A",
       "day": "Saturday",
@@ -2496,6 +2647,7 @@
     {
       "id": "eee_eaacc082a676",
       "courseCode": "0714-314",
+      "courseTitle": "Digital Signal Processing Laboratory",
       "batch": "3-2",
       "section": "B",
       "day": "Saturday",
@@ -2513,6 +2665,7 @@
     {
       "id": "eee_c805e214fd38",
       "courseCode": "0714-314",
+      "courseTitle": "Digital Signal Processing Laboratory",
       "batch": "3-2",
       "section": "C",
       "day": "Saturday",
@@ -2530,6 +2683,7 @@
     {
       "id": "eee_82e7a68fee3d",
       "courseCode": "0714-314",
+      "courseTitle": "Digital Signal Processing Laboratory",
       "batch": "3-2",
       "section": "D",
       "day": "Saturday",
@@ -2547,6 +2701,7 @@
     {
       "id": "eee_f2aea057f062",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "D",
       "day": "Saturday",
@@ -2564,6 +2719,7 @@
     {
       "id": "eee_ca0165833d75",
       "courseCode": "0714-328",
+      "courseTitle": "Power Electronics Laboratory",
       "batch": "3-3",
       "section": "A",
       "day": "Saturday",
@@ -2581,6 +2737,7 @@
     {
       "id": "eee_8fde09366eaa",
       "courseCode": "0714-328",
+      "courseTitle": "Power Electronics Laboratory",
       "batch": "3-3",
       "section": "C",
       "day": "Saturday",
@@ -2598,6 +2755,7 @@
     {
       "id": "eee_cba10c221138",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "B",
       "day": "Saturday",
@@ -2614,6 +2772,7 @@
     {
       "id": "eee_245b40e2e262",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "B",
       "day": "Saturday",
@@ -2630,6 +2789,7 @@
     {
       "id": "eee_c1d765c4700b",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "B",
       "day": "Saturday",
@@ -2646,6 +2806,7 @@
     {
       "id": "eee_9477c45e86f4",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "B",
       "day": "Saturday",
@@ -2662,6 +2823,7 @@
     {
       "id": "eee_6309b7905aa7",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "D",
       "day": "Saturday",
@@ -2678,6 +2840,7 @@
     {
       "id": "eee_4340b872ee65",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "D",
       "day": "Saturday",
@@ -2694,6 +2857,7 @@
     {
       "id": "eee_94ef6ad075ba",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "B",
       "day": "Saturday",
@@ -2710,6 +2874,7 @@
     {
       "id": "eee_331c4e44bda3",
       "courseCode": "0231-112",
+      "courseTitle": "Professional English I",
       "batch": "1-1",
       "section": "B",
       "day": "Saturday",
@@ -2727,6 +2892,7 @@
     {
       "id": "eee_52deb49aabaa",
       "courseCode": "0231-112",
+      "courseTitle": "Professional English I",
       "batch": "1-1",
       "section": "D",
       "day": "Saturday",
@@ -2744,6 +2910,7 @@
     {
       "id": "eee_af025d0bfc6a",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "A",
       "day": "Saturday",
@@ -2760,6 +2927,7 @@
     {
       "id": "eee_6cf0a8411999",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "A",
       "day": "Saturday",
@@ -2776,6 +2944,7 @@
     {
       "id": "eee_94e285a91ee1",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "A",
       "day": "Saturday",
@@ -2792,6 +2961,7 @@
     {
       "id": "eee_2eb91cb60804",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "D",
       "day": "Saturday",
@@ -2808,6 +2978,7 @@
     {
       "id": "eee_4fa2ac24a0f3",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "D",
       "day": "Saturday",
@@ -2824,6 +2995,7 @@
     {
       "id": "eee_abb0a13d1545",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "B",
       "day": "Saturday",
@@ -2840,6 +3012,7 @@
     {
       "id": "eee_e5c2688ff6dc",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "D",
       "day": "Saturday",
@@ -2856,6 +3029,7 @@
     {
       "id": "eee_b794e79ee739",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "D",
       "day": "Saturday",
@@ -2872,6 +3046,7 @@
     {
       "id": "eee_e368dd876531",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "B",
       "day": "Saturday",
@@ -2888,6 +3063,7 @@
     {
       "id": "eee_bd49e2e0f702",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "D",
       "day": "Saturday",
@@ -2904,6 +3080,7 @@
     {
       "id": "eee_14056223065c",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "A",
       "day": "Saturday",
@@ -2920,6 +3097,7 @@
     {
       "id": "eee_813b3650d981",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "C",
       "day": "Saturday",
@@ -2936,6 +3114,7 @@
     {
       "id": "eee_dc1de9135cab",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "A",
       "day": "Saturday",
@@ -2952,6 +3131,7 @@
     {
       "id": "eee_3a5bf9d86531",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "C",
       "day": "Saturday",
@@ -2968,6 +3148,7 @@
     {
       "id": "eee_8e8ca8d978a8",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "A",
       "day": "Saturday",
@@ -2984,6 +3165,7 @@
     {
       "id": "eee_875697f375e2",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "C",
       "day": "Saturday",
@@ -3000,6 +3182,7 @@
     {
       "id": "eee_4cac92b8bd81",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "D",
       "day": "Saturday",
@@ -3016,6 +3199,7 @@
     {
       "id": "eee_e5b93e953de5",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "A",
       "day": "Saturday",
@@ -3032,6 +3216,7 @@
     {
       "id": "eee_9acbfed03f9b",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "B",
       "day": "Saturday",
@@ -3048,6 +3233,7 @@
     {
       "id": "eee_5387a74d75da",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "C",
       "day": "Saturday",
@@ -3064,6 +3250,7 @@
     {
       "id": "eee_b8336808182d",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "B",
       "day": "Saturday",
@@ -3080,6 +3267,7 @@
     {
       "id": "eee_4ebdff6960b1",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "C",
       "day": "Saturday",
@@ -3096,6 +3284,7 @@
     {
       "id": "eee_dea3beea762e",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "C",
       "day": "Saturday",
@@ -3112,6 +3301,7 @@
     {
       "id": "eee_18071ba2d9df",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "F",
       "day": "Saturday",
@@ -3128,6 +3318,7 @@
     {
       "id": "eee_30d4d849e12a",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "F",
       "day": "Saturday",
@@ -3144,6 +3335,7 @@
     {
       "id": "eee_4d07ca49bd64",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "D",
       "day": "Saturday",
@@ -3160,6 +3352,7 @@
     {
       "id": "eee_d5eaa6b0b51b",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "F",
       "day": "Saturday",
@@ -3176,6 +3369,7 @@
     {
       "id": "eee_380f8168dc43",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "RE",
       "day": "Saturday",
@@ -3192,6 +3386,7 @@
     {
       "id": "eee_05da15180eea",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "D",
       "day": "Saturday",
@@ -3208,6 +3403,7 @@
     {
       "id": "eee_a636d98b6b1f",
       "courseCode": "0222-131",
+      "courseTitle": "Emergence of Bangladesh",
       "batch": "1-3",
       "section": "A",
       "day": "Saturday",
@@ -3224,6 +3420,7 @@
     {
       "id": "eee_18b3873b5184",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "B",
       "day": "Saturday",
@@ -3240,6 +3437,7 @@
     {
       "id": "eee_3c773c90cf70",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "D",
       "day": "Saturday",
@@ -3256,6 +3454,7 @@
     {
       "id": "eee_92cb89651cdb",
       "courseCode": "0714-131",
+      "courseTitle": "Electronics I",
       "batch": "1-3",
       "section": "A",
       "day": "Saturday",
@@ -3272,6 +3471,7 @@
     {
       "id": "eee_8460f97be8fd",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "B",
       "day": "Saturday",
@@ -3288,6 +3488,7 @@
     {
       "id": "eee_fbee05ac1aec",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "D",
       "day": "Saturday",
@@ -3304,6 +3505,7 @@
     {
       "id": "eee_bfc37be26ab5",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "B",
       "day": "Saturday",
@@ -3320,6 +3522,7 @@
     {
       "id": "eee_5290165af6fe",
       "courseCode": "0709-311",
+      "courseTitle": "Engineering Economics and Accounting",
       "batch": "3-2",
       "section": "B",
       "day": "Saturday",
@@ -3336,6 +3539,7 @@
     {
       "id": "eee_9c265986124f",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "A",
       "day": "Saturday",
@@ -3352,6 +3556,7 @@
     {
       "id": "eee_05d28184cfaa",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "C",
       "day": "Saturday",
@@ -3368,6 +3573,7 @@
     {
       "id": "eee_de4cb42de838",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "A",
       "day": "Saturday",
@@ -3384,6 +3590,7 @@
     {
       "id": "eee_f555d41df9f5",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "C",
       "day": "Saturday",
@@ -3400,6 +3607,7 @@
     {
       "id": "eee_8c7e989982b5",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "B",
       "day": "Saturday",
@@ -3416,6 +3624,7 @@
     {
       "id": "eee_6b4e01dfc7db",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "A",
       "day": "Saturday",
@@ -3432,6 +3641,7 @@
     {
       "id": "eee_72f017dca86f",
       "courseCode": "0713-441",
+      "courseTitle": "Energy Economics",
       "batch": "4-3",
       "section": "A",
       "day": "Saturday",
@@ -3448,6 +3658,7 @@
     {
       "id": "eee_d21620d4e0bc",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "A",
       "day": "Saturday",
@@ -3464,6 +3675,7 @@
     {
       "id": "eee_47f591a1a3f8",
       "courseCode": "0714-321",
+      "courseTitle": "Control Systems",
       "batch": "3-3",
       "section": "A",
       "day": "Saturday",
@@ -3480,6 +3692,7 @@
     {
       "id": "eee_69e9304a74b4",
       "courseCode": "0714-327",
+      "courseTitle": "Power Electronics",
       "batch": "3-3",
       "section": "A",
       "day": "Saturday",
@@ -3496,6 +3709,7 @@
     {
       "id": "eee_f9e1f80679da",
       "courseCode": "0714-475",
+      "courseTitle": "Machine Learning and Artificial Neural Network",
       "batch": "4-3",
       "section": "A",
       "day": "Saturday",
@@ -3512,6 +3726,7 @@
     {
       "id": "eee_6b72727dab9c",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "D",
       "day": "Saturday",
@@ -3528,6 +3743,7 @@
     {
       "id": "eee_d2f8f2e1c76b",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "D",
       "day": "Saturday",
@@ -3544,6 +3760,7 @@
     {
       "id": "eee_d39cf06dabde",
       "courseCode": "0709-311",
+      "courseTitle": "Engineering Economics and Accounting",
       "batch": "3-2",
       "section": "C",
       "day": "Saturday",
@@ -3560,6 +3777,7 @@
     {
       "id": "eee_57fa34ab1e86",
       "courseCode": "0713-441",
+      "courseTitle": "Energy Economics",
       "batch": "4-3",
       "section": "B",
       "day": "Saturday",
@@ -3576,6 +3794,7 @@
     {
       "id": "eee_9cff6e4a4735",
       "courseCode": "0714-475",
+      "courseTitle": "Machine Learning and Artificial Neural Network",
       "batch": "4-3",
       "section": "B",
       "day": "Saturday",
@@ -3592,6 +3811,7 @@
     {
       "id": "eee_4c27fea4afe4",
       "courseCode": "0222-131",
+      "courseTitle": "Emergence of Bangladesh",
       "batch": "1-3",
       "section": "B",
       "day": "Saturday",
@@ -3608,6 +3828,7 @@
     {
       "id": "eee_3548d6145ff7",
       "courseCode": "0541-131",
+      "courseTitle": "Coordinate Geometry and Vector Analysis",
       "batch": "1-3",
       "section": "B",
       "day": "Saturday",
@@ -3624,6 +3845,7 @@
     {
       "id": "eee_76f419d7c215",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "C",
       "day": "Saturday",
@@ -3640,6 +3862,7 @@
     {
       "id": "eee_b4e844a99b88",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "C",
       "day": "Saturday",
@@ -3656,6 +3879,7 @@
     {
       "id": "eee_060735b3602e",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "D",
       "day": "Saturday",
@@ -3672,6 +3896,7 @@
     {
       "id": "eee_b0739cce3bf5",
       "courseCode": "0714-131",
+      "courseTitle": "Electronics I",
       "batch": "1-3",
       "section": "B",
       "day": "Saturday",
@@ -3688,6 +3913,7 @@
     {
       "id": "eee_3daf8bd9f9c2",
       "courseCode": "0714-133",
+      "courseTitle": "Continuous Signals and Linear Systems",
       "batch": "1-3",
       "section": "B",
       "day": "Saturday",
@@ -3704,6 +3930,7 @@
     {
       "id": "eee_41b0a4f43968",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "C",
       "day": "Saturday",
@@ -3720,6 +3947,7 @@
     {
       "id": "eee_948cf5c49172",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "C",
       "day": "Saturday",
@@ -3736,6 +3964,7 @@
     {
       "id": "eee_631264403769",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "C",
       "day": "Saturday",
@@ -3752,6 +3981,7 @@
     {
       "id": "eee_bb519b6b9f32",
       "courseCode": "0713-435",
+      "courseTitle": "Renewable Energy",
       "batch": "3-3",
       "section": "C",
       "day": "Saturday",
@@ -3768,6 +3998,7 @@
     {
       "id": "eee_c286ca2c657d",
       "courseCode": "0714-321",
+      "courseTitle": "Control Systems",
       "batch": "3-3",
       "section": "C",
       "day": "Saturday",
@@ -3784,6 +4015,7 @@
     {
       "id": "eee_744a5fd0b244",
       "courseCode": "0714-327",
+      "courseTitle": "Power Electronics",
       "batch": "3-3",
       "section": "C",
       "day": "Saturday",
@@ -3800,6 +4032,7 @@
     {
       "id": "eee_574ef8018196",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "D",
       "day": "Saturday",
@@ -3816,6 +4049,7 @@
     {
       "id": "eee_ce4b345d452d",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "C",
       "day": "Sunday",
@@ -3833,6 +4067,7 @@
     {
       "id": "eee_cffa4d725de5",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "F",
       "day": "Sunday",
@@ -3850,6 +4085,7 @@
     {
       "id": "eee_3d820e2a2998",
       "courseCode": "0533-112",
+      "courseTitle": "Physics Laboratory",
       "batch": "1-1",
       "section": "C",
       "day": "Sunday",
@@ -3867,6 +4103,7 @@
     {
       "id": "eee_5cc2e7bb78f1",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "B",
       "day": "Sunday",
@@ -3884,6 +4121,7 @@
     {
       "id": "eee_9e2c6341d292",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "C",
       "day": "Sunday",
@@ -3901,6 +4139,7 @@
     {
       "id": "eee_1632b42497e4",
       "courseCode": "0714-322",
+      "courseTitle": "Control Systems Laboratory",
       "batch": "3-3",
       "section": "C",
       "day": "Sunday",
@@ -3918,6 +4157,7 @@
     {
       "id": "eee_0be28c72181f",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "G",
       "day": "Sunday",
@@ -3934,6 +4174,7 @@
     {
       "id": "eee_b43019a23a56",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "C",
       "day": "Sunday",
@@ -3950,6 +4191,7 @@
     {
       "id": "eee_44a5f8d1bf77",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "F",
       "day": "Sunday",
@@ -3966,6 +4208,7 @@
     {
       "id": "eee_0836f0335762",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "F",
       "day": "Sunday",
@@ -3982,6 +4225,7 @@
     {
       "id": "eee_d9fc9fa84d82",
       "courseCode": "0714-327",
+      "courseTitle": "Power Electronics",
       "batch": "3-3",
       "section": "C",
       "day": "Sunday",
@@ -3998,6 +4242,7 @@
     {
       "id": "eee_d131f5bff5b4",
       "courseCode": "0713-316",
+      "courseTitle": "Power System Analysis Laboratory",
       "batch": "3-2",
       "section": "A",
       "day": "Sunday",
@@ -4015,6 +4260,7 @@
     {
       "id": "eee_d360882a01eb",
       "courseCode": "0713-316",
+      "courseTitle": "Power System Analysis Laboratory",
       "batch": "3-2",
       "section": "B",
       "day": "Sunday",
@@ -4032,6 +4278,7 @@
     {
       "id": "eee_b0bcf38122b8",
       "courseCode": "0713-316",
+      "courseTitle": "Power System Analysis Laboratory",
       "batch": "3-2",
       "section": "C",
       "day": "Sunday",
@@ -4049,6 +4296,7 @@
     {
       "id": "eee_a767ce83f297",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "C",
       "day": "Sunday",
@@ -4066,6 +4314,7 @@
     {
       "id": "eee_026ccde63f03",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "E",
       "day": "Sunday",
@@ -4083,6 +4332,7 @@
     {
       "id": "eee_c764251800a7",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "C",
       "day": "Sunday",
@@ -4100,6 +4350,7 @@
     {
       "id": "eee_32754b70aeee",
       "courseCode": "0714-324",
+      "courseTitle": "Digital Electronics Laboratory",
       "batch": "2-3",
       "section": "A",
       "day": "Sunday",
@@ -4117,6 +4368,7 @@
     {
       "id": "eee_e0d7513eb9c4",
       "courseCode": "0714-324",
+      "courseTitle": "Digital Electronics Laboratory",
       "batch": "2-3",
       "section": "B",
       "day": "Sunday",
@@ -4134,6 +4386,7 @@
     {
       "id": "eee_542c06e643b3",
       "courseCode": "0788-414",
+      "courseTitle": "Industrial Automation and Robotics",
       "batch": "4-2",
       "section": "C",
       "day": "Sunday",
@@ -4151,6 +4404,7 @@
     {
       "id": "eee_b21cfe9efb49",
       "courseCode": "0713-320",
+      "courseTitle": "Engineering Drawing and Services Design Laboratory",
       "batch": "2-3",
       "section": "B",
       "day": "Sunday",
@@ -4168,6 +4422,7 @@
     {
       "id": "eee_71a2311a5f9c",
       "courseCode": "0714-446",
+      "courseTitle": "VLSI Circuits Laboratory",
       "batch": "4-2",
       "section": "C",
       "day": "Sunday",
@@ -4185,6 +4440,7 @@
     {
       "id": "eee_4bbdfa8f6467",
       "courseCode": "0714-446",
+      "courseTitle": "VLSI Circuits Laboratory",
       "batch": "4-2",
       "section": "D",
       "day": "Sunday",
@@ -4202,6 +4458,7 @@
     {
       "id": "eee_e399c9e3c7e2",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "E",
       "day": "Sunday",
@@ -4219,6 +4476,7 @@
     {
       "id": "eee_1ab11f4d5cac",
       "courseCode": "0613-222",
+      "courseTitle": "Programming II",
       "batch": "2-3",
       "section": "A",
       "day": "Sunday",
@@ -4236,6 +4494,7 @@
     {
       "id": "eee_40ff691744df",
       "courseCode": "0713-132",
+      "courseTitle": "Circuit Simulation Laboratory",
       "batch": "1-3",
       "section": "B",
       "day": "Sunday",
@@ -4253,6 +4512,7 @@
     {
       "id": "eee_7d5a2547d420",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "F",
       "day": "Sunday",
@@ -4270,6 +4530,7 @@
     {
       "id": "eee_6a8791abf53b",
       "courseCode": "0714-314",
+      "courseTitle": "Digital Signal Processing Laboratory",
       "batch": "3-2",
       "section": "A",
       "day": "Sunday",
@@ -4287,6 +4548,7 @@
     {
       "id": "eee_970bd6828e85",
       "courseCode": "0714-328",
+      "courseTitle": "Power Electronics Laboratory",
       "batch": "3-3",
       "section": "B",
       "day": "Sunday",
@@ -4304,6 +4566,7 @@
     {
       "id": "eee_e743303e67ed",
       "courseCode": "0231-112",
+      "courseTitle": "Professional English I",
       "batch": "1-1",
       "section": "C",
       "day": "Sunday",
@@ -4321,6 +4584,7 @@
     {
       "id": "eee_730e55587c6d",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "C",
       "day": "Sunday",
@@ -4337,6 +4601,7 @@
     {
       "id": "eee_bd097736858a",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "C",
       "day": "Sunday",
@@ -4353,6 +4618,7 @@
     {
       "id": "eee_8729442a791b",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "C",
       "day": "Sunday",
@@ -4369,6 +4635,7 @@
     {
       "id": "eee_3e83d8bc9b2b",
       "courseCode": "0713-435",
+      "courseTitle": "Renewable Energy",
       "batch": "3-3",
       "section": "B",
       "day": "Sunday",
@@ -4385,6 +4652,7 @@
     {
       "id": "eee_772542b6fc98",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "D",
       "day": "Sunday",
@@ -4401,6 +4669,7 @@
     {
       "id": "eee_9be8a5c600d2",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "D",
       "day": "Sunday",
@@ -4417,6 +4686,7 @@
     {
       "id": "eee_220ce4f94b3c",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "A",
       "day": "Sunday",
@@ -4433,6 +4703,7 @@
     {
       "id": "eee_29ebe712fbf5",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "A",
       "day": "Sunday",
@@ -4449,6 +4720,7 @@
     {
       "id": "eee_7d435f0056ff",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "D",
       "day": "Sunday",
@@ -4465,6 +4737,7 @@
     {
       "id": "eee_b79e45df753a",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "A",
       "day": "Sunday",
@@ -4481,6 +4754,7 @@
     {
       "id": "eee_9eb62862fc9b",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "E",
       "day": "Sunday",
@@ -4497,6 +4771,7 @@
     {
       "id": "eee_b8597234877f",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "D",
       "day": "Sunday",
@@ -4513,6 +4788,7 @@
     {
       "id": "eee_74604d4c3d6c",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "D",
       "day": "Sunday",
@@ -4529,6 +4805,7 @@
     {
       "id": "eee_823e76401392",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "E",
       "day": "Sunday",
@@ -4545,6 +4822,7 @@
     {
       "id": "eee_6aa888b4ab21",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "E",
       "day": "Sunday",
@@ -4561,6 +4839,7 @@
     {
       "id": "eee_290ab1a4b9a6",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "D",
       "day": "Sunday",
@@ -4577,6 +4856,7 @@
     {
       "id": "eee_120c65491745",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "B",
       "day": "Sunday",
@@ -4593,6 +4873,7 @@
     {
       "id": "eee_4ba87823c2fc",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "C",
       "day": "Sunday",
@@ -4609,6 +4890,7 @@
     {
       "id": "eee_30c6962f9927",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "D",
       "day": "Sunday",
@@ -4625,6 +4907,7 @@
     {
       "id": "eee_172ec9f70429",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "B",
       "day": "Sunday",
@@ -4641,6 +4924,7 @@
     {
       "id": "eee_df45dad1dc68",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "B",
       "day": "Sunday",
@@ -4657,6 +4941,7 @@
     {
       "id": "eee_2c2e0adb89ba",
       "courseCode": "0541-131",
+      "courseTitle": "Coordinate Geometry and Vector Analysis",
       "batch": "1-3",
       "section": "A",
       "day": "Sunday",
@@ -4673,6 +4958,7 @@
     {
       "id": "eee_da39ea9489dc",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "B",
       "day": "Sunday",
@@ -4689,6 +4975,7 @@
     {
       "id": "eee_5bef0efb7d49",
       "courseCode": "0714-131",
+      "courseTitle": "Electronics I",
       "batch": "1-3",
       "section": "A",
       "day": "Sunday",
@@ -4705,6 +4992,7 @@
     {
       "id": "eee_02ef9d4f676a",
       "courseCode": "0714-133",
+      "courseTitle": "Continuous Signals and Linear Systems",
       "batch": "1-3",
       "section": "A",
       "day": "Sunday",
@@ -4721,6 +5009,7 @@
     {
       "id": "eee_e6a48b94e5d6",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "B",
       "day": "Sunday",
@@ -4737,6 +5026,7 @@
     {
       "id": "eee_8c71e73a01bd",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "C",
       "day": "Sunday",
@@ -4753,6 +5043,7 @@
     {
       "id": "eee_4600683daa23",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "A",
       "day": "Sunday",
@@ -4769,6 +5060,7 @@
     {
       "id": "eee_0ea841ede974",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "A",
       "day": "Sunday",
@@ -4785,6 +5077,7 @@
     {
       "id": "eee_12332a07c8ca",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "A",
       "day": "Sunday",
@@ -4801,6 +5094,7 @@
     {
       "id": "eee_b0dff5d8aa7e",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "A",
       "day": "Sunday",
@@ -4817,6 +5111,7 @@
     {
       "id": "eee_61da7df1dae6",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "A",
       "day": "Sunday",
@@ -4833,6 +5128,7 @@
     {
       "id": "eee_fb94629452f6",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "B",
       "day": "Sunday",
@@ -4849,6 +5145,7 @@
     {
       "id": "eee_b9cf81886abf",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "B",
       "day": "Sunday",
@@ -4865,6 +5162,7 @@
     {
       "id": "eee_2b809c8dad11",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "B",
       "day": "Sunday",
@@ -4881,6 +5179,7 @@
     {
       "id": "eee_f3f1839dd28a",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "C",
       "day": "Sunday",
@@ -4897,6 +5196,7 @@
     {
       "id": "eee_70c85d240d96",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "B",
       "day": "Sunday",
@@ -4913,6 +5213,7 @@
     {
       "id": "eee_d137f6eedb2b",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "B",
       "day": "Sunday",
@@ -4929,6 +5230,7 @@
     {
       "id": "eee_516e3b68c15c",
       "courseCode": "0709-311",
+      "courseTitle": "Engineering Economics and Accounting",
       "batch": "3-2",
       "section": "E",
       "day": "Sunday",
@@ -4945,6 +5247,7 @@
     {
       "id": "eee_4bc13804dc7f",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "A",
       "day": "Sunday",
@@ -4961,6 +5264,7 @@
     {
       "id": "eee_9b59ae3202d8",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "E",
       "day": "Sunday",
@@ -4977,6 +5281,7 @@
     {
       "id": "eee_988406315d5c",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "E",
       "day": "Sunday",
@@ -4993,6 +5298,7 @@
     {
       "id": "eee_831ac224be01",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "A",
       "day": "Sunday",
@@ -5009,6 +5315,7 @@
     {
       "id": "eee_8b1447166a0b",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "A",
       "day": "Sunday",
@@ -5025,6 +5332,7 @@
     {
       "id": "eee_56a8a63f998b",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "E",
       "day": "Sunday",
@@ -5041,6 +5349,7 @@
     {
       "id": "eee_7fccb5329ef6",
       "courseCode": "0531-111",
+      "courseTitle": "Chemistry",
       "batch": "1-2",
       "section": "F",
       "day": "Sunday",
@@ -5057,6 +5366,7 @@
     {
       "id": "eee_46f36f6983a6",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "E",
       "day": "Sunday",
@@ -5073,6 +5383,7 @@
     {
       "id": "eee_52c6e52228a9",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "C",
       "day": "Sunday",
@@ -5089,6 +5400,7 @@
     {
       "id": "eee_17ca78246826",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "E",
       "day": "Sunday",
@@ -5105,6 +5417,7 @@
     {
       "id": "eee_d0607dd36703",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "C",
       "day": "Sunday",
@@ -5121,6 +5434,7 @@
     {
       "id": "eee_7e2d8893fd1b",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "G",
       "day": "Sunday",
@@ -5137,6 +5451,7 @@
     {
       "id": "eee_31aa5dcab6d7",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "G",
       "day": "Sunday",
@@ -5153,6 +5468,7 @@
     {
       "id": "eee_70e0b5cf468f",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "G",
       "day": "Sunday",
@@ -5169,6 +5485,7 @@
     {
       "id": "eee_7d37682e05ff",
       "courseCode": "0714-327",
+      "courseTitle": "Power Electronics",
       "batch": "3-3",
       "section": "B",
       "day": "Sunday",
@@ -5185,6 +5502,7 @@
     {
       "id": "eee_af74f9243ab5",
       "courseCode": "0541-131",
+      "courseTitle": "Coordinate Geometry and Vector Analysis",
       "batch": "1-3",
       "section": "B",
       "day": "Sunday",
@@ -5201,6 +5519,7 @@
     {
       "id": "eee_c4dd09c1fda1",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "A",
       "day": "Sunday",
@@ -5217,6 +5536,7 @@
     {
       "id": "eee_075e331ae701",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "D",
       "day": "Sunday",
@@ -5233,6 +5553,7 @@
     {
       "id": "eee_05f585b6c391",
       "courseCode": "0714-131",
+      "courseTitle": "Electronics I",
       "batch": "1-3",
       "section": "B",
       "day": "Sunday",
@@ -5249,6 +5570,7 @@
     {
       "id": "eee_f6142ba23f6f",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "D",
       "day": "Sunday",
@@ -5265,6 +5587,7 @@
     {
       "id": "eee_ae8223f40700",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "A",
       "day": "Sunday",
@@ -5281,6 +5604,7 @@
     {
       "id": "eee_f31e5a77dbe6",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "A",
       "day": "Sunday",
@@ -5297,6 +5621,7 @@
     {
       "id": "eee_4c00c543be79",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "A",
       "day": "Sunday",
@@ -5313,6 +5638,7 @@
     {
       "id": "eee_c3f0adf4e890",
       "courseCode": "0714-451",
+      "courseTitle": "Solid State Devices",
       "batch": "4-3",
       "section": "C",
       "day": "Sunday",
@@ -5329,6 +5655,7 @@
     {
       "id": "eee_0267dbfc59a6",
       "courseCode": "0714-475",
+      "courseTitle": "Machine Learning and Artificial Neural Network",
       "batch": "4-3",
       "section": "C",
       "day": "Sunday",
@@ -5345,6 +5672,7 @@
     {
       "id": "eee_ded4659748f1",
       "courseCode": "0713-436",
+      "courseTitle": "Renewable Energy Laboratory",
       "batch": "3-3",
       "section": "B",
       "day": "Sunday",
@@ -5362,6 +5690,7 @@
     {
       "id": "eee_7a853b22b99a",
       "courseCode": "0713-436",
+      "courseTitle": "Renewable Energy Laboratory",
       "batch": "3-3",
       "section": "C",
       "day": "Sunday",
@@ -5379,6 +5708,7 @@
     {
       "id": "eee_50aa10950ba5",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "D",
       "day": "Tuesday",
@@ -5396,6 +5726,7 @@
     {
       "id": "eee_0e1a711f01a9",
       "courseCode": "0533-112",
+      "courseTitle": "Physics Laboratory",
       "batch": "1-1",
       "section": "A",
       "day": "Tuesday",
@@ -5413,6 +5744,7 @@
     {
       "id": "eee_0ae6e705745d",
       "courseCode": "0533-112",
+      "courseTitle": "Physics Laboratory",
       "batch": "1-1",
       "section": "C",
       "day": "Tuesday",
@@ -5430,6 +5762,7 @@
     {
       "id": "eee_2d50e8e2db2b",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "A",
       "day": "Tuesday",
@@ -5447,6 +5780,7 @@
     {
       "id": "eee_987274837283",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "D",
       "day": "Tuesday",
@@ -5464,6 +5798,7 @@
     {
       "id": "eee_c73ce97f7591",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "F",
       "day": "Tuesday",
@@ -5481,6 +5816,7 @@
     {
       "id": "eee_9966219cacba",
       "courseCode": "0714-322",
+      "courseTitle": "Control Systems Laboratory",
       "batch": "3-3",
       "section": "B",
       "day": "Tuesday",
@@ -5498,6 +5834,7 @@
     {
       "id": "eee_243c10f342bf",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "C",
       "day": "Tuesday",
@@ -5514,6 +5851,7 @@
     {
       "id": "eee_8035023475bb",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "D",
       "day": "Tuesday",
@@ -5530,6 +5868,7 @@
     {
       "id": "eee_d86f78463f99",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "C",
       "day": "Tuesday",
@@ -5546,6 +5885,7 @@
     {
       "id": "eee_edfc02634b61",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "F",
       "day": "Tuesday",
@@ -5563,6 +5903,7 @@
     {
       "id": "eee_0e337527ca4f",
       "courseCode": "0713-435",
+      "courseTitle": "Renewable Energy",
       "batch": "3-3",
       "section": "B",
       "day": "Tuesday",
@@ -5579,6 +5920,7 @@
     {
       "id": "eee_f25eff5336d3",
       "courseCode": "0714-321",
+      "courseTitle": "Control Systems",
       "batch": "3-3",
       "section": "B",
       "day": "Tuesday",
@@ -5595,6 +5937,7 @@
     {
       "id": "eee_f0425779bcdd",
       "courseCode": "0714-327",
+      "courseTitle": "Power Electronics",
       "batch": "3-3",
       "section": "B",
       "day": "Tuesday",
@@ -5611,6 +5954,7 @@
     {
       "id": "eee_fdfaf146f143",
       "courseCode": "0713-316",
+      "courseTitle": "Power System Analysis Laboratory",
       "batch": "3-2",
       "section": "D",
       "day": "Tuesday",
@@ -5628,6 +5972,7 @@
     {
       "id": "eee_ea23c95daf34",
       "courseCode": "0713-316",
+      "courseTitle": "Power System Analysis Laboratory",
       "batch": "3-2",
       "section": "E",
       "day": "Tuesday",
@@ -5645,6 +5990,7 @@
     {
       "id": "eee_dcad04895a99",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "B",
       "day": "Tuesday",
@@ -5662,6 +6008,7 @@
     {
       "id": "eee_19a0c331b4b2",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "C",
       "day": "Tuesday",
@@ -5679,6 +6026,7 @@
     {
       "id": "eee_331916872b63",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "D",
       "day": "Tuesday",
@@ -5696,6 +6044,7 @@
     {
       "id": "eee_03ff72495bac",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "F",
       "day": "Tuesday",
@@ -5713,6 +6062,7 @@
     {
       "id": "eee_95ae7e9b126b",
       "courseCode": "0714-324",
+      "courseTitle": "Digital Electronics Laboratory",
       "batch": "2-3",
       "section": "B",
       "day": "Tuesday",
@@ -5730,6 +6080,7 @@
     {
       "id": "eee_43cb685bc907",
       "courseCode": "0714-324",
+      "courseTitle": "Digital Electronics Laboratory",
       "batch": "2-3",
       "section": "C",
       "day": "Tuesday",
@@ -5747,6 +6098,7 @@
     {
       "id": "eee_43ebc39cc108",
       "courseCode": "0788-414",
+      "courseTitle": "Industrial Automation and Robotics",
       "batch": "4-2",
       "section": "B",
       "day": "Tuesday",
@@ -5764,6 +6116,7 @@
     {
       "id": "eee_139a7a94b187",
       "courseCode": "0788-414",
+      "courseTitle": "Industrial Automation and Robotics",
       "batch": "4-2",
       "section": "D",
       "day": "Tuesday",
@@ -5781,6 +6134,7 @@
     {
       "id": "eee_26dba7faf70a",
       "courseCode": "0713-320",
+      "courseTitle": "Engineering Drawing and Services Design Laboratory",
       "batch": "2-3",
       "section": "D",
       "day": "Tuesday",
@@ -5798,6 +6152,7 @@
     {
       "id": "eee_e0d0f965c17e",
       "courseCode": "0714-446",
+      "courseTitle": "VLSI Circuits Laboratory",
       "batch": "4-2",
       "section": "B",
       "day": "Tuesday",
@@ -5815,6 +6170,7 @@
     {
       "id": "eee_8bf1412dd8a9",
       "courseCode": "0714-446",
+      "courseTitle": "VLSI Circuits Laboratory",
       "batch": "4-2",
       "section": "D",
       "day": "Tuesday",
@@ -5832,6 +6188,7 @@
     {
       "id": "eee_afae59032e35",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "B",
       "day": "Tuesday",
@@ -5849,6 +6206,7 @@
     {
       "id": "eee_d5f3e602b376",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "C",
       "day": "Tuesday",
@@ -5866,6 +6224,7 @@
     {
       "id": "eee_673105669c70",
       "courseCode": "0613-222",
+      "courseTitle": "Programming II",
       "batch": "2-3",
       "section": "D",
       "day": "Tuesday",
@@ -5883,6 +6242,7 @@
     {
       "id": "eee_e39aa1b8f12b",
       "courseCode": "0714-314",
+      "courseTitle": "Digital Signal Processing Laboratory",
       "batch": "3-2",
       "section": "C",
       "day": "Tuesday",
@@ -5900,6 +6260,7 @@
     {
       "id": "eee_a20edc98063c",
       "courseCode": "0613-222",
+      "courseTitle": "Programming II",
       "batch": "2-3",
       "section": "B",
       "day": "Tuesday",
@@ -5917,6 +6278,7 @@
     {
       "id": "eee_714bd4d7fa23",
       "courseCode": "0613-222",
+      "courseTitle": "Programming II",
       "batch": "2-3",
       "section": "C",
       "day": "Tuesday",
@@ -5934,6 +6296,7 @@
     {
       "id": "eee_ec0218506a0e",
       "courseCode": "0713-132",
+      "courseTitle": "Circuit Simulation Laboratory",
       "batch": "1-3",
       "section": "A",
       "day": "Tuesday",
@@ -5951,6 +6314,7 @@
     {
       "id": "eee_8ebc5f34d953",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "A",
       "day": "Tuesday",
@@ -5968,6 +6332,7 @@
     {
       "id": "eee_79d5670f29b1",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "D",
       "day": "Tuesday",
@@ -5985,6 +6350,7 @@
     {
       "id": "eee_9507fc6c95c6",
       "courseCode": "0714-328",
+      "courseTitle": "Power Electronics Laboratory",
       "batch": "3-3",
       "section": "A",
       "day": "Tuesday",
@@ -6002,6 +6368,7 @@
     {
       "id": "eee_2aec3f645eb7",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "D",
       "day": "Tuesday",
@@ -6018,6 +6385,7 @@
     {
       "id": "eee_3d79f5fb482a",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "E",
       "day": "Tuesday",
@@ -6034,6 +6402,7 @@
     {
       "id": "eee_4de0452d14bb",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "E",
       "day": "Tuesday",
@@ -6050,6 +6419,7 @@
     {
       "id": "eee_db0d686a7d9c",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "D",
       "day": "Tuesday",
@@ -6066,6 +6436,7 @@
     {
       "id": "eee_17b74206ec3d",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "C",
       "day": "Tuesday",
@@ -6082,6 +6453,7 @@
     {
       "id": "eee_6ffd02fe4a0a",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "D",
       "day": "Tuesday",
@@ -6098,6 +6470,7 @@
     {
       "id": "eee_f71821b5c35c",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "E",
       "day": "Tuesday",
@@ -6114,6 +6487,7 @@
     {
       "id": "eee_bcd749e50797",
       "courseCode": "0531-111",
+      "courseTitle": "Chemistry",
       "batch": "1-2",
       "section": "F",
       "day": "Tuesday",
@@ -6130,6 +6504,7 @@
     {
       "id": "eee_03a0081e76a0",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "B",
       "day": "Tuesday",
@@ -6146,6 +6521,7 @@
     {
       "id": "eee_561b6bfef60b",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "F",
       "day": "Tuesday",
@@ -6162,6 +6538,7 @@
     {
       "id": "eee_bbb57504e451",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "G",
       "day": "Tuesday",
@@ -6178,6 +6555,7 @@
     {
       "id": "eee_4e6d1e34bee7",
       "courseCode": "0713-313",
+      "courseTitle": "",
       "batch": "3-2",
       "section": "E",
       "day": "Tuesday",
@@ -6194,6 +6572,7 @@
     {
       "id": "eee_ffef93617692",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "E",
       "day": "Tuesday",
@@ -6210,6 +6589,7 @@
     {
       "id": "eee_162c574ca222",
       "courseCode": "0231-112",
+      "courseTitle": "Professional English I",
       "batch": "1-1",
       "section": "C",
       "day": "Tuesday",
@@ -6227,6 +6607,7 @@
     {
       "id": "eee_dcf6560911c7",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "C",
       "day": "Tuesday",
@@ -6243,6 +6624,7 @@
     {
       "id": "eee_d964dd19564f",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "A",
       "day": "Tuesday",
@@ -6259,6 +6641,7 @@
     {
       "id": "eee_aa2234b0e2b6",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "C",
       "day": "Tuesday",
@@ -6275,6 +6658,7 @@
     {
       "id": "eee_85b6186b046d",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "B",
       "day": "Tuesday",
@@ -6291,6 +6675,7 @@
     {
       "id": "eee_31c58edd0df7",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "A",
       "day": "Tuesday",
@@ -6307,6 +6692,7 @@
     {
       "id": "eee_f556fc65a0e0",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "B",
       "day": "Tuesday",
@@ -6323,6 +6709,7 @@
     {
       "id": "eee_8cd16d16e362",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "B",
       "day": "Tuesday",
@@ -6339,6 +6726,7 @@
     {
       "id": "eee_188acf0e73e0",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "A",
       "day": "Tuesday",
@@ -6355,6 +6743,7 @@
     {
       "id": "eee_ae58857d35c8",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "B",
       "day": "Tuesday",
@@ -6371,6 +6760,7 @@
     {
       "id": "eee_cdeb56511cf0",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "B",
       "day": "Tuesday",
@@ -6387,6 +6777,7 @@
     {
       "id": "eee_b7b100c5eb52",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "RE",
       "day": "Tuesday",
@@ -6403,6 +6794,7 @@
     {
       "id": "eee_7d381682a050",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "A",
       "day": "Tuesday",
@@ -6419,6 +6811,7 @@
     {
       "id": "eee_3bee3103987d",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "A",
       "day": "Tuesday",
@@ -6435,6 +6828,7 @@
     {
       "id": "eee_408dedcdd8e8",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "C",
       "day": "Tuesday",
@@ -6451,6 +6845,7 @@
     {
       "id": "eee_3e957e111624",
       "courseCode": "0713-435",
+      "courseTitle": "Renewable Energy",
       "batch": "3-3",
       "section": "A",
       "day": "Tuesday",
@@ -6467,6 +6862,7 @@
     {
       "id": "eee_f90040e48790",
       "courseCode": "0714-327",
+      "courseTitle": "Power Electronics",
       "batch": "3-3",
       "section": "A",
       "day": "Tuesday",
@@ -6483,6 +6879,7 @@
     {
       "id": "eee_0b3b7cf6a187",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "A",
       "day": "Tuesday",
@@ -6499,6 +6896,7 @@
     {
       "id": "eee_2770dad4d71d",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "C",
       "day": "Tuesday",
@@ -6515,6 +6913,7 @@
     {
       "id": "eee_056c023a242e",
       "courseCode": "0222-131",
+      "courseTitle": "Emergence of Bangladesh",
       "batch": "1-3",
       "section": "A",
       "day": "Tuesday",
@@ -6531,6 +6930,7 @@
     {
       "id": "eee_94a93f48168b",
       "courseCode": "0231-132",
+      "courseTitle": "Professional English II",
       "batch": "1-3",
       "section": "A",
       "day": "Tuesday",
@@ -6548,6 +6948,7 @@
     {
       "id": "eee_a8b07103a159",
       "courseCode": "0541-131",
+      "courseTitle": "Coordinate Geometry and Vector Analysis",
       "batch": "1-3",
       "section": "A",
       "day": "Tuesday",
@@ -6564,6 +6965,7 @@
     {
       "id": "eee_9e2dbb219dc5",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "RE",
       "day": "Tuesday",
@@ -6580,6 +6982,7 @@
     {
       "id": "eee_467e08b67f06",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "B",
       "day": "Tuesday",
@@ -6596,6 +6999,7 @@
     {
       "id": "eee_b1505f2088a5",
       "courseCode": "0714-133",
+      "courseTitle": "Continuous Signals and Linear Systems",
       "batch": "1-3",
       "section": "A",
       "day": "Tuesday",
@@ -6612,6 +7016,7 @@
     {
       "id": "eee_351520d68cf9",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "A",
       "day": "Tuesday",
@@ -6628,6 +7033,7 @@
     {
       "id": "eee_7b6042cbf3f1",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "C",
       "day": "Tuesday",
@@ -6644,6 +7050,7 @@
     {
       "id": "eee_a6814469af6c",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "RE",
       "day": "Tuesday",
@@ -6660,6 +7067,7 @@
     {
       "id": "eee_f426a438e3a0",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "A",
       "day": "Tuesday",
@@ -6676,6 +7084,7 @@
     {
       "id": "eee_ad61b08ef1c9",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "C",
       "day": "Tuesday",
@@ -6692,6 +7101,7 @@
     {
       "id": "eee_fad3c8ae2e20",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "C",
       "day": "Tuesday",
@@ -6708,6 +7118,7 @@
     {
       "id": "eee_e7a920caf25c",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "A",
       "day": "Tuesday",
@@ -6724,6 +7135,7 @@
     {
       "id": "eee_a853baa4d0d9",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "B",
       "day": "Tuesday",
@@ -6740,6 +7152,7 @@
     {
       "id": "eee_6a5d58ae2207",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "F",
       "day": "Tuesday",
@@ -6756,6 +7169,7 @@
     {
       "id": "eee_0c8db8439e59",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "C",
       "day": "Tuesday",
@@ -6772,6 +7186,7 @@
     {
       "id": "eee_b6c691ab17b4",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "B",
       "day": "Tuesday",
@@ -6788,6 +7203,7 @@
     {
       "id": "eee_d317e8e5de2c",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "B",
       "day": "Tuesday",
@@ -6804,6 +7220,7 @@
     {
       "id": "eee_708644a08b74",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "C",
       "day": "Tuesday",
@@ -6820,6 +7237,7 @@
     {
       "id": "eee_b9f7f82f4022",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "C",
       "day": "Tuesday",
@@ -6836,6 +7254,7 @@
     {
       "id": "eee_dc09181430aa",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "G",
       "day": "Tuesday",
@@ -6852,6 +7271,7 @@
     {
       "id": "eee_a848307d7919",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "B",
       "day": "Tuesday",
@@ -6868,6 +7288,7 @@
     {
       "id": "eee_5e996eba8b32",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "RE",
       "day": "Tuesday",
@@ -6884,6 +7305,7 @@
     {
       "id": "eee_32f72798d955",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "RE",
       "day": "Tuesday",
@@ -6900,6 +7322,7 @@
     {
       "id": "eee_421f49a44b91",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "G",
       "day": "Tuesday",
@@ -6916,6 +7339,7 @@
     {
       "id": "eee_de22185485f1",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "B",
       "day": "Tuesday",
@@ -6932,6 +7356,7 @@
     {
       "id": "eee_6fcbb60a50da",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "D",
       "day": "Tuesday",
@@ -6948,6 +7373,7 @@
     {
       "id": "eee_f9f49a11331b",
       "courseCode": "0709-311",
+      "courseTitle": "Engineering Economics and Accounting",
       "batch": "3-2",
       "section": "B",
       "day": "Tuesday",
@@ -6964,6 +7390,7 @@
     {
       "id": "eee_018628112671",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "D",
       "day": "Tuesday",
@@ -6980,6 +7407,7 @@
     {
       "id": "eee_7314bfd9fa85",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "B",
       "day": "Tuesday",
@@ -6996,6 +7424,7 @@
     {
       "id": "eee_d09cb0771c03",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "D",
       "day": "Tuesday",
@@ -7012,6 +7441,7 @@
     {
       "id": "eee_8ecfb91df3d9",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "B",
       "day": "Tuesday",
@@ -7028,6 +7458,7 @@
     {
       "id": "eee_47b15f2463cd",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "B",
       "day": "Tuesday",
@@ -7044,6 +7475,7 @@
     {
       "id": "eee_b1cf7248c3f5",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "B",
       "day": "Tuesday",
@@ -7060,6 +7492,7 @@
     {
       "id": "eee_9e7c2451936f",
       "courseCode": "0231-112",
+      "courseTitle": "Professional English I",
       "batch": "1-1",
       "section": "A",
       "day": "Tuesday",
@@ -7077,6 +7510,7 @@
     {
       "id": "eee_f428ce0414af",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "D",
       "day": "Tuesday",
@@ -7093,6 +7527,7 @@
     {
       "id": "eee_b691afaab03f",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "D",
       "day": "Tuesday",
@@ -7109,6 +7544,7 @@
     {
       "id": "eee_4cff1e53ed67",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "D",
       "day": "Tuesday",
@@ -7125,6 +7561,7 @@
     {
       "id": "eee_caac3b11d565",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "F",
       "day": "Tuesday",
@@ -7141,6 +7578,7 @@
     {
       "id": "eee_56e9cee2f619",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "D",
       "day": "Tuesday",
@@ -7157,6 +7595,7 @@
     {
       "id": "eee_de4377162b2b",
       "courseCode": "0709-311",
+      "courseTitle": "Engineering Economics and Accounting",
       "batch": "3-2",
       "section": "C",
       "day": "Tuesday",
@@ -7173,6 +7612,7 @@
     {
       "id": "eee_08bd2ff61f0b",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "D",
       "day": "Tuesday",
@@ -7189,6 +7629,7 @@
     {
       "id": "eee_8e7c31fb480a",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "C",
       "day": "Tuesday",
@@ -7205,6 +7646,7 @@
     {
       "id": "eee_dae22c228949",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "C",
       "day": "Tuesday",
@@ -7221,6 +7663,7 @@
     {
       "id": "eee_f006fa55ac9a",
       "courseCode": "0714-321",
+      "courseTitle": "Control Systems",
       "batch": "3-3",
       "section": "A",
       "day": "Tuesday",
@@ -7237,6 +7680,7 @@
     {
       "id": "eee_7adc504a8942",
       "courseCode": "0714-451",
+      "courseTitle": "Solid State Devices",
       "batch": "4-3",
       "section": "C",
       "day": "Tuesday",
@@ -7253,6 +7697,7 @@
     {
       "id": "eee_3b3019d9218f",
       "courseCode": "0714-475",
+      "courseTitle": "Machine Learning and Artificial Neural Network",
       "batch": "4-3",
       "section": "C",
       "day": "Tuesday",
@@ -7269,6 +7714,7 @@
     {
       "id": "eee_192ca2641831",
       "courseCode": "0713-436",
+      "courseTitle": "Renewable Energy Laboratory",
       "batch": "3-3",
       "section": "A",
       "day": "Tuesday",
@@ -7286,6 +7732,7 @@
     {
       "id": "eee_39ddbb241cc7",
       "courseCode": "0713-436",
+      "courseTitle": "Renewable Energy Laboratory",
       "batch": "3-3",
       "section": "B",
       "day": "Tuesday",
@@ -7303,6 +7750,7 @@
     {
       "id": "eee_1806caf93787",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "A",
       "day": "Wednesday",
@@ -7320,6 +7768,7 @@
     {
       "id": "eee_65d437bdb0e8",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "B",
       "day": "Wednesday",
@@ -7337,6 +7786,7 @@
     {
       "id": "eee_e7f6c3dea491",
       "courseCode": "0531-122",
+      "courseTitle": "Chemistry Laboratory",
       "batch": "1-2",
       "section": "E",
       "day": "Wednesday",
@@ -7354,6 +7804,7 @@
     {
       "id": "eee_0d0465116628",
       "courseCode": "0533-112",
+      "courseTitle": "Physics Laboratory",
       "batch": "1-1",
       "section": "A",
       "day": "Wednesday",
@@ -7371,6 +7822,7 @@
     {
       "id": "eee_d50c22a9e6be",
       "courseCode": "0533-112",
+      "courseTitle": "Physics Laboratory",
       "batch": "1-1",
       "section": "B",
       "day": "Wednesday",
@@ -7388,6 +7840,7 @@
     {
       "id": "eee_c4fab8d7d47f",
       "courseCode": "0533-112",
+      "courseTitle": "Physics Laboratory",
       "batch": "1-1",
       "section": "RE",
       "day": "Wednesday",
@@ -7405,6 +7858,7 @@
     {
       "id": "eee_7c754160bf79",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "E",
       "day": "Wednesday",
@@ -7422,6 +7876,7 @@
     {
       "id": "eee_1601d041881c",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "G",
       "day": "Wednesday",
@@ -7439,6 +7894,7 @@
     {
       "id": "eee_a8876d23a6d7",
       "courseCode": "0713-224",
+      "courseTitle": "Energy Conversion Laboratory",
       "batch": "2-2",
       "section": "G",
       "day": "Wednesday",
@@ -7456,6 +7912,7 @@
     {
       "id": "eee_c2ef525c9ddd",
       "courseCode": "0714-322",
+      "courseTitle": "Control Systems Laboratory",
       "batch": "3-3",
       "section": "A",
       "day": "Wednesday",
@@ -7473,6 +7930,7 @@
     {
       "id": "eee_c69a1782f076",
       "courseCode": "0714-322",
+      "courseTitle": "Control Systems Laboratory",
       "batch": "3-3",
       "section": "B",
       "day": "Wednesday",
@@ -7490,6 +7948,7 @@
     {
       "id": "eee_02b1270b4762",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "RE",
       "day": "Wednesday",
@@ -7506,6 +7965,7 @@
     {
       "id": "eee_21dea95c89b7",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "RE",
       "day": "Wednesday",
@@ -7522,6 +7982,7 @@
     {
       "id": "eee_ab2ba552ddaf",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "D",
       "day": "Wednesday",
@@ -7538,6 +7999,7 @@
     {
       "id": "eee_c7e59921a3bf",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "D",
       "day": "Wednesday",
@@ -7554,6 +8016,7 @@
     {
       "id": "eee_334af5b9d9e3",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "F",
       "day": "Wednesday",
@@ -7571,6 +8034,7 @@
     {
       "id": "eee_721739939b54",
       "courseCode": "0713-316",
+      "courseTitle": "Power System Analysis Laboratory",
       "batch": "3-2",
       "section": "B",
       "day": "Wednesday",
@@ -7588,6 +8052,7 @@
     {
       "id": "eee_91d10d661768",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "A",
       "day": "Wednesday",
@@ -7605,6 +8070,7 @@
     {
       "id": "eee_0d4257d89f2a",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "B",
       "day": "Wednesday",
@@ -7622,6 +8088,7 @@
     {
       "id": "eee_ce3f326ae58f",
       "courseCode": "0713-122",
+      "courseTitle": "Electrical Circuits Laboratory",
       "batch": "1-2",
       "section": "F",
       "day": "Wednesday",
@@ -7639,6 +8106,7 @@
     {
       "id": "eee_0c40ffa1003e",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "G",
       "day": "Wednesday",
@@ -7656,6 +8124,7 @@
     {
       "id": "eee_5e794b93f105",
       "courseCode": "0714-324",
+      "courseTitle": "Digital Electronics Laboratory",
       "batch": "2-3",
       "section": "A",
       "day": "Wednesday",
@@ -7673,6 +8142,7 @@
     {
       "id": "eee_e51af7366e49",
       "courseCode": "0714-324",
+      "courseTitle": "Digital Electronics Laboratory",
       "batch": "2-3",
       "section": "D",
       "day": "Wednesday",
@@ -7690,6 +8160,7 @@
     {
       "id": "eee_27bbc6dc4328",
       "courseCode": "0788-414",
+      "courseTitle": "Industrial Automation and Robotics",
       "batch": "4-2",
       "section": "A",
       "day": "Wednesday",
@@ -7707,6 +8178,7 @@
     {
       "id": "eee_ad14800817d1",
       "courseCode": "0788-414",
+      "courseTitle": "Industrial Automation and Robotics",
       "batch": "4-2",
       "section": "C",
       "day": "Wednesday",
@@ -7724,6 +8196,7 @@
     {
       "id": "eee_35e072124427",
       "courseCode": "0788-414",
+      "courseTitle": "Industrial Automation and Robotics",
       "batch": "4-2",
       "section": "D",
       "day": "Wednesday",
@@ -7741,6 +8214,7 @@
     {
       "id": "eee_b550ed16d0fc",
       "courseCode": "0713-320",
+      "courseTitle": "Engineering Drawing and Services Design Laboratory",
       "batch": "2-3",
       "section": "A",
       "day": "Wednesday",
@@ -7758,6 +8232,7 @@
     {
       "id": "eee_0d47bba4d07e",
       "courseCode": "0714-446",
+      "courseTitle": "VLSI Circuits Laboratory",
       "batch": "4-2",
       "section": "A",
       "day": "Wednesday",
@@ -7775,6 +8250,7 @@
     {
       "id": "eee_61b641973d9d",
       "courseCode": "0714-446",
+      "courseTitle": "VLSI Circuits Laboratory",
       "batch": "4-2",
       "section": "C",
       "day": "Wednesday",
@@ -7792,6 +8268,7 @@
     {
       "id": "eee_7d819b243f43",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "F",
       "day": "Wednesday",
@@ -7809,6 +8286,7 @@
     {
       "id": "eee_7938bfc6b75a",
       "courseCode": "0613-222",
+      "courseTitle": "Programming II",
       "batch": "2-3",
       "section": "D",
       "day": "Wednesday",
@@ -7826,6 +8304,7 @@
     {
       "id": "eee_b2321c3b63b7",
       "courseCode": "0714-314",
+      "courseTitle": "Digital Signal Processing Laboratory",
       "batch": "3-2",
       "section": "B",
       "day": "Wednesday",
@@ -7843,6 +8322,7 @@
     {
       "id": "eee_8ef9b2786890",
       "courseCode": "0613-122",
+      "courseTitle": "Programming I",
       "batch": "1-2",
       "section": "E",
       "day": "Wednesday",
@@ -7860,6 +8340,7 @@
     {
       "id": "eee_1effd41a3439",
       "courseCode": "0714-314",
+      "courseTitle": "Digital Signal Processing Laboratory",
       "batch": "3-2",
       "section": "D",
       "day": "Wednesday",
@@ -7877,6 +8358,7 @@
     {
       "id": "eee_2a955076b349",
       "courseCode": "0714-314",
+      "courseTitle": "Digital Signal Processing Laboratory",
       "batch": "3-2",
       "section": "E",
       "day": "Wednesday",
@@ -7894,6 +8376,7 @@
     {
       "id": "eee_639c14633cc4",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "E",
       "day": "Wednesday",
@@ -7911,6 +8394,7 @@
     {
       "id": "eee_e2fe3baf2b73",
       "courseCode": "0714-222",
+      "courseTitle": "Electronics Laboratory",
       "batch": "2-2",
       "section": "G",
       "day": "Wednesday",
@@ -7928,6 +8412,7 @@
     {
       "id": "eee_f61ec893105e",
       "courseCode": "0714-328",
+      "courseTitle": "Power Electronics Laboratory",
       "batch": "3-3",
       "section": "B",
       "day": "Wednesday",
@@ -7945,6 +8430,7 @@
     {
       "id": "eee_e81a00fa3ace",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "F",
       "day": "Wednesday",
@@ -7961,6 +8447,7 @@
     {
       "id": "eee_3af660a2eaed",
       "courseCode": "0231-132",
+      "courseTitle": "Professional English II",
       "batch": "1-3",
       "section": "B",
       "day": "Wednesday",
@@ -7978,6 +8465,7 @@
     {
       "id": "eee_67f9e6d2b999",
       "courseCode": "0531-111",
+      "courseTitle": "Chemistry",
       "batch": "1-2",
       "section": "F",
       "day": "Wednesday",
@@ -7994,6 +8482,7 @@
     {
       "id": "eee_4ec5aafa564b",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "F",
       "day": "Wednesday",
@@ -8010,6 +8499,7 @@
     {
       "id": "eee_53de42bc8f1e",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "F",
       "day": "Wednesday",
@@ -8026,6 +8516,7 @@
     {
       "id": "eee_12e660c94509",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "F",
       "day": "Wednesday",
@@ -8042,6 +8533,7 @@
     {
       "id": "eee_e7b32e1242db",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "E",
       "day": "Wednesday",
@@ -8058,6 +8550,7 @@
     {
       "id": "eee_fb84b77a057c",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "E",
       "day": "Wednesday",
@@ -8074,6 +8567,7 @@
     {
       "id": "eee_a55b8b4de82e",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "B",
       "day": "Wednesday",
@@ -8090,6 +8584,7 @@
     {
       "id": "eee_b707f65c495c",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "B",
       "day": "Wednesday",
@@ -8106,6 +8601,7 @@
     {
       "id": "eee_ce227a8f2268",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "E",
       "day": "Wednesday",
@@ -8122,6 +8618,7 @@
     {
       "id": "eee_7017d361f66f",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "A",
       "day": "Wednesday",
@@ -8138,6 +8635,7 @@
     {
       "id": "eee_26df08ece0a7",
       "courseCode": "0714-445",
+      "courseTitle": "VLSI Circuits",
       "batch": "4-2",
       "section": "B",
       "day": "Wednesday",
@@ -8154,6 +8652,7 @@
     {
       "id": "eee_96b8c1012ac9",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "D",
       "day": "Wednesday",
@@ -8170,6 +8669,7 @@
     {
       "id": "eee_54a16575cb26",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "D",
       "day": "Wednesday",
@@ -8186,6 +8686,7 @@
     {
       "id": "eee_ab0e966e4300",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "D",
       "day": "Wednesday",
@@ -8202,6 +8703,7 @@
     {
       "id": "eee_8389c44d4064",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "D",
       "day": "Wednesday",
@@ -8218,6 +8720,7 @@
     {
       "id": "eee_451d1d1d6656",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "A",
       "day": "Wednesday",
@@ -8234,6 +8737,7 @@
     {
       "id": "eee_6e7db65cdcb4",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "D",
       "day": "Wednesday",
@@ -8250,6 +8754,7 @@
     {
       "id": "eee_c362d1bd674b",
       "courseCode": "0231-112",
+      "courseTitle": "Professional English I",
       "batch": "1-1",
       "section": "A",
       "day": "Wednesday",
@@ -8267,6 +8772,7 @@
     {
       "id": "eee_e084ca873308",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "C",
       "day": "Wednesday",
@@ -8283,6 +8789,7 @@
     {
       "id": "eee_2165f1025b39",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "A",
       "day": "Wednesday",
@@ -8299,6 +8806,7 @@
     {
       "id": "eee_cd3d26b21014",
       "courseCode": "0541-111",
+      "courseTitle": "Differential and Integral Calculus",
       "batch": "1-1",
       "section": "C",
       "day": "Wednesday",
@@ -8315,6 +8823,7 @@
     {
       "id": "eee_c7f69e29ca38",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "A",
       "day": "Wednesday",
@@ -8331,6 +8840,7 @@
     {
       "id": "eee_422e0cee01b2",
       "courseCode": "0713-111",
+      "courseTitle": "Electrical Circuits I",
       "batch": "1-1",
       "section": "C",
       "day": "Wednesday",
@@ -8347,6 +8857,7 @@
     {
       "id": "eee_6e162279abd3",
       "courseCode": "0231-112",
+      "courseTitle": "Professional English I",
       "batch": "1-1",
       "section": "B",
       "day": "Wednesday",
@@ -8364,6 +8875,7 @@
     {
       "id": "eee_2563069e5e34",
       "courseCode": "0533-111",
+      "courseTitle": "Physics",
       "batch": "1-1",
       "section": "B",
       "day": "Wednesday",
@@ -8380,6 +8892,7 @@
     {
       "id": "eee_f5d98b43b2ec",
       "courseCode": "0541-113",
+      "courseTitle": "Linear Algebra and Complex Variable",
       "batch": "1-1",
       "section": "B",
       "day": "Wednesday",
@@ -8396,6 +8909,7 @@
     {
       "id": "eee_a56c94651a0d",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "D",
       "day": "Wednesday",
@@ -8412,6 +8926,7 @@
     {
       "id": "eee_8b0e299c7afb",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "D",
       "day": "Wednesday",
@@ -8428,6 +8943,7 @@
     {
       "id": "eee_9bdb9398926a",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "D",
       "day": "Wednesday",
@@ -8444,6 +8960,7 @@
     {
       "id": "eee_3d38a572c7d9",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "A",
       "day": "Wednesday",
@@ -8460,6 +8977,7 @@
     {
       "id": "eee_b70d97b4d45d",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "A",
       "day": "Wednesday",
@@ -8476,6 +8994,7 @@
     {
       "id": "eee_d1d13b29b7d7",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "E",
       "day": "Wednesday",
@@ -8492,6 +9011,7 @@
     {
       "id": "eee_04651f3c254c",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "E",
       "day": "Wednesday",
@@ -8508,6 +9028,7 @@
     {
       "id": "eee_c1b2c7fa6b39",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "C",
       "day": "Wednesday",
@@ -8524,6 +9045,7 @@
     {
       "id": "eee_690699a87ca9",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "C",
       "day": "Wednesday",
@@ -8540,6 +9062,7 @@
     {
       "id": "eee_96fa7294b568",
       "courseCode": "0713-421",
+      "courseTitle": "Power Stations and Substations",
       "batch": "4-2",
       "section": "D",
       "day": "Wednesday",
@@ -8556,6 +9079,7 @@
     {
       "id": "eee_57f8976214ea",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "E",
       "day": "Wednesday",
@@ -8572,6 +9096,7 @@
     {
       "id": "eee_e97b0328ec9f",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "B",
       "day": "Wednesday",
@@ -8588,6 +9113,7 @@
     {
       "id": "eee_9b2c02a6d303",
       "courseCode": "0541-121",
+      "courseTitle": "Ordinary and Partial Differential Equation",
       "batch": "1-2",
       "section": "B",
       "day": "Wednesday",
@@ -8604,6 +9130,7 @@
     {
       "id": "eee_5b656ed18bbf",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "3-2",
       "section": "B",
       "day": "Wednesday",
@@ -8620,6 +9147,7 @@
     {
       "id": "eee_f7fdcddef39d",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "E",
       "day": "Wednesday",
@@ -8636,6 +9164,7 @@
     {
       "id": "eee_9ef54c26e9fb",
       "courseCode": "0714-323",
+      "courseTitle": "Digital Electronics",
       "batch": "2-3",
       "section": "D",
       "day": "Wednesday",
@@ -8652,6 +9181,7 @@
     {
       "id": "eee_458ba4eeabec",
       "courseCode": "0709-311",
+      "courseTitle": "Engineering Economics and Accounting",
       "batch": "3-2",
       "section": "A",
       "day": "Wednesday",
@@ -8668,6 +9198,7 @@
     {
       "id": "eee_7ac2a4ab57f5",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "A",
       "day": "Wednesday",
@@ -8684,6 +9215,7 @@
     {
       "id": "eee_39f6cf005462",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "D",
       "day": "Wednesday",
@@ -8700,6 +9232,7 @@
     {
       "id": "eee_9425bfa5b1a6",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "A",
       "day": "Wednesday",
@@ -8716,6 +9249,7 @@
     {
       "id": "eee_24e27f54493a",
       "courseCode": "0713-435",
+      "courseTitle": "Renewable Energy",
       "batch": "3-3",
       "section": "A",
       "day": "Wednesday",
@@ -8732,6 +9266,7 @@
     {
       "id": "eee_730f829cce9a",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "A",
       "day": "Wednesday",
@@ -8748,6 +9283,7 @@
     {
       "id": "eee_c6f23db8a601",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "A",
       "day": "Wednesday",
@@ -8764,6 +9300,7 @@
     {
       "id": "eee_847a058e0050",
       "courseCode": "0709-311",
+      "courseTitle": "Engineering Economics and Accounting",
       "batch": "3-2",
       "section": "D",
       "day": "Wednesday",
@@ -8780,6 +9317,7 @@
     {
       "id": "eee_f03293148b18",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "B",
       "day": "Wednesday",
@@ -8796,6 +9334,7 @@
     {
       "id": "eee_705e4ec3369e",
       "courseCode": "0713-315",
+      "courseTitle": "Power System Analysis",
       "batch": "3-2",
       "section": "D",
       "day": "Wednesday",
@@ -8812,6 +9351,7 @@
     {
       "id": "eee_ff79ba7397a1",
       "courseCode": "0713-325",
+      "courseTitle": "Measurement and Instrumentation",
       "batch": "4-2",
       "section": "D",
       "day": "Wednesday",
@@ -8828,6 +9368,7 @@
     {
       "id": "eee_9873a06fb845",
       "courseCode": "0713-441",
+      "courseTitle": "Energy Economics",
       "batch": "4-3",
       "section": "A",
       "day": "Wednesday",
@@ -8844,6 +9385,7 @@
     {
       "id": "eee_c412a1fbbbbf",
       "courseCode": "0714-313",
+      "courseTitle": "Digital Signal Processing",
       "batch": "3-2",
       "section": "B",
       "day": "Wednesday",
@@ -8860,6 +9402,7 @@
     {
       "id": "eee_aecdc1857452",
       "courseCode": "0714-475",
+      "courseTitle": "Machine Learning and Artificial Neural Network",
       "batch": "4-3",
       "section": "A",
       "day": "Wednesday",
@@ -8876,6 +9419,7 @@
     {
       "id": "eee_e79f09474295",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "C",
       "day": "Wednesday",
@@ -8892,6 +9436,7 @@
     {
       "id": "eee_fafec9c96810",
       "courseCode": "0541-213",
+      "courseTitle": "Numerical Methods",
       "batch": "2-2",
       "section": "C",
       "day": "Wednesday",
@@ -8908,6 +9453,7 @@
     {
       "id": "eee_99c977930891",
       "courseCode": "0713-215",
+      "courseTitle": "Electrical Properties of Materials",
       "batch": "2-3",
       "section": "C",
       "day": "Wednesday",
@@ -8924,6 +9470,7 @@
     {
       "id": "eee_824fa3538e3b",
       "courseCode": "0713-223",
+      "courseTitle": "Energy Conversion II",
       "batch": "2-2",
       "section": "C",
       "day": "Wednesday",
@@ -8940,6 +9487,7 @@
     {
       "id": "eee_26e72ff44445",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "C",
       "day": "Wednesday",
@@ -8956,6 +9504,7 @@
     {
       "id": "eee_c3b64b8e6c07",
       "courseCode": "0714-225",
+      "courseTitle": "Electromagnetic Fields and Waves",
       "batch": "2-3",
       "section": "C",
       "day": "Wednesday",
@@ -8972,6 +9521,7 @@
     {
       "id": "eee_ccade9a16c65",
       "courseCode": "0714-321",
+      "courseTitle": "Control Systems",
       "batch": "3-3",
       "section": "B",
       "day": "Wednesday",
@@ -8988,6 +9538,7 @@
     {
       "id": "eee_a5083c963884",
       "courseCode": "0531-121",
+      "courseTitle": "Chemistry II",
       "batch": "1-2",
       "section": "E",
       "day": "Wednesday",
@@ -9004,6 +9555,7 @@
     {
       "id": "eee_393ade962e30",
       "courseCode": "0541-131",
+      "courseTitle": "Coordinate Geometry and Vector Analysis",
       "batch": "1-3",
       "section": "B",
       "day": "Wednesday",
@@ -9020,6 +9572,7 @@
     {
       "id": "eee_fbfad9b46072",
       "courseCode": "0713-435",
+      "courseTitle": "Renewable Energy",
       "batch": "3-3",
       "section": "C",
       "day": "Wednesday",
@@ -9036,6 +9589,7 @@
     {
       "id": "eee_f4fe12c164f1",
       "courseCode": "0714-131",
+      "courseTitle": "Electronics I",
       "batch": "1-3",
       "section": "B",
       "day": "Wednesday",
@@ -9052,6 +9606,7 @@
     {
       "id": "eee_cd380330716f",
       "courseCode": "0714-133",
+      "courseTitle": "Continuous Signals and Linear Systems",
       "batch": "1-3",
       "section": "B",
       "day": "Wednesday",
@@ -9068,6 +9623,7 @@
     {
       "id": "eee_54ef04f3542e",
       "courseCode": "0714-321",
+      "courseTitle": "Control Systems",
       "batch": "3-3",
       "section": "C",
       "day": "Wednesday",
@@ -9084,6 +9640,7 @@
     {
       "id": "eee_446a8fa52298",
       "courseCode": "0714-327",
+      "courseTitle": "Power Electronics",
       "batch": "3-3",
       "section": "C",
       "day": "Wednesday",
@@ -9100,6 +9657,7 @@
     {
       "id": "eee_0b2d27c0362b",
       "courseCode": "0223-121",
+      "courseTitle": "Art of Living and Engineering Ethics",
       "batch": "2-2",
       "section": "G",
       "day": "Wednesday",
@@ -9116,6 +9674,7 @@
     {
       "id": "eee_f9261282c100",
       "courseCode": "0713-121",
+      "courseTitle": "Electrical Circuits II",
       "batch": "1-2",
       "section": "E",
       "day": "Wednesday",
@@ -9132,6 +9691,7 @@
     {
       "id": "eee_4e2684a5163e",
       "courseCode": "0713-441",
+      "courseTitle": "Energy Economics",
       "batch": "4-3",
       "section": "B",
       "day": "Wednesday",
@@ -9148,6 +9708,7 @@
     {
       "id": "eee_eb174a2fc9c9",
       "courseCode": "0714-221",
+      "courseTitle": "Electronics II",
       "batch": "2-2",
       "section": "G",
       "day": "Wednesday",
@@ -9164,6 +9725,7 @@
     {
       "id": "eee_406871006879",
       "courseCode": "0714-451",
+      "courseTitle": "Solid State Devices",
       "batch": "4-3",
       "section": "C",
       "day": "Wednesday",
@@ -9180,6 +9742,7 @@
     {
       "id": "eee_d3fcd59a6f23",
       "courseCode": "0714-475",
+      "courseTitle": "Machine Learning and Artificial Neural Network",
       "batch": "4-3",
       "section": "B",
       "day": "Wednesday",
@@ -9196,6 +9759,7 @@
     {
       "id": "eee_d9f50c9733de",
       "courseCode": "0714-475",
+      "courseTitle": "Machine Learning and Artificial Neural Network",
       "batch": "4-3",
       "section": "C",
       "day": "Wednesday",
@@ -9212,6 +9776,7 @@
     {
       "id": "eee_f1a9ce4d1a50",
       "courseCode": "0713-436",
+      "courseTitle": "Renewable Energy Laboratory",
       "batch": "3-3",
       "section": "A",
       "day": "Wednesday",
@@ -9229,6 +9794,7 @@
     {
       "id": "eee_6c2be8483ef2",
       "courseCode": "0713-436",
+      "courseTitle": "Renewable Energy Laboratory",
       "batch": "3-3",
       "section": "C",
       "day": "Wednesday",

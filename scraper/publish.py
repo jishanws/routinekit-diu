@@ -116,12 +116,13 @@ def publish_success_dataset(
     target_dept_json.write_text(routine_json_text, encoding="utf-8")
     (dept_last_good_dir / "last_known_good.json").write_text(routine_json_text, encoding="utf-8")
 
-    # 2. Backup PDF per-department
+    # 2. Backup source file (PDF or XLSX) per-department
     if pdf_path.exists():
-        target_last_good = dept_last_good_dir / "last_known_good.pdf"
+        ext = dept_cfg.get("file_ext", pdf_path.suffix or ".pdf")
+        target_last_good = dept_last_good_dir / f"last_known_good{ext}"
         if pdf_path.resolve() != target_last_good.resolve():
             shutil.copy2(pdf_path, target_last_good)
-        target_public_pdf = dept_public_dir / "routine-latest.pdf"
+        target_public_pdf = dept_public_dir / f"routine-latest{ext}"
         if pdf_path.resolve() != target_public_pdf.resolve():
             shutil.copy2(pdf_path, target_public_pdf)
 

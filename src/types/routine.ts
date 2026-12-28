@@ -32,6 +32,27 @@ export interface TeacherDirectoryEntry {
   email?: string;
 }
 
+export interface TeacherProfileRecord {
+  initials: string;
+  name?: string;
+  designation?: string;
+  department?: string;
+  email?: string;
+  officeRoom?: string;
+  photoUrl?: string;
+  profileUrl?: string;
+}
+
+export interface PublishedTeachersDirectory {
+  schema_version: string;
+  department: string;
+  department_name?: string;
+  updated_at: string;
+  total_routine_initials: number;
+  matched_profiles: number;
+  teachers: Record<string, TeacherProfileRecord>;
+}
+
 export interface PublishedRoutine {
   schema_version: string;
   department?: string; // e.g. "CSE", "EEE"

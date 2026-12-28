@@ -18,6 +18,7 @@ from scraper.downloader import (
 )
 from scraper.parser import extract_raw_classes, merge_consecutive_lab_slots
 from scraper.eee_parser import extract_eee_classes, merge_consecutive_eee_slots
+from scraper.swe_parser import extract_swe_classes, merge_consecutive_swe_slots
 from scraper.validator import validate_routine_dataset
 from scraper.publish import publish_success_dataset, record_failure_status
 
@@ -53,7 +54,8 @@ def run_pipeline(dept_id: str = "cse", local_pdf: str | None = None) -> int:
                 metadata["pdf_url"] = notice_info["pdf_url"]
                 metadata["routine_version"] = notice_info["routine_version"]
 
-                with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
+                suffix = dept_cfg.get("file_ext", ".pdf")
+                with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
                     temp_pdf_path = Path(tmp.name)
 
                 download_res = download_routine_pdf(notice_info["pdf_url"], temp_pdf_path)
@@ -91,6 +93,9 @@ def run_pipeline(dept_id: str = "cse", local_pdf: str | None = None) -> int:
         if dept_key == "eee":
             raw_classes, teachers = extract_eee_classes(pdf_path, diagnostics=diagnostics)
             classes = merge_consecutive_eee_slots(raw_classes)
+        elif dept_key == "swe":
+            raw_classes = extract_swe_classes(pdf_path, diagnostics=diagnostics)
+            classes = merge_consecutive_swe_slots(raw_classes)
         else:
             raw_classes = extract_raw_classes(pdf_path, diagnostics=diagnostics)
             classes = merge_consecutive_lab_slots(raw_classes)

@@ -1,10 +1,12 @@
 // RoutineKit Service Worker (Offline First & Fast Timetable Access)
-const CACHE_NAME = "routinekit-v3";
+const CACHE_NAME = "routinekit-v6";
 const DATA_CACHE_NAME = "routinekit-data-v2";
 
 const PRECACHE_ASSETS = [
   "/",
   "/rooms",
+  "/teachers",
+  "/courses",
   "/manifest.json",
   "/favicon.ico",
   "/icon.svg",

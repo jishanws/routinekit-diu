@@ -64,7 +64,10 @@ export default function RoomsExplorer({
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("free");
   const [buildingFilter, setBuildingFilter] = useState<string>("ALL");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [searchQuery, setSearchQuery] = useState<string>(() => {
+    if (typeof window === "undefined") return "";
+    return new URLSearchParams(window.location.search).get("q") || "";
+  });
   const [selectedRoom, setSelectedRoom] = useState<RoomInfo | null>(null);
 
   const selectedSlot = useMemo(
@@ -325,7 +328,7 @@ export default function RoomsExplorer({
 
         {/* 1-Tap Time Slot Strip */}
         <div
-          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
+          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-fade-right pr-5 pb-0.5"
           role="radiogroup"
           aria-label="Select time slot"
         >
@@ -397,7 +400,7 @@ export default function RoomsExplorer({
           </div>
 
           {/* Building & Category Filters */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-fade-right pr-5 max-w-full">
             <button
               type="button"
               onClick={() => setBuildingFilter("ALL")}

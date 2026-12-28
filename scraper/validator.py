@@ -73,8 +73,10 @@ def validate_routine_dataset(
         elif start >= end:
             errors.append(f"Item #{idx} start time ({start}) is not before end time ({end})")
         elif day in valid_days and cls.get("room"):
-            room_key = (day, cls["room"].strip().upper())
-            room_schedule.setdefault(room_key, []).append(cls)
+            room_upper = cls["room"].strip().upper()
+            if room_upper != "ONLINE":
+                room_key = (day, room_upper)
+                room_schedule.setdefault(room_key, []).append(cls)
 
         code = cls.get("courseCode", "")
         if not course_regex.match(code):

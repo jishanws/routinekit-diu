@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
 import { ScheduleItem, DayOfWeek, ClassCustomOverride, CustomClassMeeting } from "@/types/routine";
 import { formatBatchSectionBadge } from "@/lib/routine/schedule";
 import { getCourseTitle } from "@/lib/routine/courseCatalog";
@@ -380,11 +381,16 @@ export default function ClassDetailModal({
                         {session.instructor && session.instructor !== "-" && (
                           <>
                             <span className="text-[var(--ink-faint)]">·</span>
-                            <span className="font-sans text-[var(--ink-secondary)]">
+                            <Link
+                              href={`/teachers?q=${encodeURIComponent(session.instructor)}`}
+                              onClick={onClose}
+                              title={`View ${session.instructor}'s profile and weekly schedule`}
+                              className="font-sans text-[var(--ink-secondary)] hover:text-[var(--accent-text)] hover:underline transition-colors"
+                            >
                               {session.instructorName
                                 ? `${session.instructor} (${session.instructorName})`
                                 : session.instructor}
-                            </span>
+                            </Link>
                             {session.instructorEmail && (
                               <a
                                 href={`mailto:${session.instructorEmail}`}

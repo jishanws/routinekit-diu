@@ -1,0 +1,855 @@
+{
+  "schema_version": "1.0",
+  "department": "SWE",
+  "department_name": "Software Engineering",
+  "updated_at": "2026-12-28T13:44:06.911809+00:00",
+  "total_routine_initials": 153,
+  "matched_profiles": 95,
+  "teachers": {
+    "AAA": {
+      "initials": "AAA",
+      "department": "Software Engineering",
+      "name": "Md. Ashek -Al- Aziz",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0c71a0ece10e685f0dfd9423294f82cc.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/ashek.html",
+      "email": "aziz.swe@diu.edu.bd"
+    },
+    "AAAS": {
+      "initials": "AAAS",
+      "department": "Software Engineering",
+      "name": "Md. Ann-Am Akbar Saad",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e0354deebac9a5468168b9af1b4715e7.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/saad-c.html",
+      "email": "saad.swe0293.c@diu.edu.bd"
+    },
+    "AAS": {
+      "initials": "AAS",
+      "department": "Software Engineering",
+      "name": "Aklema Akter Shorna",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0592f22a24650964c4114765539b0e7c.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/aklema-c.html",
+      "email": "shorna.swe0162.c@diu.edu.bd"
+    },
+    "AB": {
+      "initials": "AB",
+      "department": "Software Engineering",
+      "name": "Afsana Begum",
+      "designation": "Assistant Professor & Coordinator M.Sc",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/cfde48e98c0a13ee44a44f37b53338df.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/afsana-begum.html",
+      "email": "afsana.swe@diu.edu.bd"
+    },
+    "AE": {
+      "initials": "AE",
+      "department": "Software Engineering",
+      "name": "Ms. Ashrafia Esha",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/1ecc9c44f2de33083e07d6271dc8b1ad.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/eshaswe.html",
+      "email": "ashrafiaesha.swe@diu.edu.bd"
+    },
+    "AF": {
+      "initials": "AF",
+      "department": "Software Engineering",
+      "name": "Mr. Arif Faisal",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/c777b8350ad792172c401743ea8deadb.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/arif.html",
+      "email": "arif.swe@diu.edu.bd"
+    },
+    "AH": {
+      "initials": "AH",
+      "department": "Software Engineering",
+      "name": "Mr. Md. Anwar Hossen",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f31fcfc4178d0cc396d916bb486a75d6.png",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/anwar-hossen.html",
+      "email": "anwar.swe@diu.edu.bd"
+    },
+    "AHR": {
+      "initials": "AHR",
+      "department": "Software Engineering",
+      "name": "Mr. Md. Atik Hasan Rahat",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/6729ac1f1553e53e4dcbdfc68233184b.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/rahat-c.html",
+      "email": "atik.swe0301.c@diu.edu.bd"
+    },
+    "AHZ": {
+      "initials": "AHZ",
+      "department": "Software Engineering",
+      "name": "Mr. Md. Abdul Hye Zebon",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ffa44601ace6620a835b2104cf604640.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/zebon.html",
+      "email": "zebon.swe@diu.edu.bd"
+    },
+    "AK": {
+      "initials": "AK",
+      "department": "Software Engineering",
+      "name": "Mr. Aqib Khan",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/pic.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/aqib.html",
+      "email": "aqibkhan@daffodilvarsity.edu.bd"
+    },
+    "AR": {
+      "initials": "AR",
+      "department": "Software Engineering",
+      "name": "Md. Ashikur Rahman",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/1a8d37f581740b1fdde3ed413c7856cf.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/ashikurswe.html",
+      "email": "ashikur.swe@diu.edu.bd"
+    },
+    "AS": {
+      "initials": "AS",
+      "department": "Software Engineering",
+      "name": "Ms. Ayesha Siddika",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0cf8c29cbd9b080f31f96cadae58846d.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/ayesha-swe.html",
+      "email": "ayesha.swe@diu.edu.bd"
+    },
+    "ATMF": {
+      "initials": "ATMF",
+      "department": "Software Engineering",
+      "name": "Mr. Abu Toha Md. Faisal",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/446d346a8d6297874351e4cb175fb622.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/abutoha.html",
+      "email": "faisal.swe0285.c@diu.edu.bd"
+    },
+    "DDK": {
+      "initials": "DDK",
+      "department": "Software Engineering",
+      "name": "Mr. Dipta Dipayan Kar",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/815e3fbc93fe77e2aee6454d266d5cb7.png",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/dipta-c.html"
+    },
+    "DP": {
+      "initials": "DP",
+      "department": "Software Engineering",
+      "name": "Mr. Dipro Paul",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/65d0d33a84e8019e9aed3f98820bec63.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/dipro-c.html",
+      "email": "dipro.cse0627.c@diu.edu.bd"
+    },
+    "FA": {
+      "initials": "FA",
+      "department": "Software Engineering",
+      "name": "Mr. Faruk Ahmed",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/c0b87074a27b612bb9de5d806c7392ac.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/faruk-swe.html",
+      "email": "faruk.swe@diu.edu.bd"
+    },
+    "FC": {
+      "initials": "FC",
+      "department": "Software Engineering",
+      "name": "Fayazunnesa Chowdhury",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5b6b4803c275f2444baa9418fa57a37b.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/fayazunnesa-c.html",
+      "email": "fayazunnesa.cse0405.c@diu.edu.bd"
+    },
+    "FE": {
+      "initials": "FE",
+      "department": "Software Engineering",
+      "name": "Dr. Md. Fazla Elahe",
+      "designation": "Associate Professor and Associate Head",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/9c70b5cfc508c2627b89f7f5c365291f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/fazla.html",
+      "email": "elahe.se@daffodilvarsity.edu.bd"
+    },
+    "FF": {
+      "initials": "FF",
+      "department": "Software Engineering",
+      "name": "Mr. Fahim Faisal",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/cbb0fb708b94dbeb803a590af64ec446.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/fahim-swe.html",
+      "email": "faisal.cse505.c@diu.edu.bd"
+    },
+    "FJT": {
+      "initials": "FJT",
+      "department": "Software Engineering",
+      "name": "Ms. Fatama Jannat Tisha",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f90bc28409383001443a5c797b29758a.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/tishaswe.html",
+      "email": "tisha.swe@diu.edu.bd"
+    },
+    "FM": {
+      "initials": "FM",
+      "department": "Software Engineering",
+      "name": "Mr. Fahad Mahmud",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/c04e1a7adff656e5bae78fac21fe656f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/fahad-pt.html",
+      "email": "fahad.itm@diu.edu.bd"
+    },
+    "FRR": {
+      "initials": "FRR",
+      "department": "Software Engineering",
+      "name": "Mr. Fazla Rabby Raihan",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/46da863560cf320c0ed093c68b08f448.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/raihanswe.html",
+      "email": "fraihan.swe@diu.edu.bd"
+    },
+    "FT": {
+      "initials": "FT",
+      "department": "Software Engineering",
+      "name": "Mr. Farhan Tanvir",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/fbc27a4603e52580381a563b19720b60.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/farhantanvir.html"
+    },
+    "FTJ": {
+      "initials": "FTJ",
+      "department": "Software Engineering",
+      "name": "Ms. Fatema Tuz Johora",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/18bcb0e08233213fc8ec71b231d0e87b.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/fatema-swe.html",
+      "email": "johora.swe@diu.edu.bd"
+    },
+    "FUA": {
+      "initials": "FUA",
+      "department": "Software Engineering",
+      "name": "Ms. Farah Ulfat Athoi",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/a533f612dc2579e8e29d677993dc2525.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/farah-c.html",
+      "email": "athoi.swe0251.c@diu.edu.bd"
+    },
+    "HBM": {
+      "initials": "HBM",
+      "department": "Software Engineering",
+      "name": "Ms. Humira Bentay Mahmud",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/96443592fa7550c5a5835a4033aee401.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/humira-c.html"
+    },
+    "HI": {
+      "initials": "HI",
+      "department": "Software Engineering",
+      "name": "Md. Hafizul Imran",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/110736e111279502f1f7b54daab81d93.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/hafizul.html",
+      "email": "hafizul.swe@daffodilvarsity.edu.bd"
+    },
+    "HT": {
+      "initials": "HT",
+      "department": "Software Engineering",
+      "name": "Ms. Himika Tasnim",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/8717c44fe526e472d6a816f61bdc7fc7.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/himika-swe.html",
+      "email": "himika.swe@diu.edu.bd"
+    },
+    "IAT": {
+      "initials": "IAT",
+      "department": "Software Engineering",
+      "name": "Mr. Izaz Ahmmed Tuhin",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0d0c2f55782236b428297f15cb97f781.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/tuhin.html",
+      "email": "izaz.swe@diu.edu.bd"
+    },
+    "IM": {
+      "initials": "IM",
+      "department": "Software Engineering",
+      "name": "Dr. Imran Mahmud",
+      "designation": "Professor & Head",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e7d9a85a7be93c10b4c2de4fb9da9dbc.JPG",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/imahmud.html",
+      "email": "imranmahmud@daffodilvarsity.edu.bd"
+    },
+    "IS": {
+      "initials": "IS",
+      "department": "Software Engineering",
+      "name": "Ms. Ishrat Sultana",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/b926db735f589ba77d4bc050c4b5d9fd.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/ishrat.html",
+      "email": "ishrat.swe@diu.edu.bd"
+    },
+    "JA": {
+      "initials": "JA",
+      "department": "Software Engineering",
+      "name": "Ms. Jinat Ara",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/pic.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/jinatara.html",
+      "email": "ara.swe@diu.edu.bd"
+    },
+    "JAL": {
+      "initials": "JAL",
+      "department": "Software Engineering",
+      "name": "Dr. Jannat Amrin Luna",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/05b111fe5644524c66577f107217f769.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/jannat-swe.html",
+      "email": "drluna.swe0289.c@diu.edu.bd"
+    },
+    "JC": {
+      "initials": "JC",
+      "department": "Software Engineering",
+      "name": "Ms. Joya Chakraborty",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5b6cca3976a8ee97653a1ab6c0165072.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/joya-swe.html",
+      "email": "joya.eng0183.c@diu.edu.bd"
+    },
+    "JIC": {
+      "initials": "JIC",
+      "department": "Software Engineering",
+      "name": "Ms. Jafrin Iqbal Chowdhury",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e2998d819d83124276e96f5b5ebf7cf5.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/jafrinswe.html",
+      "email": "jafrin.swe@diu.edu.bd"
+    },
+    "KM": {
+      "initials": "KM",
+      "department": "Software Engineering",
+      "name": "Mr. Khalid Masum",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0705ca2f56d04e41c2ae915a196d76f9.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/khalid-swe.html",
+      "email": "khalid.swe@diu.edu.bd"
+    },
+    "KRA": {
+      "initials": "KRA",
+      "department": "Software Engineering",
+      "name": "Mr. Kazi Rifat Ahmed",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ad5d9c290b5cab1a7f5f8b3e5788ba9a.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/kazirifat.html",
+      "email": "rifat.swe@diu.edu.bd"
+    },
+    "MAB": {
+      "initials": "MAB",
+      "department": "Software Engineering",
+      "name": "Ms. Maria Afrin Bindu",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/73efcf04a6565c22bdcfbe00268f31d9.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/maria-c.html",
+      "email": "maria.swe0219.c@diu.edu.bd"
+    },
+    "MAK": {
+      "initials": "MAK",
+      "department": "Software Engineering",
+      "name": "Dr. Md. Abdul Kader",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0ebf970dcf95247f7dc59b76fb6f1ed3.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/abdulkader.html",
+      "email": "abdulkader.swe@diu.edu.bd"
+    },
+    "MBH": {
+      "initials": "MBH",
+      "department": "Software Engineering",
+      "name": "Ms. Maliha Bushra Hoque",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/12371e7db93ed189d9ed8ebf1e289053.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/malihaswe.html",
+      "email": "maliha.swe@diu.edu.bd"
+    },
+    "MHM": {
+      "initials": "MHM",
+      "department": "Software Engineering",
+      "name": "Mr. Mehraj Hossain Mahi",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/21c632dfce2c5752e808f77874e64329.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/mehraj-c.html",
+      "email": "mahi.swe0296.c@diu.edu.bd"
+    },
+    "MHS": {
+      "initials": "MHS",
+      "department": "Software Engineering",
+      "name": "Mr. Musabbir Hasan Sammak",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/b321e94f6a8d7d6aec0c8beba9f682f2.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/musabbir.html",
+      "email": "musabbir.swe@diu.edu.bd"
+    },
+    "MIR": {
+      "initials": "MIR",
+      "department": "Software Engineering",
+      "name": "Md Minhazul Isalm Royel",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/37f3b21bcd887938efc59554fc6fa86a.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/minhazul-c.html",
+      "email": "minhazul.swe0253.c@diu.edu.bd"
+    },
+    "MIS": {
+      "initials": "MIS",
+      "department": "Software Engineering",
+      "name": "Ms. Mobassira Islam Shanta",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ed15cd68b011f538941181a753985440.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/mobassira.html",
+      "email": "mobassira.swe0252.c@diu.edu.bd"
+    },
+    "MK": {
+      "initials": "MK",
+      "department": "Software Engineering",
+      "name": "Dr. Md. Kaimujjaman",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5cf53050ce32b6714aa8ca38c2a50f3e.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/kaimujjaman.html",
+      "email": "kaimujjaman.swe@diu.edu.bd"
+    },
+    "MKH": {
+      "initials": "MKH",
+      "department": "Software Engineering",
+      "name": "Dr. Md. Kamrul Hossain",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/4b71e94163ac1dfcaaef606265f9c83e.JPG",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/kamrul.html",
+      "email": "kamrul.ged@diu.edu.bd"
+    },
+    "MKS": {
+      "initials": "MKS",
+      "department": "Software Engineering",
+      "name": "Mr. Md. Khaled Sohel",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/85b072528b83b4b5cd862b53c38a00cb.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/sohel.html",
+      "email": "khaledsohel@daffodilvarsity.edu.bd"
+    },
+    "MMK": {
+      "initials": "MMK",
+      "department": "Software Engineering",
+      "name": "Dr. Md. Milan Khan",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/cd259dc04de32b349810b7626cd9ea56.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/drmilan-pt.html",
+      "email": "librarian@daffodilvarsity.edu.bd"
+    },
+    "MMN": {
+      "initials": "MMN",
+      "department": "Software Engineering",
+      "name": "Mr. Mohseu Minhaj Niloy",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ddf73b367f8db59cae6f692943b3d31d.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/niloy.html",
+      "email": "mohseu.swe@diu.edu.bd"
+    },
+    "MR": {
+      "initials": "MR",
+      "department": "Software Engineering",
+      "name": "Mr. Mahbubur Rahman",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/950a448c2af9ad947ae0c5db0a5f69fb.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/mahbubur.html",
+      "email": "mahbubur.swe@diu.edu.bd"
+    },
+    "MRS": {
+      "initials": "MRS",
+      "department": "Software Engineering",
+      "name": "Mr. Md. Mahfuzur Rahman Shanto",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/b8a01ad602486190d20dbf6743fd78b7.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/mahfuzur-c.html",
+      "email": "shanto.swe0282.c@diu.edu.bd"
+    },
+    "MSH": {
+      "initials": "MSH",
+      "department": "Software Engineering",
+      "name": "Md. Sagar Hossen",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/2d6504d909e68eff177e710e6efb4627.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/sagar-c.html",
+      "email": "sagar.ba0534.c@diu.edu.bd"
+    },
+    "MSM": {
+      "initials": "MSM",
+      "department": "Software Engineering",
+      "name": "Dr. Mohammad Sultan Mahmud",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/37b26aee6d457454e39072951897c969.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/sultan-swe.html",
+      "email": "sultan.swe@diu.edu.bd"
+    },
+    "MSP": {
+      "initials": "MSP",
+      "department": "Software Engineering",
+      "name": "Md. Shahriar Parvez",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/644d3774322d96338be23b8eb51bb72d.png",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/shahriar-c.html",
+      "email": "parvez.swe0141.c@diu.edu.bd"
+    },
+    "MTH": {
+      "initials": "MTH",
+      "department": "Software Engineering",
+      "name": "Mosammat Tasnia Hoq",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/pic.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/tasniahoq.html"
+    },
+    "MTM": {
+      "initials": "MTM",
+      "department": "Software Engineering",
+      "name": "Most. Munira Tabassum Mou",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/b6228da4280a051a1507be18f25e2a8c.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/munira-swe.html",
+      "email": "munira.swe@diu.edu.bd"
+    },
+    "NAJ": {
+      "initials": "NAJ",
+      "department": "Software Engineering",
+      "name": "Ms. Naomi Afrin Jalil",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e597862759706d40ab14a4e8f933a04b.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/naomi-c.html",
+      "email": "naomi.swe0246.c@diu.edu.bd"
+    },
+    "NBA": {
+      "initials": "NBA",
+      "department": "Software Engineering",
+      "name": "Dr. Mohammed Nadir Bin Ali",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5ae7119ee13a84dd0c76473f11d80a3c.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/nadir.html",
+      "email": "drnadir@diu.edu.bd"
+    },
+    "NFT": {
+      "initials": "NFT",
+      "department": "Software Engineering",
+      "name": "Ms. Noshin Fouzia Tasnim",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e05f9b39ffd43c9808c4980820ff500e.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/noshin-c.html",
+      "email": "noshin.swe0294.c@diu.edu.bd"
+    },
+    "NML": {
+      "initials": "NML",
+      "department": "Software Engineering",
+      "name": "Mr. Nasim Mahmud Likhon",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/9cc67c55a40b49964ae0c427f2db79ce.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/nasim-c.html"
+    },
+    "PC": {
+      "initials": "PC",
+      "department": "Software Engineering",
+      "name": "Mr. Partho Chanda",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/17657df435c431696b82c4da0e14f000.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/parthochanda.html",
+      "email": "chanda.swe@diu.edu.bd"
+    },
+    "PS": {
+      "initials": "PS",
+      "department": "Software Engineering",
+      "name": "Mr. Pranto Saha",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/9536961e7ef487d92f0d16263a45e151.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/pranto-c.html",
+      "email": "pranto.swe0215.c@diu.edu.bd"
+    },
+    "QFF": {
+      "initials": "QFF",
+      "department": "Software Engineering",
+      "name": "Ms. Quazi Fariha Fairooz",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/4ca05f3c722deacd5ddc67149f5c514b.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/quazifariha.html",
+      "email": "fariha.swe@diu.edu.bd"
+    },
+    "RA": {
+      "initials": "RA",
+      "department": "Software Engineering",
+      "name": "Mr. Md. Rashedul Alam",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5d49981f394b9a1c2a58d5a6fd7b4e1f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/rashedul-swe.html",
+      "email": "rashedul.swe@diu.edu.bd"
+    },
+    "RCDT": {
+      "initials": "RCDT",
+      "department": "Software Engineering",
+      "name": "Mr. Rittik Chandra Das Turjy",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/pic.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/rittik-c.html"
+    },
+    "RH": {
+      "initials": "RH",
+      "department": "Software Engineering",
+      "name": "Mr. Rony Hossain",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/04b0ddb40f456c3a74f61fb5e3f0f671.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/rony-c.html",
+      "email": "rony.swe0224.c@diu.edu.bd"
+    },
+    "RHA": {
+      "initials": "RHA",
+      "department": "Software Engineering",
+      "name": "Mr. Robiul Hasan Anim",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e5218ebeb52e54feeb726d73f2256bd9.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/robiul-c.html",
+      "email": "robiul.swe0299.c@diu.edu.bd"
+    },
+    "RHH": {
+      "initials": "RHH",
+      "department": "Software Engineering",
+      "name": "Mr. Rashidul Hasan Hridoy",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/35e303d4fec867438040c73f77765768.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/rashidul.html",
+      "email": "hasan.swe@diu.edu.bd"
+    },
+    "RI": {
+      "initials": "RI",
+      "department": "Software Engineering",
+      "name": "Dr. Rubaiyat Islam",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/15015c38118f6c9752a4855e466448d4.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/rubaiyat.html",
+      "email": "islam.swe@diu.edu.bd"
+    },
+    "RJM": {
+      "initials": "RJM",
+      "department": "Software Engineering",
+      "name": "Ms. Raiyan Janik Monir",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/49e9d12f008ad460abdf6b341dd709b2.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/raiyan.html",
+      "email": "raiyanjanik.swe@diu.edu.bd"
+    },
+    "RRB": {
+      "initials": "RRB",
+      "department": "Software Engineering",
+      "name": "Ms. Rubaiya Razin Bushra",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ad00d5a443193b3ffe8d52133ebb9890.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/rubaiya-c.html"
+    },
+    "RT": {
+      "initials": "RT",
+      "department": "Software Engineering",
+      "name": "Ms. Rifa Tasfia",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/618cbc480568904ac750c9cfe282d66f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/rifatasfia.html",
+      "email": "rifa.swe@diu.edu.bd"
+    },
+    "RUA": {
+      "initials": "RUA",
+      "department": "Software Engineering",
+      "name": "Mr. Rahat Uddin Azad",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/d081f09ad2f1965cccafff86c9536929.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/rahat.html",
+      "email": "rahat.swe@diu.edu.bd"
+    },
+    "SA": {
+      "initials": "SA",
+      "department": "Software Engineering",
+      "name": "Ms. Sumona Afroz",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/d227dfeceea2a4b106d2c51c3ac82187.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/sumona-afroz.html",
+      "email": "sumona.cse0552.c@diu.edu.bd"
+    },
+    "SAM": {
+      "initials": "SAM",
+      "department": "Software Engineering",
+      "name": "Md. Sakib Ali Mazumder",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ead2b60fefcfb33bc2610a155aee4537.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/sakib-c.html"
+    },
+    "SCS": {
+      "initials": "SCS",
+      "department": "Software Engineering",
+      "name": "Mr. Suprove Chandra Sarkar",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/bb63d76c003440f3dbb28031222f0d9d.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/suprove.html",
+      "email": "suprove.swe@diu.edu.bd"
+    },
+    "SD": {
+      "initials": "SD",
+      "department": "Software Engineering",
+      "name": "Ms. Sayone Dey",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ed2924ef039c937f7ea53300ca1ac65f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/sayone-c.html",
+      "email": "sayone.swe0244.c@diu.edu.bd"
+    },
+    "SIM": {
+      "initials": "SIM",
+      "department": "Software Engineering",
+      "name": "Mr. Samiul Islam Mugdha",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5fea343f19409c1e1397585ef1400988.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/mugdho.html",
+      "email": "mugdha.swe@diu.edu.bd"
+    },
+    "SKS": {
+      "initials": "SKS",
+      "department": "Software Engineering",
+      "name": "Mr. Shawon Kumar Singha",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/096a5e6c766cea27ac688c3d253ec0c8.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/shawon-c.html",
+      "email": "shawon.swe0300.c@diu.edu.bd"
+    },
+    "SMR": {
+      "initials": "SMR",
+      "department": "Software Engineering",
+      "name": "Mr. S. M. Redwan",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/3a0ffe794797beaed0ad9aa0749aad45.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/redwan-swe.html",
+      "email": "redwan.swe0281.c@diu.edu.bd"
+    },
+    "SP": {
+      "initials": "SP",
+      "department": "Software Engineering",
+      "name": "Md. Shahriar Parvez",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/644d3774322d96338be23b8eb51bb72d.png",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/shahriar-c.html",
+      "email": "parvez.swe0141.c@diu.edu.bd"
+    },
+    "SR": {
+      "initials": "SR",
+      "department": "Software Engineering",
+      "name": "Mr. Md. Selim Reza",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/557063a0fa55a7ee36b75170fb4ada19.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/selimrezaswe.html",
+      "email": "selim.swe@diu.edu.bd"
+    },
+    "SS": {
+      "initials": "SS",
+      "department": "Software Engineering",
+      "name": "Ms. Sadia Sultana",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/bc622089c8f84c54c26b8f824988f331.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/sadia-swe.html",
+      "email": "sadia.swe@diu.edu.bd"
+    },
+    "SSI": {
+      "initials": "SSI",
+      "department": "Software Engineering",
+      "name": "Mr. Syed Shams Islam",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/741f6c0f815f6b32041041296b5adf22.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/shams.html",
+      "email": "shams.swe@diu.edu.bd"
+    },
+    "SST": {
+      "initials": "SST",
+      "department": "Software Engineering",
+      "name": "Ms. Salmoon Shefath Tisha",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/fad27219ac7e19057c6a523c47da08fe.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/salmoon-c.html",
+      "email": "salmoon.cse0625.c@diu.edu.bd"
+    },
+    "ST": {
+      "initials": "ST",
+      "department": "Software Engineering",
+      "name": "Sheikh Tonmoy",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/65a704342849e6eb200db5b19f15ad91.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/tonmoy-c.html",
+      "email": "tonmoy.swe@diu.edu.bd"
+    },
+    "TBH": {
+      "initials": "TBH",
+      "department": "Software Engineering",
+      "name": "Tahmid Bin Haque",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0567ccc2a26b03e8f86756e152c3e57b.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/tahmid-swe.html",
+      "email": "tahmid.swe@diu.edu.bd"
+    },
+    "TBN": {
+      "initials": "TBN",
+      "department": "Software Engineering",
+      "name": "Md. Tashrif Bin Noor",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/34df0ff6d1755e978546bf5da881af60.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/tashrif.html",
+      "email": "tashrif.swe.0196.c@diu.edu.bd"
+    },
+    "THZ": {
+      "initials": "THZ",
+      "department": "Software Engineering",
+      "name": "Mr. Tanvir Hasan Zoha",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/8141d7cea00cd67f9af3314dfafcd121.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/zoha-pt.html"
+    },
+    "TM": {
+      "initials": "TM",
+      "department": "Software Engineering",
+      "name": "Ms. Tahmina Meem",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f7fe9497eb3b74dca8408d6023f7b927.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/meem-c.html"
+    },
+    "TRT": {
+      "initials": "TRT",
+      "department": "Software Engineering",
+      "name": "Ms. Tapushe Rabaya Toma",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/9f001177c3d587f943d84ba611bf0c9c.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/toma.html",
+      "email": "toma.swe@diu.edu.bd"
+    },
+    "TT": {
+      "initials": "TT",
+      "department": "Software Engineering",
+      "name": "Ms. Tahsin Tasnim",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/c4416ece90570a238b29b593ceb1b4a9.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/tahsin-c.html",
+      "email": "tahsin.swe0239.c@diu.edu.bd"
+    },
+    "UKD": {
+      "initials": "UKD",
+      "department": "Software Engineering",
+      "name": "Mr. Uttam Kumar Dey",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/598e0f1902c2fd23c2398839d5b680e0.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/uttamkumar.html",
+      "email": "uttam.swe@diu.edu.bd"
+    },
+    "WNI": {
+      "initials": "WNI",
+      "department": "Software Engineering",
+      "name": "Ms. Wasema Nooren Islam",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/41d9b791876f21a3a1965c4de89385b1.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/wasema-c.html",
+      "email": "wasema.swe0249.c@diu.edu.bd"
+    },
+    "ZT": {
+      "initials": "ZT",
+      "department": "Software Engineering",
+      "name": "Ms. Zarin Tusnim",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/04fcaacd85195de51551a149cd61f799.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/swe/zarin-c.html",
+      "email": "zarin.cse0551.c@diu.edu.bd"
+    }
+  }
+}

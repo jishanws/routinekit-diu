@@ -2,51 +2,50 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  /* Surface Canvas (Editorial Cool-Neutral Paper) */
-  --surface-page: #F7F7F5;             /* Soft alabaster paper backdrop */
-  --surface-ground: #EFEFED;           /* Subtle recessed well */
-  --surface-card: #FFFFFF;             /* Pure crisp card surface */
-  --surface-elevated: #F3F4F3;         /* Subtle micro-containers */
-  --surface-muted: #E5E7E6;            /* Secondary buttons, track lines */
-  --surface-border: #E5E7E6;           /* Crisp hairline border */
-  --surface-border-subtle: #EFEFEF;    /* Soft internal dividers */
+:root,
+[data-theme="studio"] {
+  /* Studio — Crisp Architectural Paper & Morning Pine */
+  --surface-page: #F6F8F7;
+  --surface-ground: #ECF0EE;
+  --surface-card: #FFFFFF;
+  --surface-card-alpha: rgba(255, 255, 255, 0.86);
+  --surface-elevated: #F1F4F3;
+  --surface-muted: #E2E7E5;
+  --surface-border: rgba(15, 23, 22, 0.085);
+  --surface-border-subtle: rgba(15, 23, 22, 0.048);
 
-  /* Ink Typography Hierarchy */
-  --ink-primary: #111315;              /* Deep charcoal ink */
-  --ink-secondary: #374151;            /* Readable secondary */
-  --ink-muted: #6B7280;                /* Metadata & building labels */
-  --ink-faint: #9CA3AF;                /* Ruler labels & separators */
+  --ink-primary: #101615;
+  --ink-secondary: #34403E;
+  --ink-muted: #62706D;
+  --ink-faint: #95A29F;
 
-  /* Brand & Signature Academic Pine / Teal Accent */
-  --brand-primary: #111315;
-  --brand-primary-hover: #1F2937;
-  --brand-surface: #F3F4F3;
-  --brand-border: #D1D5D3;
-  --brand-accent: #0F766E;             /* Teal 700 - calm academic pine */
+  --brand-primary: #101615;
+  --brand-primary-hover: #1E2927;
+  --brand-surface: #F1F4F3;
+  --brand-border: #C9D3D0;
+  --brand-accent: #0F766E;
   --brand-accent-hover: #115E59;
-  --brand-accent-surface: #F0FDFA;     /* Teal 50 */
-  --brand-accent-border: #99F6E4;      /* Teal 200 */
+  --brand-accent-surface: #F0FDFA;
+  --brand-accent-border: #99F6E4;
 
-  --accent-primary: #0F766E;           /* Active ribbon bar & Today marker */
-  --accent-surface: #F0FDFA;           /* Soft teal surface */
-  --accent-border: #99F6E4;            /* Soft teal hairline */
-  --accent-text: #0F766E;              /* Crisp teal text */
+  --accent-primary: #0F766E;
+  --accent-surface: rgba(15, 118, 110, 0.09);
+  --accent-border: rgba(15, 118, 110, 0.24);
+  --accent-text: #0F766E;
 
-  /* Functional Semantic Status Signaling */
-  --status-live: #059669;              /* Emerald 600 */
+  --status-live: #059669;
   --status-live-surface: #ECFDF5;
   --status-live-border: #A7F3D0;
 
-  --status-retake: #B45309;            /* Amber 700 */
+  --status-retake: #B45309;
   --status-retake-surface: #FFFBEB;
   --status-retake-border: #FDE68A;
 
-  --status-conflict: #DC2626;          /* Red 600 */
+  --status-conflict: #DC2626;
   --status-conflict-surface: #FEF2F2;
   --status-conflict-border: #FECACA;
 
-  --status-custom: #B45309;            /* Amber 700 */
+  --status-custom: #B45309;
   --status-custom-surface: #FFFBEB;
   --status-custom-border: #FDE68A;
 
@@ -54,70 +53,118 @@
   --status-success-surface: #ECFDF5;
   --status-success-border: #A7F3D0;
 
-  /* Elevation Shadows */
-  --shadow-paper: 0 1px 2px rgba(17, 19, 21, 0.04);
-  --shadow-card: 0 1px 2px rgba(17, 19, 21, 0.03), 0 3px 10px rgba(17, 19, 21, 0.025);
-  --shadow-card-hover: 0 6px 18px -4px rgba(17, 19, 21, 0.07);
-  --shadow-popover: 0 10px 25px -5px rgba(17, 19, 21, 0.08), 0 8px 10px -6px rgba(17, 19, 21, 0.04);
+  --shadow-paper: 0 1px 2px rgba(16, 22, 21, 0.04);
+  --shadow-card: 0 1px 2px rgba(16, 22, 21, 0.03), 0 4px 12px rgba(16, 22, 21, 0.025);
+  --shadow-card-hover: 0 6px 18px -4px rgba(16, 22, 21, 0.075);
+  --shadow-popover: 0 12px 28px -5px rgba(16, 22, 21, 0.10), 0 8px 10px -6px rgba(16, 22, 21, 0.04);
 
-  /* Layout & Radii */
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
   --radius-pill: 9999px;
 
-  /* Focus & Grid Lines */
   --brand-focus-ring: rgba(15, 118, 110, 0.25);
-  --calendar-grid-line: #EFEFEF;
-  --break-stripe: rgba(17, 19, 21, 0.04);
+  --calendar-grid-line: rgba(15, 23, 22, 0.06);
+  --break-stripe: rgba(15, 23, 22, 0.04);
 
-  /* Logo Monogram */
   --logo-bg: #0F766E;
   --logo-ink: #FFFFFF;
+
+  /* Architectural Campus Canvas — Morning Skylight + Drafting Grid */
+  --canvas-glow:
+    radial-gradient(ellipse 80% 48% at 78% -6%, rgba(13, 148, 136, 0.22) 0%, transparent 68%),
+    radial-gradient(ellipse 65% 42% at 12% 4%, rgba(56, 189, 248, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 38% at 88% 96%, rgba(15, 118, 110, 0.11) 0%, transparent 68%);
+  --canvas-dot: rgba(15, 118, 110, 0.26);
+  --canvas-line: rgba(15, 118, 110, 0.055);
 }
 
-.dark {
-  /* Surface Palette (Deep Slate-Obsidian) */
-  --surface-page: #0D0F10;             /* Deep calm obsidian canvas */
-  --surface-ground: #121517;           /* Recessed workspace */
-  --surface-card: #15181A;             /* Crisp elevated card */
-  --surface-elevated: #1D2124;         /* Micro-containers, subtle wells */
-  --surface-muted: #262B2F;            /* Track lines, secondary fills */
-  --surface-border: #24282B;           /* Hairline border */
-  --surface-border-subtle: #1C2023;    /* Soft internal dividers */
+[data-theme="campus"] {
+  /* Campus — Sunlit Courtyard Ivory & Warm Terracotta */
+  --surface-page: #FAF6F0;
+  --surface-ground: #F1E9DD;
+  --surface-card: #FFFDF9;
+  --surface-card-alpha: rgba(255, 253, 249, 0.86);
+  --surface-elevated: #F5EEE4;
+  --surface-muted: #E9DFD1;
+  --surface-border: rgba(54, 35, 20, 0.095);
+  --surface-border-subtle: rgba(54, 35, 20, 0.052);
 
-  /* Ink Typography Palette (Restful contrast) */
-  --ink-primary: #ECEEEB;              /* Soft bone-white ink */
-  --ink-secondary: #A5AEB5;            /* Readable secondary */
-  --ink-muted: #8B949E;                /* Metadata & building labels */
-  --ink-faint: #57606A;                /* Subtle ruler numbers */
+  --ink-primary: #1F1812;
+  --ink-secondary: #4D3E32;
+  --ink-muted: #7C6A5B;
+  --ink-faint: #AA998A;
 
-  /* Brand & Signature Academic Pine / Teal Accent */
-  --brand-primary: #ECEEEB;
+  --brand-primary: #1F1812;
+  --brand-primary-hover: #352920;
+  --brand-surface: #F5EEE4;
+  --brand-border: #DCCEBD;
+  --brand-accent: #C2410C;
+  --brand-accent-hover: #9A3412;
+  --brand-accent-surface: #FFF7ED;
+  --brand-accent-border: #FDBA74;
+
+  --accent-primary: #C2410C;
+  --accent-surface: rgba(194, 65, 12, 0.095);
+  --accent-border: rgba(194, 65, 12, 0.24);
+  --accent-text: #B43A0A;
+
+  --brand-focus-ring: rgba(194, 65, 12, 0.25);
+  --calendar-grid-line: rgba(54, 35, 20, 0.065);
+  --break-stripe: rgba(54, 35, 20, 0.04);
+
+  --logo-bg: #C2410C;
+  --logo-ink: #FFFDF9;
+
+  --canvas-glow:
+    radial-gradient(ellipse 82% 48% at 20% -8%, rgba(245, 158, 11, 0.26) 0%, transparent 68%),
+    radial-gradient(ellipse 66% 42% at 88% 8%, rgba(234, 88, 12, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 58% 38% at 15% 95%, rgba(217, 119, 6, 0.12) 0%, transparent 68%);
+  --canvas-dot: rgba(180, 83, 9, 0.24);
+  --canvas-line: rgba(180, 83, 9, 0.055);
+}
+
+.dark,
+[data-theme="midnight"] {
+  /* Midnight — Nocturnal Horizon Slate & Electric Pine */
+  --surface-page: #0B1014;
+  --surface-ground: #0F161C;
+  --surface-card: #121A20;
+  --surface-card-alpha: rgba(18, 26, 32, 0.78);
+  --surface-elevated: #19242C;
+  --surface-muted: #23313B;
+  --surface-border: rgba(216, 236, 240, 0.09);
+  --surface-border-subtle: rgba(216, 236, 240, 0.05);
+
+  --ink-primary: #EAF1F4;
+  --ink-secondary: #A6B8C2;
+  --ink-muted: #7F94A0;
+  --ink-faint: #50636E;
+
+  --brand-primary: #EAF1F4;
   --brand-primary-hover: #FFFFFF;
-  --brand-surface: rgba(255, 255, 255, 0.06);
-  --brand-border: rgba(255, 255, 255, 0.14);
-  --brand-accent: #2DD4BF;             /* Teal 400 */
+  --brand-surface: rgba(234, 241, 244, 0.06);
+  --brand-border: rgba(234, 241, 244, 0.14);
+  --brand-accent: #2DD4BF;
   --brand-accent-hover: #5EEAD4;
   --brand-accent-surface: rgba(45, 212, 191, 0.12);
   --brand-accent-border: rgba(45, 212, 191, 0.26);
 
-  --accent-primary: #14B8A6;           /* Active ribbon bar & Today marker */
+  --accent-primary: #14B8A6;
   --accent-surface: rgba(45, 212, 191, 0.12);
-  --accent-border: rgba(45, 212, 191, 0.24);
-  --accent-text: #5EEAD4;              /* Crisp teal text */
+  --accent-border: rgba(45, 212, 191, 0.26);
+  --accent-text: #5EEAD4;
 
-  /* Functional Semantic Status Signaling */
-  --status-live: #34D399;              /* Emerald 400 */
-  --status-live-surface: rgba(16, 185, 129, 0.12);
+  --status-live: #34D399;
+  --status-live-surface: rgba(16, 185, 129, 0.13);
   --status-live-border: rgba(52, 211, 153, 0.28);
 
-  --status-retake: #FBBF24;            /* Amber 400 */
+  --status-retake: #FBBF24;
   --status-retake-surface: rgba(245, 158, 11, 0.12);
   --status-retake-border: rgba(251, 191, 36, 0.26);
 
-  --status-conflict: #F87171;          /* Red 400 */
+  --status-conflict: #F87171;
   --status-conflict-surface: rgba(239, 68, 68, 0.10);
   --status-conflict-border: rgba(248, 113, 113, 0.28);
 
@@ -126,22 +173,72 @@
   --status-custom-border: rgba(251, 191, 36, 0.26);
 
   --status-success: #34D399;
-  --status-success-surface: rgba(16, 185, 129, 0.12);
+  --status-success-surface: rgba(16, 185, 129, 0.13);
   --status-success-border: rgba(52, 211, 153, 0.28);
 
-  /* Elevation Shadows */
-  --shadow-paper: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.22);
-  --shadow-card-hover: 0 8px 20px -4px rgba(0, 0, 0, 0.42);
-  --shadow-popover: 0 12px 28px -6px rgba(0, 0, 0, 0.52), 0 8px 12px -6px rgba(0, 0, 0, 0.35);
+  --shadow-paper: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 6px 18px rgba(0, 0, 0, 0.24);
+  --shadow-card-hover: 0 10px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-popover: 0 14px 32px -6px rgba(0, 0, 0, 0.56), 0 8px 14px -6px rgba(0, 0, 0, 0.38);
 
   --brand-focus-ring: rgba(45, 212, 191, 0.28);
-  --calendar-grid-line: #1E2226;
+  --calendar-grid-line: rgba(216, 236, 240, 0.06);
   --break-stripe: rgba(255, 255, 255, 0.035);
 
-  /* Logo Monogram */
   --logo-bg: #0F766E;
   --logo-ink: #FFFFFF;
+
+  --canvas-glow:
+    radial-gradient(ellipse 78% 46% at 50% -10%, rgba(20, 184, 166, 0.30) 0%, transparent 68%),
+    radial-gradient(ellipse 56% 42% at 92% 16%, rgba(56, 189, 248, 0.16) 0%, transparent 64%),
+    radial-gradient(ellipse 52% 40% at 8% 92%, rgba(15, 118, 110, 0.18) 0%, transparent 68%);
+  --canvas-dot: rgba(148, 214, 218, 0.26);
+  --canvas-line: rgba(148, 214, 218, 0.05);
+}
+
+[data-theme="library"] {
+  /* Library — Late-Night Velvet Indigo & Study Lamp Halo */
+  --surface-page: #0E0D16;
+  --surface-ground: #131220;
+  --surface-card: #161524;
+  --surface-card-alpha: rgba(22, 21, 36, 0.78);
+  --surface-elevated: #1E1D30;
+  --surface-muted: #292740;
+  --surface-border: rgba(224, 226, 255, 0.095);
+  --surface-border-subtle: rgba(224, 226, 255, 0.052);
+
+  --ink-primary: #EEEDF8;
+  --ink-secondary: #B4B2CE;
+  --ink-muted: #8B89A8;
+  --ink-faint: #5C5A78;
+
+  --brand-primary: #EEEDF8;
+  --brand-primary-hover: #FFFFFF;
+  --brand-surface: rgba(238, 237, 248, 0.06);
+  --brand-border: rgba(238, 237, 248, 0.14);
+  --brand-accent: #818CF8;
+  --brand-accent-hover: #A5B4FC;
+  --brand-accent-surface: rgba(129, 140, 248, 0.14);
+  --brand-accent-border: rgba(129, 140, 248, 0.30);
+
+  --accent-primary: #818CF8;
+  --accent-surface: rgba(129, 140, 248, 0.14);
+  --accent-border: rgba(129, 140, 248, 0.30);
+  --accent-text: #A5B4FC;
+
+  --brand-focus-ring: rgba(129, 140, 248, 0.30);
+  --calendar-grid-line: rgba(224, 226, 255, 0.06);
+  --break-stripe: rgba(255, 255, 255, 0.035);
+
+  --logo-bg: #4F46E5;
+  --logo-ink: #FFFFFF;
+
+  --canvas-glow:
+    radial-gradient(ellipse 78% 48% at 50% -10%, rgba(129, 140, 248, 0.32) 0%, transparent 68%),
+    radial-gradient(ellipse 54% 40% at 10% 24%, rgba(192, 132, 252, 0.18) 0%, transparent 64%),
+    radial-gradient(ellipse 50% 38% at 90% 90%, rgba(99, 102, 241, 0.18) 0%, transparent 68%);
+  --canvas-dot: rgba(165, 180, 252, 0.26);
+  --canvas-line: rgba(165, 180, 252, 0.055);
 }
 
 @theme inline {
@@ -241,40 +338,57 @@ html.theme-transitioning *::after {
   transition-delay: 0s !important;
 }
 
-/* Ambient Lighting Mesh Canvas behind body - Monochrome Neutral */
-.ambient-glow {
+/* RoutineKit Architectural Campus Canvas — Living Horizon Light + Drafting Dot Matrix */
+.campus-canvas {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(ellipse 60% 35% at 50% -8%, rgba(15, 23, 42, 0.03), transparent 75%),
-    radial-gradient(ellipse 45% 28% at 90% 102%, rgba(15, 23, 42, 0.015), transparent 70%);
+  pointer-events: none;
+  background-color: var(--surface-page);
+  overflow: hidden;
+  transition: background-color 0.25s ease;
 }
 
-.dark .ambient-glow {
-  background:
-    radial-gradient(ellipse 65% 40% at 50% -10%, rgba(255, 255, 255, 0.02), transparent 80%),
-    radial-gradient(ellipse 40% 25% at 92% 100%, rgba(255, 255, 255, 0.01), transparent 70%);
+.campus-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--canvas-glow);
+  transition: opacity 0.3s ease;
 }
 
-/* Paper micro-texture overlay */
-.paper-texture {
-  display: none;
+.campus-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, var(--canvas-dot) 1.15px, transparent 1.15px),
+    linear-gradient(to right, var(--canvas-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--canvas-line) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 78% at 50% 28%, #000 0%, rgba(0, 0, 0, 0.65) 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 78% at 50% 28%, #000 0%, rgba(0, 0, 0, 0.65) 58%, transparent 100%);
+  transition: opacity 0.25s ease;
 }
 
-/* Academic Card Ticket Styling */
+[data-canvas="plain"] .campus-canvas::after {
+  opacity: 0;
+}
+
+/* Academic Card Ticket Styling — translucent frosted-paper over campus canvas */
 .ticket-card {
-  background-color: var(--surface-card);
+  background-color: var(--surface-card-alpha, var(--surface-card));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--surface-border);
   box-shadow: var(--shadow-card);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.dark .ticket-card {
+[data-canvas="plain"] .ticket-card {
   background-color: var(--surface-card);
-  border: 1px solid var(--surface-border);
-  box-shadow: var(--shadow-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .ticket-card:hover {
@@ -360,10 +474,18 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 html {
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
 }
 
 body {
   overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+/* Native-style soft right-edge fade for horizontally scrollable pill strips */
+.scroll-fade-right {
+  -webkit-mask-image: linear-gradient(to right, black 0%, black calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to right, black 0%, black calc(100% - 20px), transparent 100%);
 }
 
 /* Momentum scrolling for touch overflow containers */
@@ -407,7 +529,7 @@ button, [role="button"], a, input, select, textarea {
     background: #ffffff !important;
     color: #000000 !important;
   }
-  .no-print, .ambient-glow, .paper-texture {
+  .no-print, .campus-canvas {
     display: none !important;
   }
 }

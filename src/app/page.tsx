@@ -10,6 +10,7 @@ import {
 } from "@/types/routine";
 import { fetchPublishedRoutine, fetchRoutineStatus, getCachedRoutine } from "@/lib/routine/loader";
 import { getDepartmentMeta, normalizeDepartmentCode } from "@/lib/routine/departments";
+import { diffPersonalSchedules } from "@/lib/routine/diff";
 import {
   derivePersonalSchedule,
   checkRoutineVersionDrift,
@@ -32,6 +33,7 @@ const ShareModal = dynamic(() => import("@/components/share/ShareModal"), { ssr:
 
 export default function Home() {
   const [routine, setRoutine] = useState<PublishedRoutine | null>(null);
+  const [previousRoutine, setPreviousRoutine] = useState<PublishedRoutine | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -93,6 +95,9 @@ export default function Home() {
         }
         const routineData = await fetchPublishedRoutine(targetDept);
         if (!isMounted) return;
+        if (cachedRoutine && cachedRoutine.routine_version !== routineData.routine_version) {
+          setPreviousRoutine(cachedRoutine);
+        }
         setRoutine(routineData);
 
         const currentSaved = loadSavedSetup();
@@ -175,6 +180,7 @@ export default function Home() {
         if (routine && routine.routine_version !== status.current_version) {
           const updatedRoutine = await fetchPublishedRoutine(activeDept);
           if (!isCancelled) {
+            setPreviousRoutine(routine);
             setRoutine(updatedRoutine);
           }
         }
@@ -292,6 +298,12 @@ export default function Home() {
     }
     return checkRoutineVersionDrift(activeSetup, routine);
   }, [routine, activeSetup]);
+
+  const scheduleDiff = useMemo(() => {
+    if (!previousRoutine || !routine || !versionDrift.hasDrift) return [];
+    const prevDerived = derivePersonalSchedule(previousRoutine, activeSetup);
+    return diffPersonalSchedules(prevDerived.items, derivedSchedule.items).changes;
+  }, [previousRoutine, routine, versionDrift.hasDrift, activeSetup, derivedSchedule.items]);
 
   const handleSaveSetup = (newSetup: StudentSetup) => {
     const prevDept = normalizeDepartmentCode(setup.department);
@@ -546,6 +558,7 @@ export default function Home() {
               newVersion={versionDrift.newVersion}
               hasCustomizations={versionDrift.hasCustomizations}
               customCourseCount={versionDrift.customCourseCount}
+              changes={scheduleDiff}
               onAcknowledge={handleAcknowledgeVersion}
               onResetCustomizations={handleResetCustomizationsAndAcknowledge}
             />

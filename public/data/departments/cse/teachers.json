@@ -1,0 +1,749 @@
+{
+  "schema_version": "1.0",
+  "department": "CSE",
+  "department_name": "Computer Science & Engineering",
+  "updated_at": "2026-12-28T13:26:54.921951+00:00",
+  "total_routine_initials": 209,
+  "matched_profiles": 82,
+  "teachers": {
+    "AAA": {
+      "initials": "AAA",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Abdullah Al-Amin",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/c379393ab0f43cd1f36b9ce3d9e5ee0f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/alamincse.html",
+      "email": "alamin.cse@diu.edu.bd"
+    },
+    "AAK": {
+      "initials": "AAK",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Aliza Ahmed Khan",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5f137a9c9263ddece3de5c20517d4cba.gif",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/aliza.html",
+      "email": "aliza.cse@diu.edu.bd"
+    },
+    "AAR": {
+      "initials": "AAR",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Abdullah Ar Rafi",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/7570747cac5251356c520039352cee66.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/raficse.html",
+      "email": "abdullaharrafi.cse@diu.edu.bd"
+    },
+    "AEE": {
+      "initials": "AEE",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md Ashik-E-Elahe",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/fb20ce2dc9712cc6641dea7bca26a8bb.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/ashikcse.html",
+      "email": "ashikelahe.cse@diu.edu.bd"
+    },
+    "AGT": {
+      "initials": "AGT",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Arpita Ghose Tusi",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/cfd4ba001998c5cc11cff487c6f74d54.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/arpitacse.html",
+      "email": "arpitaghose.cse@diu.edu.bd"
+    },
+    "AHN": {
+      "initials": "AHN",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Aynul Hasan Nahid",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/529dcdad5ca7fc7e987cad6b81b3ae39.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/aynul.html",
+      "email": "aynul.cse@diu.edu.bd"
+    },
+    "AKC": {
+      "initials": "AKC",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Anuz Kumar Chakrabarty",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/117914effadacaed3eb0896a6bee7dbd.JPG",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/anuz.html",
+      "email": "anuz@daffodilvarsity.edu.bd"
+    },
+    "AKM": {
+      "initials": "AKM",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Anup Kumar Modak",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f360cb1b716703f50f334fab13d3e7fa.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/anupcse.html",
+      "email": "anupkumar.cse@diu.edu.bd"
+    },
+    "AST": {
+      "initials": "AST",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Atia Sanjida Talukder",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/2a26c8979b0a18740b4218c7a01f0423.gif",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/atia.html",
+      "email": "atiasanjida.ged@diu.edu.bd"
+    },
+    "BCD": {
+      "initials": "BCD",
+      "department": "Computer Science & Engineering",
+      "name": "Prof. Dr. Bimal Chandra Das",
+      "designation": "Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f507a54dd5ad461bc08a181335de0d51.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/bimal.html",
+      "email": "bcdas@daffodilvarsity.edu.bd"
+    },
+    "DMR": {
+      "initials": "DMR",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Dewan Mamun Raza",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/de50d3eb85fc1d956a3243a6fa59b94d.png",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/raza.html",
+      "email": "dewan.cse@diu.edu.bd"
+    },
+    "DRAR": {
+      "initials": "DRAR",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Deawan Rakin Ahamed Remal",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/6f356810cc52830f231770e6ae70a606.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/rakin.html",
+      "email": "remal.cse@diu.edu.bd"
+    },
+    "EHL": {
+      "initials": "EHL",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Emad Hossain Likhon",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0b7d9f7480bb936ce41892174ddc4c6f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/emad.html",
+      "email": "likhon.cse@diu.edu.bd"
+    },
+    "FAF": {
+      "initials": "FAF",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Ferdouse Ahmed Foysal",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/d178ff3691787e640774ea2a7eb02c3e.png",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/foysalcse.html",
+      "email": "ferdouse.cse@diu.edu.bd"
+    },
+    "FH": {
+      "initials": "FH",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Fahmida Hossain",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0a39a1058be45afbe5227c6b00941fc6.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/fahmidacse.html",
+      "email": "fahmidahossain.cse@diu.edu.bd"
+    },
+    "FNN": {
+      "initials": "FNN",
+      "department": "Computer Science & Engineering",
+      "name": "Dr. Fernaz Narin Nur",
+      "designation": "Associate Dean & Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/411e845a800103976927cd00e182f722.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/fernaz.html",
+      "email": "fernaz.cse@diu.edu.bd"
+    },
+    "GR": {
+      "initials": "GR",
+      "department": "Computer Science & Engineering",
+      "name": "Engr. Golam Rabbany",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/df6ec355b5a54e2c80a09144dfcf63e9.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/rabbany.html",
+      "email": "rabbany.cse@diu.edu.bd"
+    },
+    "HH": {
+      "initials": "HH",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Most. Hasna Hena",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/9dcb2e1d6d25001ea9adc7b02d8190cc.JPG",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/hena.html",
+      "email": "hena.cse@diu.edu.bd"
+    },
+    "HHP": {
+      "initials": "HHP",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md Hefzul Hossain Papon",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/2dca31a58aa9bf4db4dbd43ac036aac9.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/papon.html",
+      "email": "mdhefzulhossainpapon.cse@diu.edu.bd"
+    },
+    "IK": {
+      "initials": "IK",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Imtiaz Karim",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/976d2495dfefd07d928350a4a5d9db48.png",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/imtiaz_cse.html",
+      "email": "imtiazkarim.cse@diu.edu.bd"
+    },
+    "IST": {
+      "initials": "IST",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Indrani Sen Toma",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/76a788d8dcb6845718d00760fd7aab23.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/toma-cse.html",
+      "email": "toma.cse@diu.edu.bd"
+    },
+    "JHJ": {
+      "initials": "JHJ",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Jamilul Huq Jami",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/4003252325c5ee4b2c26d73217085025.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/jami.html",
+      "email": "jamilulhuqjami.cse@diu.edu.bd"
+    },
+    "KNA": {
+      "initials": "KNA",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Khandoker Nosiba Arifin",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/2b3f66312607907d61a9d15ba6decedc.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/arifin.html",
+      "email": "nosibaarifin.cse@diu.edu.bd"
+    },
+    "LR": {
+      "initials": "LR",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Lamia Rukhsara",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/39a2b967c50224b9d0fe0b2fbfb5d4d4.png",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/lamia_cse.html",
+      "email": "lamia.cse@diu.edu.bd"
+    },
+    "MAIT": {
+      "initials": "MAIT",
+      "department": "Computer Science & Engineering",
+      "name": "Md. Ashraful Islam Talukder",
+      "designation": "Lecturer",
+      "email": "ashrafulislam.cse@diu.edu.bd",
+      "officeRoom": "KT-505",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/fb308c1c52084416dd8d2fb02e47dc1f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/ashrafulcse.html"
+    },
+    "MAR": {
+      "initials": "MAR",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Muhammad Abu Rayan",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/12bd019f694d51d3cc10bf1f7aad4697.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/aburayan.html",
+      "email": "muhammadaburayan.cse@diu.edu.bd"
+    },
+    "MAS": {
+      "initials": "MAS",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Mahabul Alom Santo",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/3590b1ece0651c0ef2e85fba12ecc2d2.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/mahabul.html",
+      "email": "santo.cse@diu.edu.bd"
+    },
+    "MB": {
+      "initials": "MB",
+      "department": "Computer Science & Engineering",
+      "name": "Md Masum Billah",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/cce675fe8629f863f9640fd28462480f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/masumbillahcse.html",
+      "email": "masumbillah.cse@diu.edu.bd"
+    },
+    "MDA": {
+      "initials": "MDA",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Monthasir Delwar Afnan",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ef84ca753bdc8179825548be8ad2c149.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/monthasir.html",
+      "email": "monthasirdelwarafnan.cse@diu.edu.bd"
+    },
+    "MHD": {
+      "initials": "MHD",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Hasanuzzaman Dipu",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/810eae29066f53bc3dc1ae86d73291cb.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/dipu.html",
+      "email": "dipu.cse@diu.edu.bd"
+    },
+    "MHI": {
+      "initials": "MHI",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Muha. Humayet Islam",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0402b5cdcc56f903537b9c9cac0ccf38.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/humayet.html",
+      "email": "humayet.cse@diu.edu.bd"
+    },
+    "MHK": {
+      "initials": "MHK",
+      "department": "Computer Science & Engineering",
+      "name": "Engr. Mosharraf Hossain Khan",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/a0145506e895fc80c951bdae27d73884.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/mosharraf.html",
+      "email": "mosharraf.cse@diu.edu.bd"
+    },
+    "MHR": {
+      "initials": "MHR",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Mohammad Habibur Rahaman",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/34f8964371fd8df58d40a5fc4b37f075.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/habibur.html",
+      "email": "habib.cse@daffodilvarsity.edu.bd"
+    },
+    "MIH": {
+      "initials": "MIH",
+      "department": "Computer Science & Engineering",
+      "name": "Md. Imtiaj Hossain",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ffd4098f675a8fc8813c9b6741c82801.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/imtiaj.html",
+      "email": "imtiajhossain.cse@diu.edu.bd"
+    },
+    "MIN": {
+      "initials": "MIN",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Mahimul Islam Nadim",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/b7a24b770c604980fb7e9deb294ed4ce.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/mahimul.html",
+      "email": "nadim.cse@diu.edu.bd"
+    },
+    "MIZ": {
+      "initials": "MIZ",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Mezbaul Islam Zion",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/952f39a0a24e218c14de522935469129.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/zion.html",
+      "email": "zion.cse@diu.edu.bd"
+    },
+    "MJZ": {
+      "initials": "MJZ",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Jakaria Zobair",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/2b83a30b5163216e9a4ff3dc14168824.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/jakaria.html",
+      "email": "zobair.cse@diu.edu.bd"
+    },
+    "MKH": {
+      "initials": "MKH",
+      "department": "Computer Science & Engineering",
+      "name": "Dr. Md. Kamrul Hossain",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/4b71e94163ac1dfcaaef606265f9c83e.JPG",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/kamrul.html",
+      "email": "kamrul.ged@diu.edu.bd"
+    },
+    "MLR": {
+      "initials": "MLR",
+      "department": "Computer Science & Engineering",
+      "name": "Professor Dr. M. Lutfar Rahman",
+      "designation": "Emeritus Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/c32369b28a3215da5cee4385194ef46e.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/drmlutfar.html",
+      "email": "lrahman@daffodilvarsity.edu.bd"
+    },
+    "MM": {
+      "initials": "MM",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Mohiuddin Muhi",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/4f7483a101b182ef2055b4f6f0c00852.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/mohiuddincse.html",
+      "email": "mohiuddinmuhi.cse@diu.edu.bd"
+    },
+    "MNB": {
+      "initials": "MNB",
+      "department": "Computer Science & Engineering",
+      "name": "Dr. Mohammad Nuruzzaman Bhuiyan",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/28adb5f63c7186f98f4ee42b2debd62e.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/nuruzzaman.html",
+      "email": "nuruzzaman.cse@diu.edu.bd"
+    },
+    "MRH": {
+      "initials": "MRH",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Reduanul Haque",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f4b5898e0bb6f1b7c25b69d214a075bb.JPG",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/reduanul.html",
+      "email": "reduan.cse@diu.edu.bd"
+    },
+    "MRI": {
+      "initials": "MRI",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Rasedul Islam",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/397fb94f40b3ab858f81fd962279fb9a.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/rasedulcse.html",
+      "email": "rasedul.cse@diu.edu.bd"
+    },
+    "MRM": {
+      "initials": "MRM",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md Mehefujur Rahman Mubin",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/773d5a9b29827d85ce7bc06372dfd710.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/mehefujur.html",
+      "email": "rahman.cse@diu.edu.bd"
+    },
+    "MRR": {
+      "initials": "MRR",
+      "department": "Computer Science & Engineering",
+      "name": "Dr. Masud Rana Rashel",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/d38a977c284c188b0cbd56f7981cf04c.gif",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/drmasud.html",
+      "email": "rana.cse@diu.edu.bd"
+    },
+    "MSJ": {
+      "initials": "MSJ",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Shah Jalal",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ec56fba075f556746680650b0124c0a5.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/shahjalalcse.html",
+      "email": "shahjalal.cse@diu.edu.bd"
+    },
+    "MSK": {
+      "initials": "MSK",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Mohammed Sami Khan",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5f63d26c22ec1d9b43e5a139e0bc7030.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/samikhan.html",
+      "email": "mohammedsamikhan.cse@diu.edu.bd"
+    },
+    "MSS": {
+      "initials": "MSS",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Shahriar Shakil",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0595dca58b6be3dffe07fb2fa447220d.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/shakilcse.html",
+      "email": "shakil.cse@diu.edu.bd"
+    },
+    "MSU": {
+      "initials": "MSU",
+      "department": "Computer Science & Engineering",
+      "name": "Md. Shihab Uddin",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ecf4ece483dc411943f81c671c1813bd.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/shihab-cse.html",
+      "email": "shihab.cse@diu.edu.bd"
+    },
+    "MUH": {
+      "initials": "MUH",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md Umaid Hasan",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/634c8a866bb91a089ddd668749e6eca4.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/umaid.html",
+      "email": "umaid.cse@diu.edu.bd"
+    },
+    "MUM": {
+      "initials": "MUM",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Mayen Uddin Mojumdar",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f341a723c282b51b65a3b738f95cc545.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/mayen.html",
+      "email": "mayen.cse@diu.edu.bd"
+    },
+    "MZI": {
+      "initials": "MZI",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Zabirul Islam",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/13aab484c1c088b40827e95b1af0ea1d.png",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/zabirul.html",
+      "email": "zabirul.cse@diu.edu.bd"
+    },
+    "NAB": {
+      "initials": "NAB",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Najeeb Ahmed Bhuiyan",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/25d49936c0c0ae92b7627de37917de55.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/najeeb.html",
+      "email": "najeeb.cse@diu.edu.bd"
+    },
+    "NAE": {
+      "initials": "NAE",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Nafiz Ahmed Emon",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/83827b73c3fcd72d557700bda78b4c76.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/nafizahmed.html",
+      "email": "nafiz.cse@diu.edu.bd"
+    },
+    "NJO": {
+      "initials": "NJO",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Nushrat Jahan Oyshi",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/53e6d1404419b75af3c43e0ef619fda0.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/nushrat.html",
+      "email": "oyshi.cse@diu.edu.bd"
+    },
+    "NNM": {
+      "initials": "NNM",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Nazmun Nessa Moon",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/8a0ecb2301d94830f09d8e900fbf1cba.JPG",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/nazmun-nessa-moon.html",
+      "email": "moon@daffodilvarsity.edu.bd"
+    },
+    "NSL": {
+      "initials": "NSL",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Nishat Sadaf Lira",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/68db7b45d326a9e31963b1e0f3d0d62d.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/liracse.html",
+      "email": "sadaflira.cse@diu.edu.bd"
+    },
+    "NTS": {
+      "initials": "NTS",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Nishat Tasnim Shishir",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/a0bcbe0ddc9c89295df1c1935c9605f0.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/shishir.html",
+      "email": "shishir.cse@diu.edu.bd"
+    },
+    "PB": {
+      "initials": "PB",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Pallabi Biswas",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/bf2b72bc1a6c48413d2f041802216608.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/pallabi.html",
+      "email": "pallabibiswas.cse@diu.edu.bd"
+    },
+    "PDS": {
+      "initials": "PDS",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Partha Dip Sarkar",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/6840c27316d7897dc043611fe153e5d4.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/partha.html",
+      "email": "dip.cse@diu.edu.bd"
+    },
+    "PPC": {
+      "initials": "PPC",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Pranto Protim Choudhury",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/78d2cd9ce84ec8e03a5f25458fb273fd.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/protim.html",
+      "email": "prantoprotimchoudhury.cse@diu.edu.bd"
+    },
+    "SAL": {
+      "initials": "SAL",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Subarna Akter Liza",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f2539bdff2327ddc003ac56fb0dee651.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/subarna.html",
+      "email": "subarna.cse@diu.edu.bd"
+    },
+    "SAR": {
+      "initials": "SAR",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Syed Ashiqur Rahman",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/33f13b482a3555778b3dc5fcd8f7a2e3.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/ashiq.html",
+      "email": "ashiq797@daffodilvarsity.edu.bd"
+    },
+    "SEA": {
+      "initials": "SEA",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Syed Eftasum Alam",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/64569c97a8902d4e8d58178bdfb54b58.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/eftasum.html",
+      "email": "syedeftasumalam.cse@diu.edu.bd"
+    },
+    "SMA": {
+      "initials": "SMA",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Sadaf M. Anis",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/30308dd494a479ab61ca33ce2cdd650f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/sadaf.html",
+      "email": "sadaf.cse@diu.edu.bd"
+    },
+    "SMAH": {
+      "initials": "SMAH",
+      "department": "Computer Science & Engineering",
+      "name": "Dr. S. M. Aminul Haque",
+      "designation": "Professor & Associate Head",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/c05d1e45e5b13dfda27f31641ead6085.JPG",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/aminul.html",
+      "email": "aheadcse2@daffodilvarsity.edu.bd"
+    },
+    "SMC": {
+      "initials": "SMC",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Sakib Mahmood Chowdhury",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/57538e61d325456cba48f5075e8f7353.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/sakibmahmood.html",
+      "email": "sakib.cse@diu.edu.bd"
+    },
+    "SMH": {
+      "initials": "SMH",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Sarwar Morshedul Haque",
+      "designation": "Senior Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/a41f21809c0a5ae5abd22a0516af4de6.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/msarwar.html",
+      "email": "smhaque@daffodilvarsity.edu.bd"
+    },
+    "SMTS": {
+      "initials": "SMTS",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Shah Md Tanvir Siddiquee",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/14c9062e08a27acb964ad93e29dab4f5.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/shah-md-tanvir.html",
+      "email": "tanvir.cse@diu.edu.bd"
+    },
+    "SN": {
+      "initials": "SN",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Samia Nawshin",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f5041459f24ebc61fc395ec8800d88da.JPG",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/samia.html",
+      "email": "samia@daffodilvarsity.edu.bd"
+    },
+    "SP": {
+      "initials": "SP",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Sayeda Parvin",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ca8250b2231f2b257b2d68dd8e3d5808.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/sayeda.html",
+      "email": "sayeda.cse@diu.edu.bd"
+    },
+    "SR": {
+      "initials": "SR",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Shadman Rabby",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/356ba3ea52ebadd634be64e8c0e120c4.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/shadman.html",
+      "email": "shadmanrabby.cse@diu.edu.bd"
+    },
+    "SRS": {
+      "initials": "SRS",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Shanta Rani Saha",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/dae99f31835620040c509ba65afaf88d.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/shanta.html",
+      "email": "shantarani.cse@diu.edu.bd"
+    },
+    "SSK": {
+      "initials": "SSK",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Sakia Shabnam Kader",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5172219649e79161b032146a4ab7c4d3.JPG",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/shabnam.html",
+      "email": "ssk28.ged@daffodilvarsity.edu.bd"
+    },
+    "TAA": {
+      "initials": "TAA",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Tanjir Ahmed Anik",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/c9135ce6b1bde779cb5a16cb5c62959d.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/tanjir.html",
+      "email": "ahmed.cse@diu.edu.bd"
+    },
+    "TAB": {
+      "initials": "TAB",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Tasfia Anika Bushra",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/2f098ca8fa2bb31d82de38f8837ec700.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/anika.html",
+      "email": "anika.cse@diu.edu.bd"
+    },
+    "TAR": {
+      "initials": "TAR",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Tanzina Afroz Rimi",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e40e1b37a29384eb581f99ebf49dd3dd.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/rimi.html",
+      "email": "tanzinaafroz.cse@diu.edu.bd"
+    },
+    "TI": {
+      "initials": "TI",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Tanvirul islam",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/1abdf450f0b06cf853df6fb1803df633.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/tanvirulcse.html",
+      "email": "tanvirulislam.cse@diu.edu.bd"
+    },
+    "TIS": {
+      "initials": "TIS",
+      "department": "Computer Science & Engineering",
+      "name": "Mr. Md. Touhidul Islam Sovon",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/aa9c7bff954baac56464549286b34eeb.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/touhidul-cse.html",
+      "email": "sovon.cse@diu.edu.bd"
+    },
+    "UH": {
+      "initials": "UH",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Umme Habiba",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/3ae9c282e4581d6d4ce84d2984d53e1f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/ummehabiba.html",
+      "email": "habiba.cse@diu.edu.bd"
+    },
+    "YI": {
+      "initials": "YI",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Yamina Islam",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/98a871598e1f7b03103e19da676d5ca5.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/yamina.html",
+      "email": "yamina.cse@diu.edu.bd"
+    },
+    "ZMK": {
+      "initials": "ZMK",
+      "department": "Computer Science & Engineering",
+      "name": "Ms. Zannatul Mawa Koli",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/3825f8760b7db1a211963cac1b4ec881.png",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/cse/zannatul.html",
+      "email": "zannatulmawa.cse@diu.edu.bd"
+    }
+  }
+}

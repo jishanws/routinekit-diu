@@ -158,7 +158,7 @@ export function buildRoomDirectory(routine: PublishedRoutine): RoomInfo[] {
 
   for (const cls of routine.classes) {
     const room = (cls.room || "").trim();
-    if (!room || room.toUpperCase() === "TBA") continue;
+    if (!room || room.toUpperCase() === "TBA" || room.toUpperCase() === "ONLINE") continue;
     const list = map.get(room);
     if (list) {
       list.push(cls);

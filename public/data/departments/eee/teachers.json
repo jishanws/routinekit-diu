@@ -1,0 +1,412 @@
+{
+  "schema_version": "1.0",
+  "department": "EEE",
+  "department_name": "Electrical & Electronic Engineering",
+  "updated_at": "2026-12-28T13:25:24.279139+00:00",
+  "total_routine_initials": 50,
+  "matched_profiles": 50,
+  "teachers": {
+    "AAA": {
+      "initials": "AAA",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Anan Afsana Azad",
+      "email": "aanan.eee0252.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/fdfb0df6d99102a22213f6046b60295f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/ananeee.html"
+    },
+    "AB": {
+      "initials": "AB",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Anik Biswas",
+      "email": "anik.eee@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/2635ec05cc28181a6af25b56470e2179.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/anik-eee.html"
+    },
+    "AJA": {
+      "initials": "AJA",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Abdul Jabber Antor",
+      "email": "abdul.eee0280.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/226c723b01d472340e334066591df13e.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/jabber.html"
+    },
+    "AKB": {
+      "initials": "AKB",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Anjan Kumar Bagchi",
+      "email": "anjan.eee@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ced068fce838c12a6248ae1cf23734b1.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/anjaneee.html"
+    },
+    "AN": {
+      "initials": "AN",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Agnishwar Nath",
+      "email": "agnishwar.de@diu.edu.bd"
+    },
+    "AS": {
+      "initials": "AS",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Abhirup Sarker",
+      "email": "abhirup.rme@diu.edu.bd"
+    },
+    "AZ": {
+      "initials": "AZ",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Arif Zakaria",
+      "email": "arif.nirzon@gmail.com"
+    },
+    "BS": {
+      "initials": "BS",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Bijoy Sorker",
+      "email": "bijoy.eee0245.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/a5aeb7d6d7d03abb0934f0496c20da72.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/bijoyeee.html"
+    },
+    "DAM": {
+      "initials": "DAM",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Dr. Md. Alam Hossain Mondal",
+      "email": "dralam.eee@diu.edu.bd"
+    },
+    "DAS": {
+      "initials": "DAS",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Dara Abdus Satter",
+      "email": "abdussatter@daffodilvarsity.edu.bd",
+      "designation": "Associate Professor and Head",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f8ac903b52484a0cdde254d653915afb.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/abdus-satter.html"
+    },
+    "DRA": {
+      "initials": "DRA",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Dr. Md. Rezwanul Ahsan",
+      "email": "ahsan.eee@diu.edu.bd",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5baa70194b4626c91ee8586e84daeffd.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/rezwanul-ahsan.html"
+    },
+    "DTF": {
+      "initials": "DTF",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Dr. Tama Fouzder",
+      "email": "tamafouzder.eee@diu.edu.bd"
+    },
+    "FHT": {
+      "initials": "FHT",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Dr. Fahmida Hossain Tithi",
+      "email": "tithi@daffodilvarsity.edu.bd",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/22af31694703f6737f64cea29a3dcbdc.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/tithi.html"
+    },
+    "GJF": {
+      "initials": "GJF",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Gazi Jannatul Ferdous",
+      "email": "gazi.jannatul.ferdous.t@gmail.com"
+    },
+    "HH": {
+      "initials": "HH",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Helal Hossain",
+      "email": "helal.eee0035.c@diu.edu.bd"
+    },
+    "HRP": {
+      "initials": "HRP",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Hasibur Rahaman Peash",
+      "email": "hasiburrahamanpeash.eee@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/c28c1425b2dd34ba3bdf26617dcef2b3.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/peash.html"
+    },
+    "IJM": {
+      "initials": "IJM",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Isfat Jahan Maria",
+      "email": "maria.eee0025.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/359b9f16c18cb21d46045569adc1bbe8.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/maria-eee.html"
+    },
+    "JMT": {
+      "initials": "JMT",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Juhayer Mahtab Tasin",
+      "email": "tasin.eee0275.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/09fe4ba3d3205bebd569a01cdf8c8a1d.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/juhayer.html"
+    },
+    "KNA": {
+      "initials": "KNA",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Khondaker Nafis Ahmed",
+      "email": "nafis.eee0272.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e653aafcd0fb02d47971d032e7c99f77.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/nafisahmed.html"
+    },
+    "MAS": {
+      "initials": "MAS",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Azim Sikder",
+      "email": "azimsikder01757@gmail.com"
+    },
+    "MFI": {
+      "initials": "MFI",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Dr. Md. Fokhrul Islam",
+      "email": "fokhrul.eee0260.c@diu.edu.bd",
+      "designation": "Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e4a1836c5f08f1e49110e9865d5609fe.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/drfokhrul.html"
+    },
+    "MH": {
+      "initials": "MH",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Mehedi Hasan",
+      "email": "mehedi.eee0281.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/c512a353f751d24150a5d21f489d47ae.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/mehedi-eee.html"
+    },
+    "MMJ": {
+      "initials": "MMJ",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Mahadi Jaman",
+      "email": "mehedijaman29@gamil.com"
+    },
+    "MMR": {
+      "initials": "MMR",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Mahtabur Rahman",
+      "email": "mahtabur.eee0270.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/1fc1c993617544433eeb2f3e5c53f36f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/mahtabur.html"
+    },
+    "MNA": {
+      "initials": "MNA",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Musanna Afrin",
+      "email": "afrin.eee@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/eeec61c692e84952296543b07bc95ac6.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/musanna.html"
+    },
+    "MRA": {
+      "initials": "MRA",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Ramjan Ali",
+      "email": "ramjan.eee@diu.edu.bd"
+    },
+    "MRK": {
+      "initials": "MRK",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Dr. Mohammad Rezaul Karim",
+      "email": "karim.eee@diu.edu.bd",
+      "designation": "Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/46b89f41e477ba4f1c4d93e29baae021.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/rezauleee.html"
+    },
+    "MSA": {
+      "initials": "MSA",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Dr. M. Shamsul Alam",
+      "email": "eeesa@daffodilvarsity.edu.bd",
+      "designation": "Dean & Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/d312d9e2fff4ae4fbfefee1227b31288.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/msalam.html"
+    },
+    "MSH": {
+      "initials": "MSH",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Sanowar Hosen",
+      "email": "sanowar.eee@daffodilvarsity.edu.bd"
+    },
+    "MTC": {
+      "initials": "MTC",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Maliha Taslima Chowdhury",
+      "email": "maliha.rme@diu.edu.bd"
+    },
+    "MW": {
+      "initials": "MW",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Wahiduzzaman",
+      "email": "wahiduzzaman.eee@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e75efe6d7f8fde9ee73e3af4289a936e.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/wahiduzzaman.html"
+    },
+    "NH": {
+      "initials": "NH",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Nayeb Hasin",
+      "email": "nayeb.eee@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/6adb58f3ee58971d938e3f7ce2fe8720.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/nayeb-eee.html"
+    },
+    "NHA": {
+      "initials": "NHA",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Nazmul Huda Azad",
+      "email": "nazmul.eee@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/5bfd38020e277d3b3de9ca70a8f2db17.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/nazmuleee.html"
+    },
+    "NR": {
+      "initials": "NR",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Naimur Rahman",
+      "email": "naimur.eee@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/ca065de10fcf33fa7d640ae4a25449d5.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/naimur.html"
+    },
+    "RIR": {
+      "initials": "RIR",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Rakibul Islam Rakib",
+      "email": "rakib.eee0277.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/7552455eec12e62bfe09dd9e6c8e6f7f.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/rakib-eee.html"
+    },
+    "RS": {
+      "initials": "RS",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Rupak Sarker",
+      "email": "rupak.eee0278.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/15a7beae3e828aa5a9cc2cce46aa6955.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/rupak.html"
+    },
+    "SD": {
+      "initials": "SD",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Sutapa Debnath",
+      "email": "sutapa.eee@diu.edu.bd",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/0d666b7802638605eb2813611c18e8c6.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/sutapa.html"
+    },
+    "SDN": {
+      "initials": "SDN",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Sujoy Devnath",
+      "email": "sujoy.eee@diu.edu.bd",
+      "designation": "Lecturer (Senior Scale)",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f0586d9b05c9f0e141e0a82cc24c7d37.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/sujoyeee.html"
+    },
+    "SH": {
+      "initials": "SH",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Sagor Hazra",
+      "email": "sagorhazra.eee@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/cd151aa4cb8f17f408d73530c73719f5.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/sagor.html"
+    },
+    "SHA": {
+      "initials": "ShA",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Dr. Md. Shahin Azad",
+      "email": "azad.ns@daffodilvarsity.edu.bd",
+      "designation": "Assistant Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/e48f69c8fa63d4210caea201c98928e9.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/shahinazad.html"
+    },
+    "SHS": {
+      "initials": "SHS",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Sayeed Hossain Sayor",
+      "email": "sayor.eee@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/07739097ac50e4704e5990cae14e3f1e.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/sayeed-eee.html"
+    },
+    "SKS": {
+      "initials": "SKS",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Safia Khan Sara",
+      "email": "sara.eee0276.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/107738c2475575ad89d9a4ee82b7510a.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/safia.html"
+    },
+    "SMP": {
+      "initials": "SMP",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Sumaiya Parvin",
+      "email": "sumaya.eee@diu.edu.bd"
+    },
+    "SP": {
+      "initials": "SP",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Sudipto Pramanik",
+      "email": "sudipto.eee0247.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/39cb13345053c920490ba293b061037b.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/te/sudiptoeee.html"
+    },
+    "SR": {
+      "initials": "SR",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Sohel Rana",
+      "email": "sohel.eee@diu.edu.bd",
+      "designation": "Assistant Professor & Associate Head",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/f801f45dda44ccf503654eec45b71fc9.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/sohel_eee.html"
+    },
+    "SRA": {
+      "initials": "SRA",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Songita Rani Adhikary",
+      "email": "songita.eee0265.c@diu.edu.bd"
+    },
+    "SRC": {
+      "initials": "SRC",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Dr. Srimanti Roy Choudhury",
+      "email": "srimanti.eee@diu.edu.bd",
+      "designation": "Associate Professor",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/df3d43230d03249bc48be4f065f39750.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/srimanti.html"
+    },
+    "SS": {
+      "initials": "SS",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Sarna Sarker",
+      "email": "sarna.eee0266.c@diu.edu.bd",
+      "designation": "Lecturer",
+      "photoUrl": "https://faculty.daffodilvarsity.edu.bd/images/teacher/pic.jpg",
+      "profileUrl": "https://faculty.daffodilvarsity.edu.bd/profile/eee/sarna-c.html"
+    },
+    "THS": {
+      "initials": "THS",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Tasmia Hassan Saika",
+      "email": "tasmia.eee0282.c@diu.edu.bd"
+    },
+    "ZK": {
+      "initials": "ZK",
+      "department": "Electrical & Electronic Engineering",
+      "name": "Md. Zakaria Khan",
+      "email": "zakaria@daffodilvarsity.edu.bd"
+    }
+  }
+}

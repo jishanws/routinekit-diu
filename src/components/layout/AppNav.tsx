@@ -2,10 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
-import { CalendarIcon, DoorOpenIcon, RoutineKitMark } from "@/components/ui/Icons";
+import {
+  BookOpenIcon,
+  CalendarIcon,
+  DoorOpenIcon,
+  RoutineKitMark,
+  UserIcon,
+} from "@/components/ui/Icons";
 import { PublishedRoutine } from "@/types/routine";
 
-export type AppSectionId = "timetable" | "rooms";
+export type AppSectionId = "timetable" | "rooms" | "teachers" | "courses";
 
 export interface NavItem {
   id: AppSectionId;
@@ -29,6 +35,18 @@ export const APP_NAV_ITEMS: NavItem[] = [
     label: "Rooms",
     href: "/rooms",
     icon: DoorOpenIcon,
+  },
+  {
+    id: "teachers",
+    label: "Teachers",
+    href: "/teachers",
+    icon: UserIcon,
+  },
+  {
+    id: "courses",
+    label: "Courses",
+    href: "/courses",
+    icon: BookOpenIcon,
   },
 ];
 
@@ -129,10 +147,10 @@ export function MobileBottomNav({
   return (
     <nav
       aria-label="Primary navigation"
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--surface-border)] bg-[var(--surface-card)]/92 backdrop-blur-lg pb-safe transform-gpu"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[var(--surface-border)] bg-[var(--surface-card)]/86 backdrop-blur-xl pb-safe transform-gpu select-none"
     >
       <div
-        className="grid max-w-lg mx-auto h-[60px]"
+        className="grid max-w-lg mx-auto h-[56px]"
         style={{
           gridTemplateColumns: `repeat(${APP_NAV_ITEMS.length}, minmax(0, 1fr))`,
         }}
@@ -146,22 +164,22 @@ export function MobileBottomNav({
               key={item.id}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className="group flex flex-col items-center justify-center gap-1 transition-colors active:scale-95 outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-focus-ring)]"
+              className="group flex flex-col items-center justify-center gap-0.5 transition-transform active:scale-92 outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-focus-ring)]"
             >
               <span
-                className={`w-12 h-7 rounded-full flex items-center justify-center transition-colors ${
+                className={`w-11 h-6.5 rounded-full flex items-center justify-center transition-colors duration-150 ${
                   isActive
                     ? "bg-[var(--accent-surface)] text-[var(--accent-text)]"
                     : "text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)]"
                 }`}
               >
-                <Icon className="w-[18px] h-[18px] shrink-0" />
+                <Icon className="w-[17px] h-[17px] shrink-0" />
               </span>
               <span
-                className={`text-[10.5px] leading-none transition-colors ${
+                className={`text-[10px] leading-none transition-colors ${
                   isActive
-                    ? "text-[var(--ink-primary)] font-medium"
-                    : "text-[var(--ink-muted)] font-normal"
+                    ? "text-[var(--ink-primary)] font-semibold"
+                    : "text-[var(--ink-muted)] font-medium"
                 }`}
               >
                 {item.label}

@@ -25,6 +25,11 @@ from scraper.eee_parser import (
     parse_eee_course_cell,
     merge_consecutive_eee_slots,
 )
+from scraper.swe_parser import (
+    normalize_swe_room,
+    parse_swe_course_cell,
+    merge_consecutive_swe_slots,
+)
 
 
 class TestScraperParser(unittest.TestCase):
@@ -160,6 +165,27 @@ class TestScraperParser(unittest.TestCase):
         self.assertEqual(len(merged), 1)
         self.assertEqual(merged[0]["startTime"], "09:30")
         self.assertEqual(merged[0]["endTime"], "11:30")
+
+    def test_swe_parser_helpers_and_merging(self):
+        self.assertEqual(normalize_swe_room("611.0"), ("611", False))
+        self.assertEqual(normalize_swe_room("Annex - 409 (LAB)"), ("ANX-409", True))
+        self.assertEqual(normalize_swe_room("ONLINE"), ("Online", False))
+        self.assertEqual(
+            parse_swe_course_cell("SE441-40-E"),
+            {"courseCode": "SE 441", "batch": "40", "section": "E", "subsection": ""},
+        )
+        self.assertEqual(
+            parse_swe_course_cell("SE233-44-G2"),
+            {"courseCode": "SE 233", "batch": "44", "section": "G", "subsection": "G2"},
+        )
+        self.assertEqual(
+            parse_swe_course_cell("DS423-41-DSF"),
+            {"courseCode": "DS 423", "batch": "41", "section": "DSF", "subsection": ""},
+        )
+        self.assertEqual(
+            parse_swe_course_cell("SE221-UC-A"),
+            {"courseCode": "SE 221", "batch": "RE", "section": "UC_A", "subsection": ""},
+        )
 
 
 if __name__ == "__main__":

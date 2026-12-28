@@ -31,6 +31,11 @@ jobs:
         run: |
           python scraper/scraper.py --dept all
 
+      - name: Refresh official DIU faculty profiles
+        continue-on-error: true
+        run: |
+          python scraper/faculty_scraper.py --dept all
+
       - name: Commit and push changes if routine updated
         run: |
           git config user.name "github-actions[bot]"
