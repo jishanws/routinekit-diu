@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-28T13:44:42.355557+00:00",
+  "updated_at": "2026-12-29T00:19:45.806984+00:00",
   "departments": [
     {
       "id": "cse",
@@ -141,7 +141,7 @@
       "cohort_label": "Batch",
       "routine_url": "/data/departments/swe/routine-latest.json",
       "status_url": "/data/departments/swe/status.json",
-      "routine_version": "V5.1",
+      "routine_version": "V5",
       "total_classes": 1216,
       "academic_days": [
         "Saturday",

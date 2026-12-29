@@ -1,12 +1,12 @@
 {
   "department": "SWE",
-  "current_version": "V5.1",
+  "current_version": "V5",
   "semester_id": "2026-fall",
   "semester_label": "Fall 2026",
-  "source_date": "2026-12-28",
-  "last_successful_refresh": "2026-12-28T13:44:42.349935+00:00",
+  "source_date": "2026-12-29",
+  "last_successful_refresh": "2026-12-29T00:19:45.793500+00:00",
   "is_stale": false,
   "under_review": false,
   "total_classes": 1216,
-  "notes": "Successfully parsed and published from DIU SWE notice (V5.1)."
+  "notes": "Successfully parsed and published from DIU SWE notice (V5)."
 }
