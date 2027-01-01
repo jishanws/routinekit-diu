@@ -1,12 +1,38 @@
 {
   "name": "RoutineKit · DIU Timetable & Routine Planner",
   "short_name": "RoutineKit",
-  "description": "Fast academic timetable and routine manager for DIU CSE students",
+  "description": "Verified weekly class timetable, empty room finder, faculty directory, and course explorer for DIU CSE, EEE & SWE students",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0D0F10",
+  "background_color": "#0B1014",
   "theme_color": "#0F766E",
   "orientation": "portrait-primary",
+  "shortcuts": [
+    {
+      "name": "My Timetable",
+      "short_name": "Timetable",
+      "description": "View your weekly DIU class schedule",
+      "url": "/"
+    },
+    {
+      "name": "Empty Rooms",
+      "short_name": "Rooms",
+      "description": "Find currently free classrooms and labs",
+      "url": "/rooms"
+    },
+    {
+      "name": "Teachers",
+      "short_name": "Teachers",
+      "description": "Look up faculty profiles and live schedules",
+      "url": "/teachers"
+    },
+    {
+      "name": "Courses",
+      "short_name": "Courses",
+      "description": "Browse all offered courses and retake sections",
+      "url": "/courses"
+    }
+  ],
   "icons": [
     {
       "src": "/icon-192.png",

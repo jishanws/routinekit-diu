@@ -461,6 +461,7 @@ export default function Home() {
 
     return {
       baseLabel: base,
+      department: normalizeDepartmentCode(activeSetup.department),
       batch: activeSetup.batch && activeSetup.batch !== "none" ? activeSetup.batch : undefined,
       section: activeSetup.section && activeSetup.section !== "none" ? activeSetup.section : undefined,
       mode: activeSetup.mode,
@@ -532,7 +533,7 @@ export default function Home() {
         <div className="max-w-3xl mx-auto flex flex-col items-center justify-center py-24 text-center bg-[var(--surface-card)] rounded-2xl border border-[var(--surface-border)]">
           <div className="w-7 h-7 border-2 border-[var(--accent-primary)] border-t-transparent rounded-full animate-spin mb-3.5" />
           <h3 className="text-sm font-medium text-[var(--ink-primary)]">Loading timetable…</h3>
-          <p className="text-xs text-[var(--ink-muted)] mt-1">Fetching verified DIU CSE schedule</p>
+          <p className="text-xs text-[var(--ink-muted)] mt-1">Fetching verified DIU routine</p>
         </div>
       ) : error ? (
         <div className="max-w-3xl mx-auto p-8 bg-[var(--surface-card)] border border-[var(--status-conflict-border)] rounded-2xl text-center">

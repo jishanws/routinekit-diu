@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { DayOfWeek } from "@/types/routine";
 import { TeacherClassSession, TeacherRecord } from "@/lib/routine/teachers";
 import { formatTimeSlot12, timeToMinutes } from "@/lib/routine/calendarLayout";
@@ -228,7 +229,7 @@ export default function TeacherProfileSheet({
                         </div>
                       )}
 
-                      <TeacherSessionRow session={session} />
+                      <TeacherSessionRow session={session} onNavigate={onClose} />
                     </React.Fragment>
                   );
                 })}
@@ -248,7 +249,13 @@ export default function TeacherProfileSheet({
   );
 }
 
-function TeacherSessionRow({ session }: { session: TeacherClassSession }) {
+function TeacherSessionRow({
+  session,
+  onNavigate,
+}: {
+  session: TeacherClassSession;
+  onNavigate: () => void;
+}) {
   const courseColor = getCourseColor(session.courseCode);
 
   return (
@@ -276,7 +283,14 @@ function TeacherSessionRow({ session }: { session: TeacherClassSession }) {
         </p>
 
         <div className="mt-0.5 flex items-center gap-1.5 flex-wrap text-[11.5px] text-[var(--ink-muted)]">
-          <span className="font-mono">{session.courseCode}</span>
+          <Link
+            href={`/courses?q=${encodeURIComponent(session.courseCode)}`}
+            onClick={onNavigate}
+            title={`Browse all ${session.courseCode} sections`}
+            className="font-mono hover:text-[var(--accent-text)] hover:underline transition-colors"
+          >
+            {session.courseCode}
+          </Link>
           {session.sections.length > 0 && (
             <>
               <span className="opacity-40">·</span>
@@ -289,9 +303,20 @@ function TeacherSessionRow({ session }: { session: TeacherClassSession }) {
       </div>
 
       <div className="text-right shrink-0">
-        <span className="font-mono tabular-nums text-xs font-medium text-[var(--ink-primary)]">
-          {session.room}
-        </span>
+        {session.room && session.room !== "TBA" ? (
+          <Link
+            href={`/rooms?q=${encodeURIComponent(session.room)}`}
+            onClick={onNavigate}
+            title={`View room ${session.room} schedule`}
+            className="font-mono tabular-nums text-xs font-medium text-[var(--ink-primary)] hover:text-[var(--accent-text)] hover:underline transition-colors"
+          >
+            {session.room}
+          </Link>
+        ) : (
+          <span className="font-mono tabular-nums text-xs font-medium text-[var(--ink-primary)]">
+            TBA
+          </span>
+        )}
       </div>
     </div>
   );

@@ -45,6 +45,35 @@ export default function TimetableShell({
   // Unified view mode: "agenda" (default), "day", "three-day", or "week"
   const [viewMode, setViewMode] = useState<TimetableViewMode>("agenda");
 
+  // Restore user's preferred timetable view after hydration
+  useEffect(() => {
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (cancelled || typeof window === "undefined") return;
+      const saved = localStorage.getItem("routinekit_view_mode");
+      if (saved === "agenda" || saved === "day" || saved === "three-day" || saved === "week") {
+        setViewMode(saved);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleChangeViewMode = (mode: TimetableViewMode) => {
+    setViewMode(mode);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("routinekit_view_mode", mode);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    if (mode === "three-day") {
+      setSelectedDate(getDhakaNow());
+    }
+  };
+
   // Selected date for calendar-style views
   const [selectedDate, setSelectedDate] = useState<Date>(() => {
     const now = getDhakaNow();
@@ -156,6 +185,20 @@ export default function TimetableShell({
       } else if ((e.key === "t" || e.key === "T") && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         handleToday();
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key === "1") {
+          e.preventDefault();
+          handleChangeViewMode("agenda");
+        } else if (e.key === "2") {
+          e.preventDefault();
+          handleChangeViewMode("day");
+        } else if (e.key === "3") {
+          e.preventDefault();
+          handleChangeViewMode("three-day");
+        } else if (e.key === "4") {
+          e.preventDefault();
+          handleChangeViewMode("week");
+        }
       }
     };
 
@@ -240,12 +283,7 @@ export default function TimetableShell({
             <button
               key={tab.id}
               type="button"
-              onClick={() => {
-                setViewMode(tab.id);
-                if (tab.id === "three-day") {
-                  setSelectedDate(getDhakaNow());
-                }
-              }}
+              onClick={() => handleChangeViewMode(tab.id)}
               className={`relative px-2 sm:px-3 py-1 text-[11px] sm:text-xs font-sans rounded-[10px] transition-colors cursor-pointer select-none outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--brand-focus-ring)] ${
                 isActive
                   ? "text-[var(--ink-primary)] font-medium"
@@ -339,6 +377,7 @@ export default function TimetableShell({
               onNextWeek={handleNextWeek}
               onToday={handleToday}
               isCurrentWeek={isCurrentWindow}
+              onOpenSetup={onOpenSetup}
             />
           )}
 

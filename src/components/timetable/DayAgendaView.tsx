@@ -135,6 +135,7 @@ interface DayAgendaViewProps {
   onNextWeek?: () => void;
   onToday?: () => void;
   isCurrentWeek?: boolean;
+  onOpenSetup?: () => void;
 }
 
 /**
@@ -335,6 +336,7 @@ export default function DayAgendaView({
   onPrevWeek,
   onNextWeek,
   isCurrentWeek,
+  onOpenSetup,
 }: DayAgendaViewProps) {
   // Real current day in Asia/Dhaka
   const realCurrentDayName = useMemo(() => {
@@ -788,8 +790,29 @@ export default function DayAgendaView({
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.14, ease: "easeOut" }}
         >
-          {dayItems.length === 0 ? (
-            <div className="py-14 text-center bg-[var(--surface-card)] rounded-xl border border-[var(--surface-border)] space-y-2 px-4">
+          {items.length === 0 && onOpenSetup ? (
+            <div className="py-14 text-center bg-[var(--surface-card)]/90 backdrop-blur-md rounded-2xl border border-[var(--surface-border)] space-y-4 px-5">
+              <div className="w-11 h-11 rounded-2xl bg-[var(--accent-surface)] border border-[var(--accent-border)] flex items-center justify-center mx-auto text-[var(--accent-text)]">
+                <ClockIcon className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold text-[var(--ink-primary)] tracking-tight">
+                  Set up your DIU routine
+                </h3>
+                <p className="text-xs text-[var(--ink-muted)] max-w-xs mx-auto leading-relaxed">
+                  Pick your department, batch, and section — or mix retake courses — to build your personal weekly timetable.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenSetup}
+                className="inline-flex items-center justify-center h-9 px-4 rounded-xl bg-[var(--accent-primary)] hover:opacity-90 text-white text-xs font-medium shadow-xs transition-all cursor-pointer active:scale-95"
+              >
+                Choose Batch &amp; Section
+              </button>
+            </div>
+          ) : dayItems.length === 0 ? (
+            <div className="py-14 text-center bg-[var(--surface-card)]/90 backdrop-blur-md rounded-xl border border-[var(--surface-border)] space-y-2 px-4">
               <div className="w-10 h-10 rounded-xl bg-[var(--surface-elevated)] flex items-center justify-center mx-auto text-[var(--ink-muted)]">
                 <ClockIcon className="w-5 h-5" />
               </div>
@@ -806,14 +829,20 @@ export default function DayAgendaView({
             <div className="space-y-2">
               {/* Now Indicator: Before First Class (Today Only) */}
               {showBeforeClassesNow && nowMinutes !== null && (
-                <div className="px-3.5 py-2 rounded-xl border border-[var(--status-live-border)] bg-[var(--status-live-surface)] flex items-center gap-2 text-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-live)] animate-pulse shrink-0" />
-                  <span className="font-mono tabular-nums font-medium text-[var(--status-live)]">
+                <div className="px-3.5 py-2 rounded-xl border border-[var(--status-live-border)] bg-[var(--status-live-surface)] flex items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-live)] animate-pulse shrink-0" />
+                    <span className="font-mono tabular-nums font-medium text-[var(--status-live)] shrink-0">
+                      Starts in {formatMinutesDuration(Math.max(1, timeToMinutes(dayItems[0].startTime) - nowMinutes))}
+                    </span>
+                    <span className="text-[var(--ink-faint)]">·</span>
+                    <span className="text-[var(--ink-secondary)] truncate">
+                      {formatTimeSlot12(dayItems[0].startTime)}
+                      {dayItems[0].room ? ` · ${dayItems[0].room}` : ""}
+                    </span>
+                  </div>
+                  <span className="font-mono tabular-nums text-[11px] text-[var(--ink-muted)] shrink-0 hidden sm:inline">
                     {formatMinutesToTime12(nowMinutes)}
-                  </span>
-                  <span className="text-[var(--ink-faint)]">·</span>
-                  <span className="text-[var(--ink-secondary)] truncate">
-                    First class starts at {formatTimeSlot12(dayItems[0].startTime)}
                   </span>
                 </div>
               )}

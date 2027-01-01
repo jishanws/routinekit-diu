@@ -188,7 +188,7 @@ export default function ThemeToggle() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.97 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute right-0 top-[calc(100%+8px)] w-[272px] rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-card)]/95 backdrop-blur-xl shadow-[var(--shadow-popover)] p-2.5 z-50 select-none"
+            className="absolute right-0 top-[calc(100%+8px)] w-[272px] max-w-[calc(100vw-24px)] rounded-2xl border border-[var(--surface-border)] bg-[var(--surface-card)]/95 backdrop-blur-xl shadow-[var(--shadow-popover)] p-2.5 z-50 select-none"
           >
             {/* Header + Architectural Grid Toggle */}
             <div className="flex items-center justify-between px-1 pb-2 mb-2 border-b border-[var(--surface-border-subtle)]">

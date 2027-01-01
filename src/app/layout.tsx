@@ -28,8 +28,22 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "RoutineKit · DIU Timetable & Routine Planner",
-  description: "Personal verified academic timetable and routine manager for DIU CSE students",
+  description:
+    "Verified weekly class timetable, empty room finder, faculty directory, and course explorer for DIU CSE, EEE & SWE students.",
   manifest: "/manifest.json",
+  openGraph: {
+    title: "RoutineKit · DIU Timetable & Routine Planner",
+    description:
+      "Turn official DIU CSE, EEE & SWE routines into your personal weekly timetable, find free rooms live, and explore faculty & courses.",
+    type: "website",
+    siteName: "RoutineKit",
+  },
+  twitter: {
+    card: "summary",
+    title: "RoutineKit · DIU Timetable & Routine Planner",
+    description:
+      "Personal DIU class timetable, live empty room finder, faculty directory & course explorer.",
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

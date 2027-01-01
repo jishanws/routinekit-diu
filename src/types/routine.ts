@@ -153,6 +153,7 @@ export interface RoutineStatusInfo {
 
 export interface CohortBreakdown {
   baseLabel: string;
+  department?: string;
   batch?: string;
   section?: string;
   mode: SetupMode;

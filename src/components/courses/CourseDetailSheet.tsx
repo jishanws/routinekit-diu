@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CourseDirectoryItem } from "@/lib/routine/courses";
+import { toast } from "sonner";
+import { CourseDirectoryItem, CourseOfferingGroup } from "@/lib/routine/courses";
 import { formatTimeSlot12 } from "@/lib/routine/calendarLayout";
 import { getCourseColor } from "@/lib/routine/colors";
+import { DEFAULT_SETUP, loadSavedSetup, saveSetup } from "@/lib/storage/setupStore";
 import ResponsiveSheet from "@/components/ui/ResponsiveSheet";
-import { SearchIcon, XIcon } from "@/components/ui/Icons";
+import { CheckIcon, PlusIcon, SearchIcon, XIcon } from "@/components/ui/Icons";
 
 interface CourseDetailSheetProps {
   course: CourseDirectoryItem | null;
@@ -23,6 +25,91 @@ export default function CourseDetailSheet({
 }: CourseDetailSheetProps) {
   const [query, setQuery] = useState("");
   const [retakeOnly, setRetakeOnly] = useState(false);
+  const [addedKeys, setAddedKeys] = useState<Set<string>>(() => new Set());
+
+  // Hydrate currently added course+section keys from localStorage when sheet opens
+  useEffect(() => {
+    if (!isOpen || !course) return;
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (cancelled) return;
+      const saved = loadSavedSetup();
+      const next = new Set<string>();
+      if (saved) {
+        const courseUpper = course.code.toUpperCase();
+        for (const sel of saved.courses || []) {
+          if (sel.courseCode.toUpperCase() === courseUpper) {
+            const b = (sel.batch || "").toUpperCase();
+            const s = (sel.section || "").toUpperCase();
+            next.add(`${b}_${s}`);
+          }
+        }
+      }
+      setAddedKeys(next);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, course]);
+
+  const handleToggleOffering = (offering: CourseOfferingGroup) => {
+    if (!course) return;
+    const saved = loadSavedSetup() || { ...DEFAULT_SETUP, department: departmentCode };
+    const courseUpper = course.code.toUpperCase();
+    const targetBatch = (offering.batch || "").toUpperCase();
+    const targetSection = (offering.section || "").toUpperCase();
+    const matchKey = `${targetBatch}_${targetSection}`;
+
+    const exists = saved.courses.some(
+      (c) =>
+        c.courseCode.toUpperCase() === courseUpper &&
+        (c.batch || "").toUpperCase() === targetBatch &&
+        (c.section || "").toUpperCase() === targetSection
+    );
+
+    if (exists) {
+      const updated = {
+        ...saved,
+        courses: saved.courses.filter(
+          (c) =>
+            !(
+              c.courseCode.toUpperCase() === courseUpper &&
+              (c.batch || "").toUpperCase() === targetBatch &&
+              (c.section || "").toUpperCase() === targetSection
+            )
+        ),
+      };
+      saveSetup(updated);
+      setAddedKeys((prev) => {
+        const next = new Set(prev);
+        next.delete(matchKey);
+        return next;
+      });
+      toast.info(`Removed ${course.displayCode} (${offering.badge}) from your routine`);
+    } else {
+      const updated = {
+        ...saved,
+        department: saved.department || departmentCode,
+        mode: saved.batch && saved.batch !== "none" ? ("mixed" as const) : ("courses" as const),
+        courses: [
+          ...saved.courses,
+          {
+            courseCode: course.code,
+            batch: offering.batch || undefined,
+            section: offering.section,
+            isRetake: offering.isRetake,
+          },
+        ],
+      };
+      saveSetup(updated);
+      setAddedKeys((prev) => {
+        const next = new Set(prev);
+        next.add(matchKey);
+        return next;
+      });
+      toast.success(`Added ${course.displayCode} (${offering.badge}) to your timetable`);
+    }
+  };
 
   const visibleOfferings = useMemo(() => {
     if (!course) return [];
@@ -135,13 +222,17 @@ export default function CourseDetailSheet({
             No matching sections found.
           </p>
         ) : (
-          visibleOfferings.map((offering) => (
+          visibleOfferings.map((offering) => {
+            const offeringMatchKey = `${(offering.batch || "").toUpperCase()}_${(offering.section || "").toUpperCase()}`;
+            const isAdded = addedKeys.has(offeringMatchKey);
+
+            return (
             <div
               key={offering.key}
               className="rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] px-3.5 py-2.5 space-y-2"
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 min-w-0">
                   <span className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
                     {offering.badge}
                   </span>
@@ -152,20 +243,45 @@ export default function CourseDetailSheet({
                   )}
                 </div>
 
-                {offering.teachers.length > 0 && (
-                  <div className="flex items-center gap-1.5 flex-wrap justify-end">
-                    {offering.teachers.map((t) => (
-                      <Link
-                        key={t}
-                        href={`/teachers?q=${encodeURIComponent(t)}`}
-                        onClick={onClose}
-                        className="font-mono text-[11px] text-[var(--accent-text)] hover:underline"
-                      >
-                        {t}
-                      </Link>
-                    ))}
-                  </div>
-                )}
+                <div className="flex items-center gap-2 shrink-0">
+                  {offering.teachers.length > 0 && (
+                    <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                      {offering.teachers.map((t) => (
+                        <Link
+                          key={t}
+                          href={`/teachers?q=${encodeURIComponent(t)}`}
+                          onClick={onClose}
+                          className="font-mono text-[11px] text-[var(--accent-text)] hover:underline"
+                        >
+                          {t}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => handleToggleOffering(offering)}
+                    title={isAdded ? "Remove from my timetable" : "Add section to my timetable"}
+                    className={`h-6 px-2 rounded-lg text-[11px] font-medium inline-flex items-center gap-1 transition-colors cursor-pointer active:scale-95 border ${
+                      isAdded
+                        ? "bg-[var(--accent-surface)] text-[var(--accent-text)] border-[var(--accent-border)]"
+                        : "bg-[var(--surface-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] border-[var(--surface-border)]"
+                    }`}
+                  >
+                    {isAdded ? (
+                      <>
+                        <CheckIcon className="w-3 h-3 shrink-0" />
+                        <span>Added</span>
+                      </>
+                    ) : (
+                      <>
+                        <PlusIcon className="w-3 h-3 shrink-0" />
+                        <span>Add</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="space-y-1">
@@ -180,14 +296,26 @@ export default function CourseDetailSheet({
                       </span>{" "}
                       {formatTimeSlot12(m.startTime)} – {formatTimeSlot12(m.endTime)}
                     </span>
-                    <span className="font-mono text-[var(--ink-primary)] shrink-0">
-                      {m.room}
-                    </span>
+                    {m.room && m.room !== "TBA" ? (
+                      <Link
+                        href={`/rooms?q=${encodeURIComponent(m.room)}`}
+                        onClick={onClose}
+                        title={`View room ${m.room} schedule`}
+                        className="font-mono text-[var(--ink-primary)] hover:text-[var(--accent-text)] hover:underline transition-colors shrink-0"
+                      >
+                        {m.room}
+                      </Link>
+                    ) : (
+                      <span className="font-mono text-[var(--ink-primary)] shrink-0">
+                        TBA
+                      </span>
+                    )}
                   </div>
                 ))}
               </div>
             </div>
-          ))
+            );
+          })
         )}
       </div>
 

@@ -366,9 +366,20 @@ export default function ClassDetailModal({
                       </div>
 
                       <div className="flex items-center gap-2 text-[var(--ink-muted)] shrink-0 flex-wrap">
-                        <span className="font-mono font-medium text-[var(--ink-primary)]">
-                          {session.room || "TBA"}
-                        </span>
+                        {session.room && session.room !== "TBA" ? (
+                          <Link
+                            href={`/rooms?q=${encodeURIComponent(session.room)}`}
+                            onClick={onClose}
+                            title={`Check room ${session.room} schedule`}
+                            className="font-mono font-medium text-[var(--ink-primary)] hover:text-[var(--accent-text)] hover:underline transition-colors"
+                          >
+                            {session.room}
+                          </Link>
+                        ) : (
+                          <span className="font-mono font-medium text-[var(--ink-primary)]">
+                            TBA
+                          </span>
+                        )}
                         {session.instructor && session.instructor !== "-" && (
                           <>
                             <span className="text-[var(--ink-faint)]">·</span>

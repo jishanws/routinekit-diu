@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Link from "next/link";
 import * as Popover from "@radix-ui/react-popover";
 import { motion, AnimatePresence } from "motion/react";
 import { CohortBreakdown, ScheduleItem } from "@/types/routine";
+import { getDepartmentMeta } from "@/lib/routine/departments";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -164,25 +166,27 @@ export default function TimetableHero({
 
   const extraCount = cohort.othersCount + cohort.retakeCount + cohort.customCount;
 
+  const deptMeta = getDepartmentMeta(cohort.department);
+  const cohortWord = deptMeta.cohortLabel;
   const headingLabel = useMemo(() => {
     if (isStudentSelected) {
-      return `Batch ${cohort.batch} · Section ${cohort.section}`;
+      return `${cohortWord} ${cohort.batch} · Section ${cohort.section}`;
     }
     if (hasBatch) {
-      return `Batch ${cohort.batch}`;
+      return `${cohortWord} ${cohort.batch}`;
     }
     return "Custom Schedule";
-  }, [isStudentSelected, hasBatch, cohort.batch, cohort.section]);
+  }, [isStudentSelected, hasBatch, cohortWord, cohort.batch, cohort.section]);
 
   const mobileHeadingLabel = useMemo(() => {
     if (isStudentSelected) {
-      return `Batch ${cohort.batch} · Sec ${cohort.section}`;
+      return `${cohortWord === "Batch" ? "Batch" : "L-T"} ${cohort.batch} · Sec ${cohort.section}`;
     }
     if (hasBatch) {
-      return `Batch ${cohort.batch}`;
+      return `${cohortWord === "Batch" ? "Batch" : "L-T"} ${cohort.batch}`;
     }
     return "Custom";
-  }, [isStudentSelected, hasBatch, cohort.batch, cohort.section]);
+  }, [isStudentSelected, hasBatch, cohortWord, cohort.batch, cohort.section]);
 
   const hasAdjustments =
     cohort.retakeCount > 0 || cohort.customCount > 0 || cohort.othersCount > 0;
@@ -196,7 +200,7 @@ export default function TimetableHero({
             {headingLabel}
           </p>
           <p className="text-xs sm:text-[11px] text-[var(--ink-muted)] truncate">
-            {semesterShort} · CSE {routineVersion}
+            {semesterShort} · {deptMeta.code} {routineVersion}
           </p>
         </div>
         <span className="text-[11px] sm:text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--surface-elevated)] text-[var(--ink-secondary)] border border-[var(--surface-border)] shrink-0">
@@ -289,13 +293,15 @@ export default function TimetableHero({
             </div>
             <div className="flex flex-wrap gap-1.5">
               {teachers.map((teacher) => (
-                <span
+                <Link
                   key={teacher.initials}
-                  className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[var(--surface-elevated)] border border-[var(--surface-border)] text-[11px] font-mono font-medium text-[var(--ink-primary)]"
-                  title={`Faculty: ${teacher.initials}`}
+                  href={`/teachers?q=${encodeURIComponent(teacher.initials)}`}
+                  onClick={() => setIsOverviewOpen(false)}
+                  className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[var(--surface-elevated)] hover:bg-[var(--accent-surface)] border border-[var(--surface-border)] hover:border-[var(--accent-border)] text-[11px] font-mono font-medium text-[var(--ink-primary)] hover:text-[var(--accent-text)] transition-colors"
+                  title={`Open ${teacher.initials}'s teacher profile & weekly schedule`}
                 >
                   {teacher.initials}
-                </span>
+                </Link>
               ))}
             </div>
           </div>
