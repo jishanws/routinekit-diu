@@ -12,8 +12,8 @@ export interface ThemeDefinition {
     canvas: string;
     card: string;
     accent: string;
-    glow: string;
-    dot: string;
+    glowA: string;
+    glowB: string;
   };
   themeColor: string;
 }
@@ -28,8 +28,8 @@ export const THEMES: readonly ThemeDefinition[] = [
       canvas: "#F6F8F7",
       card: "#FFFFFF",
       accent: "#0F766E",
-      glow: "rgba(15, 118, 110, 0.16)",
-      dot: "rgba(15, 118, 110, 0.22)",
+      glowA: "rgba(20, 184, 166, 0.32)",
+      glowB: "rgba(56, 189, 248, 0.26)",
     },
     themeColor: "#F6F8F7",
   },
@@ -42,8 +42,8 @@ export const THEMES: readonly ThemeDefinition[] = [
       canvas: "#FAF6F0",
       card: "#FFFDF9",
       accent: "#C2410C",
-      glow: "rgba(234, 88, 12, 0.14)",
-      dot: "rgba(194, 65, 12, 0.20)",
+      glowA: "rgba(251, 191, 36, 0.36)",
+      glowB: "rgba(244, 114, 182, 0.24)",
     },
     themeColor: "#FAF6F0",
   },
@@ -56,8 +56,8 @@ export const THEMES: readonly ThemeDefinition[] = [
       canvas: "#0B1014",
       card: "#121A20",
       accent: "#2DD4BF",
-      glow: "rgba(45, 212, 191, 0.22)",
-      dot: "rgba(148, 163, 184, 0.24)",
+      glowA: "rgba(20, 184, 166, 0.38)",
+      glowB: "rgba(56, 189, 248, 0.28)",
     },
     themeColor: "#0B1014",
   },
@@ -70,8 +70,8 @@ export const THEMES: readonly ThemeDefinition[] = [
       canvas: "#0E0D16",
       card: "#161524",
       accent: "#818CF8",
-      glow: "rgba(129, 140, 248, 0.24)",
-      dot: "rgba(165, 180, 252, 0.24)",
+      glowA: "rgba(129, 140, 248, 0.40)",
+      glowB: "rgba(192, 132, 252, 0.30)",
     },
     themeColor: "#0E0D16",
   },

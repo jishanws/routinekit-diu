@@ -161,7 +161,7 @@ export default function GlobalSearchDialog({
           id: `room-${r.room}`,
           category: "Rooms",
           title: r.room,
-          subtitle: `${r.buildingLabel} · ${r.category === "lab" ? "Lab" : "Classroom"}`,
+          subtitle: `${r.category === "lab" ? "Lab" : "Classroom"} · ${r.totalWeeklyClasses} classes/wk`,
           badge: r.buildingCode,
           href: `/rooms?q=${encodeURIComponent(r.room)}`,
         });

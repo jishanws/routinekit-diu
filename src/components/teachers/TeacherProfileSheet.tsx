@@ -6,7 +6,6 @@ import { TeacherClassSession, TeacherRecord } from "@/lib/routine/teachers";
 import { formatTimeSlot12, timeToMinutes } from "@/lib/routine/calendarLayout";
 import { formatDurationCompact } from "@/lib/routine/rooms";
 import { getCourseColor } from "@/lib/routine/colors";
-import { parseBuildingCode } from "@/components/timetable/DayAgendaView";
 import ResponsiveSheet from "@/components/ui/ResponsiveSheet";
 import TeacherAvatar from "@/components/teachers/TeacherAvatar";
 import {
@@ -251,9 +250,6 @@ export default function TeacherProfileSheet({
 
 function TeacherSessionRow({ session }: { session: TeacherClassSession }) {
   const courseColor = getCourseColor(session.courseCode);
-  const building = parseBuildingCode(session.room);
-  const showBuilding =
-    building && building.label.toUpperCase() !== session.room.trim().toUpperCase();
 
   return (
     <div className="relative rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] pl-4 pr-3.5 py-2.5 overflow-hidden flex items-center justify-between gap-3">
@@ -296,9 +292,6 @@ function TeacherSessionRow({ session }: { session: TeacherClassSession }) {
         <span className="font-mono tabular-nums text-xs font-medium text-[var(--ink-primary)]">
           {session.room}
         </span>
-        {showBuilding && (
-          <p className="text-[10.5px] text-[var(--ink-faint)] mt-0.5">{building.label}</p>
-        )}
       </div>
     </div>
   );

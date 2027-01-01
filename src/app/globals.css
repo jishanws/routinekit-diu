@@ -71,13 +71,13 @@
   --logo-bg: #0F766E;
   --logo-ink: #FFFFFF;
 
-  /* Architectural Campus Canvas — Morning Skylight + Drafting Grid */
+  /* Studio — Luminous Seafoam, Sky & Whisper Peach Light Pools */
   --canvas-glow:
-    radial-gradient(ellipse 80% 48% at 78% -6%, rgba(13, 148, 136, 0.22) 0%, transparent 68%),
-    radial-gradient(ellipse 65% 42% at 12% 4%, rgba(56, 189, 248, 0.16) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 38% at 88% 96%, rgba(15, 118, 110, 0.11) 0%, transparent 68%);
-  --canvas-dot: rgba(15, 118, 110, 0.26);
-  --canvas-line: rgba(15, 118, 110, 0.055);
+    radial-gradient(ellipse 68% 52% at 84% -8%, rgba(20, 184, 166, 0.20) 0%, transparent 66%),
+    radial-gradient(ellipse 58% 46% at 10% 14%, rgba(56, 189, 248, 0.16) 0%, transparent 64%),
+    radial-gradient(ellipse 52% 44% at 88% 88%, rgba(251, 146, 60, 0.11) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 40% at 16% 86%, rgba(16, 185, 129, 0.10) 0%, transparent 68%);
+  --canvas-grain-opacity: 0.03;
 }
 
 [data-theme="campus"] {
@@ -117,12 +117,13 @@
   --logo-bg: #C2410C;
   --logo-ink: #FFFDF9;
 
+  /* Campus — Sunlit Apricot, Warm Coral & Golden-Hour Pools */
   --canvas-glow:
-    radial-gradient(ellipse 82% 48% at 20% -8%, rgba(245, 158, 11, 0.26) 0%, transparent 68%),
-    radial-gradient(ellipse 66% 42% at 88% 8%, rgba(234, 88, 12, 0.16) 0%, transparent 65%),
-    radial-gradient(ellipse 58% 38% at 15% 95%, rgba(217, 119, 6, 0.12) 0%, transparent 68%);
-  --canvas-dot: rgba(180, 83, 9, 0.24);
-  --canvas-line: rgba(180, 83, 9, 0.055);
+    radial-gradient(ellipse 72% 52% at 16% -6%, rgba(251, 191, 36, 0.24) 0%, transparent 66%),
+    radial-gradient(ellipse 60% 48% at 88% 14%, rgba(244, 114, 182, 0.13) 0%, transparent 64%),
+    radial-gradient(ellipse 56% 44% at 76% 90%, rgba(234, 88, 12, 0.12) 0%, transparent 68%),
+    radial-gradient(ellipse 48% 40% at 12% 84%, rgba(245, 158, 11, 0.12) 0%, transparent 68%);
+  --canvas-grain-opacity: 0.035;
 }
 
 .dark,
@@ -188,12 +189,13 @@
   --logo-bg: #0F766E;
   --logo-ink: #FFFFFF;
 
+  /* Midnight — Bioluminescent Teal, Ocean Cyan & Quiet Indigo Pools */
   --canvas-glow:
-    radial-gradient(ellipse 78% 46% at 50% -10%, rgba(20, 184, 166, 0.30) 0%, transparent 68%),
-    radial-gradient(ellipse 56% 42% at 92% 16%, rgba(56, 189, 248, 0.16) 0%, transparent 64%),
-    radial-gradient(ellipse 52% 40% at 8% 92%, rgba(15, 118, 110, 0.18) 0%, transparent 68%);
-  --canvas-dot: rgba(148, 214, 218, 0.26);
-  --canvas-line: rgba(148, 214, 218, 0.05);
+    radial-gradient(ellipse 66% 48% at 18% -8%, rgba(20, 184, 166, 0.24) 0%, transparent 66%),
+    radial-gradient(ellipse 58% 46% at 88% 12%, rgba(56, 189, 248, 0.16) 0%, transparent 64%),
+    radial-gradient(ellipse 54% 44% at 82% 92%, rgba(99, 102, 241, 0.15) 0%, transparent 68%),
+    radial-gradient(ellipse 48% 40% at 12% 86%, rgba(16, 185, 129, 0.14) 0%, transparent 68%);
+  --canvas-grain-opacity: 0.045;
 }
 
 [data-theme="library"] {
@@ -233,12 +235,13 @@
   --logo-bg: #4F46E5;
   --logo-ink: #FFFFFF;
 
+  /* Library — Periwinkle Lamp-Light, Amethyst & Rose-Gold Whisper */
   --canvas-glow:
-    radial-gradient(ellipse 78% 48% at 50% -10%, rgba(129, 140, 248, 0.32) 0%, transparent 68%),
-    radial-gradient(ellipse 54% 40% at 10% 24%, rgba(192, 132, 252, 0.18) 0%, transparent 64%),
-    radial-gradient(ellipse 50% 38% at 90% 90%, rgba(99, 102, 241, 0.18) 0%, transparent 68%);
-  --canvas-dot: rgba(165, 180, 252, 0.26);
-  --canvas-line: rgba(165, 180, 252, 0.055);
+    radial-gradient(ellipse 68% 50% at 78% -8%, rgba(129, 140, 248, 0.26) 0%, transparent 66%),
+    radial-gradient(ellipse 56% 46% at 14% 18%, rgba(192, 132, 252, 0.17) 0%, transparent 64%),
+    radial-gradient(ellipse 52% 44% at 86% 90%, rgba(244, 114, 182, 0.12) 0%, transparent 68%),
+    radial-gradient(ellipse 48% 40% at 16% 88%, rgba(99, 102, 241, 0.14) 0%, transparent 68%);
+  --canvas-grain-opacity: 0.045;
 }
 
 @theme inline {
@@ -338,7 +341,7 @@ html.theme-transitioning *::after {
   transition-delay: 0s !important;
 }
 
-/* RoutineKit Architectural Campus Canvas — Living Horizon Light + Drafting Dot Matrix */
+/* RoutineKit Luminous Ambient Canvas — Soft Multi-Tone Light Pools + Matte Micro-Grain */
 .campus-canvas {
   position: fixed;
   inset: 0;
@@ -346,31 +349,31 @@ html.theme-transitioning *::after {
   pointer-events: none;
   background-color: var(--surface-page);
   overflow: hidden;
-  transition: background-color 0.25s ease;
+  transition: background-color 0.3s ease;
 }
 
 .campus-canvas::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -8%;
   background: var(--canvas-glow);
-  transition: opacity 0.3s ease;
+  filter: blur(28px);
+  transform: translateZ(0);
+  transition: opacity 0.35s ease;
 }
 
 .campus-canvas::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    radial-gradient(circle, var(--canvas-dot) 1.15px, transparent 1.15px),
-    linear-gradient(to right, var(--canvas-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--canvas-line) 1px, transparent 1px);
-  background-size: 24px 24px, 96px 96px, 96px 96px;
-  -webkit-mask-image: radial-gradient(ellipse 92% 78% at 50% 28%, #000 0%, rgba(0, 0, 0, 0.65) 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 92% 78% at 50% 28%, #000 0%, rgba(0, 0, 0, 0.65) 58%, transparent 100%);
-  transition: opacity 0.25s ease;
+  opacity: var(--canvas-grain-opacity, 0.035);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  transition: opacity 0.3s ease;
 }
 
+[data-canvas="plain"] .campus-canvas::before,
 [data-canvas="plain"] .campus-canvas::after {
   opacity: 0;
 }
@@ -473,12 +476,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 /* Mobile optimizations */
 html {
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   overscroll-behavior-y: none;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   overscroll-behavior-y: none;
 }
 

@@ -17,23 +17,23 @@ console.log("=== VERIFYING ROOM AVAILABILITY & TIMELINE ENGINE ===");
 // 1. Building parser checks
 console.log("✓ Testing building resolution:");
 const b1 = resolveRoomBuilding("KT-515");
-if (b1.buildingCode !== "KT" || b1.buildingLabel !== "Knowledge Tower") {
+if (b1.buildingCode !== "KT" || b1.buildingLabel !== "KT") {
   throw new Error(`Unexpected KT-515 building: ${JSON.stringify(b1)}`);
 }
 const b2 = resolveRoomBuilding("EMBED LAB-KT-301");
-if (b2.buildingCode !== "KT" || b2.buildingLabel !== "Knowledge Tower") {
+if (b2.buildingCode !== "KT" || b2.buildingLabel !== "KT") {
   throw new Error(`Unexpected EMBED LAB-KT-301 building: ${JSON.stringify(b2)}`);
 }
 const b3 = resolveRoomBuilding("IOT LAB- KT-502");
-if (b3.buildingCode !== "KT" || b3.buildingLabel !== "Knowledge Tower") {
+if (b3.buildingCode !== "KT" || b3.buildingLabel !== "KT") {
   throw new Error(`Unexpected IOT LAB- KT-502 building: ${JSON.stringify(b3)}`);
 }
 const b4 = resolveRoomBuilding("G1-020");
-if (b4.buildingCode !== "G1" || b4.buildingLabel !== "Green Garden 1") {
+if (b4.buildingCode !== "G1" || b4.buildingLabel !== "G1") {
   throw new Error(`Unexpected G1-020 building: ${JSON.stringify(b4)}`);
 }
 const b5 = resolveRoomBuilding("ANX1-201");
-if (b5.buildingCode !== "ANX1" || b5.buildingLabel !== "Annex 1") {
+if (b5.buildingCode !== "ANX1" || b5.buildingLabel !== "ANX1") {
   throw new Error(`Unexpected ANX1-201 building: ${JSON.stringify(b5)}`);
 }
 
@@ -148,7 +148,7 @@ if (eeeRooms.length !== 26) {
   throw new Error(`Expected 26 EEE rooms, got ${eeeRooms.length}`);
 }
 const eee301 = eeeRooms.find((r) => r.room === "EEE-301");
-if (!eee301 || eee301.buildingCode !== "EEE" || eee301.buildingLabel !== "EEE Building") {
+if (!eee301 || eee301.buildingCode !== "EEE" || eee301.buildingLabel !== "EEE") {
   throw new Error(`Unexpected EEE-301 metadata: ${JSON.stringify(eee301)}`);
 }
 const eeeDays = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday"];

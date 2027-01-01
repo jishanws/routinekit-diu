@@ -61,19 +61,7 @@ export function parseBuildingCode(
   if (parts.length >= 2) {
     const b = parts[0].trim().toUpperCase();
     const r = parts.slice(1).join("-").trim();
-    let label = b;
-    if (b === "KT") label = "Knowledge Tower";
-    else if (b === "EEE") label = "EEE Building";
-    else if (b === "ANX1") label = "Annex 1";
-    else if (b === "ANX2") label = "Annex 2";
-    else if (b === "ANX") label = "Annex Building";
-    else if (b === "G1") label = "Green Garden 1";
-    else if (b === "G2") label = "Green Garden 2";
-    else if (b === "DT") label = "Digital Tower";
-    else if (b === "AB1") label = "Academic 1";
-    else if (b === "AB2") label = "Academic 2";
-    else if (b === "AB4") label = "Academic 4";
-    return { building: b, roomNum: r, label };
+    return { building: b, roomNum: r, label: b };
   }
   return { building: room, roomNum: "", label: room };
 }
@@ -168,9 +156,6 @@ function AgendaClassRow({
   const hasSeparateTitle = resolvedTitle.toLowerCase() !== item.courseCode.toLowerCase();
   const hasInstructor = Boolean(item.instructor && item.instructor !== "-");
   const duration = getSessionDuration(item.startTime, item.endTime);
-  const buildingInfo = parseBuildingCode(item.room);
-  const showBuildingSub =
-    buildingInfo && buildingInfo.label.toUpperCase() !== (item.room || "").trim().toUpperCase();
   const courseColor = getCourseColor(item.courseCode);
 
   const railColor = isConflictCard
@@ -335,11 +320,6 @@ function AgendaClassRow({
           <div className="font-mono tabular-nums text-[13px] font-medium text-[var(--ink-primary)] leading-tight">
             {item.room || "TBA"}
           </div>
-          {showBuildingSub && (
-            <div className="text-[11px] text-[var(--ink-muted)] leading-tight mt-1">
-              {buildingInfo.label}
-            </div>
-          )}
         </div>
       </div>
     </div>

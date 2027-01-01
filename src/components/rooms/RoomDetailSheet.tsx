@@ -82,7 +82,7 @@ export default function RoomDetailSheet({
             </span>
           </div>
           <p className="text-xs text-[var(--ink-muted)] mt-0.5">
-            {room.buildingLabel} · {room.totalWeeklyClasses} {departmentCode}{" "}
+            {room.totalWeeklyClasses} {departmentCode}{" "}
             {room.totalWeeklyClasses === 1 ? "class" : "classes"}/week
           </p>
         </div>

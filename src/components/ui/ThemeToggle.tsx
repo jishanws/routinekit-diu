@@ -201,9 +201,9 @@ export default function ThemeToggle() {
                 role="switch"
                 aria-checked={canvasMode === "textured"}
                 className="inline-flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
-                title="Toggle background drafting grid"
+                title="Toggle ambient background glow"
               >
-                <span>Dot grid</span>
+                <span>Ambient</span>
                 <span
                   className={`w-6 h-3.5 rounded-full transition-colors relative flex items-center px-0.5 ${
                     canvasMode === "textured"
@@ -242,19 +242,11 @@ export default function ThemeToggle() {
                       className="relative h-12 rounded-lg overflow-hidden mb-1.5 border border-black/10 dark:border-white/10"
                       style={{ backgroundColor: theme.preview.canvas }}
                     >
-                      {/* Horizon Light Field */}
+                      {/* Multi-Tone Luminous Ambient Preview */}
                       <div
                         className="absolute inset-0"
                         style={{
-                          background: `radial-gradient(ellipse 90% 70% at 50% 0%, ${theme.preview.glow}, transparent 80%)`,
-                        }}
-                      />
-                      {/* Micro Drafting Grid */}
-                      <div
-                        className="absolute inset-0"
-                        style={{
-                          backgroundImage: `radial-gradient(circle, ${theme.preview.dot} 0.9px, transparent 0.9px)`,
-                          backgroundSize: "8px 8px",
+                          background: `radial-gradient(ellipse 85% 75% at 15% 0%, ${theme.preview.glowA}, transparent 72%), radial-gradient(ellipse 80% 70% at 90% 25%, ${theme.preview.glowB}, transparent 72%)`,
                         }}
                       />
                       {/* Miniature Schedule Card with 3px Accent Rail */}

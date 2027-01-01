@@ -568,7 +568,7 @@ function RoomStatusRow({
         }}
       />
 
-      {/* Left: Room Code + Building */}
+      {/* Left: Room Number */}
       <div className="min-w-0">
         <div className="flex items-center gap-2">
           <span className="font-mono tabular-nums text-[13.5px] sm:text-sm font-semibold text-[var(--ink-primary)] truncate">
@@ -580,9 +580,6 @@ function RoomStatusRow({
             </span>
           )}
         </div>
-        <p className="text-xs text-[var(--ink-muted)] truncate mt-0.5">
-          {room.buildingLabel}
-        </p>
       </div>
 
       {/* Right: Availability / Active Class Summary */}

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ScheduleItem, DayOfWeek, ClassCustomOverride, CustomClassMeeting } from "@/types/routine";
 import { formatBatchSectionBadge } from "@/lib/routine/schedule";
 import { getCourseTitle } from "@/lib/routine/courseCatalog";
-import { parseBuildingCode } from "@/components/timetable/DayAgendaView";
 import { ACADEMIC_DAYS, sortClassesByDayAndTime, formatTimeSlot12, parseTimeInput } from "@/lib/routine/calendarLayout";
 import ResponsiveSheet from "@/components/ui/ResponsiveSheet";
 import {
@@ -352,9 +351,6 @@ export default function ClassDetailModal({
 
               <div className="space-y-2">
                 {courseMeetings.map((session, index) => {
-                  const building = parseBuildingCode(session.room);
-                  const showBuilding =
-                    building && building.label.toUpperCase() !== (session.room || "").trim().toUpperCase();
                   return (
                     <div
                       key={session.id || index}
@@ -373,11 +369,6 @@ export default function ClassDetailModal({
                         <span className="font-mono font-medium text-[var(--ink-primary)]">
                           {session.room || "TBA"}
                         </span>
-                        {showBuilding && (
-                          <span className="text-[11px] text-[var(--ink-muted)]">
-                            ({building.label})
-                          </span>
-                        )}
                         {session.instructor && session.instructor !== "-" && (
                           <>
                             <span className="text-[var(--ink-faint)]">·</span>

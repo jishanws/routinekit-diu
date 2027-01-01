@@ -67,26 +67,9 @@ export interface DhakaSlotContext {
   isAfterHoursToday: boolean;
 }
 
-const BUILDING_LABELS: Record<string, string> = {
-  KT: "Knowledge Tower",
-  EEE: "EEE Building",
-  "CIVIL-A": "Civil-A",
-  G1: "Green Garden 1",
-  G2: "Green Garden 2",
-  ANX1: "Annex 1",
-  ANX2: "Annex 2",
-  ANX: "Annex Building",
-  DT: "Digital Tower",
-  AB1: "Academic 1",
-  AB2: "Academic 2",
-  AB4: "Academic 4",
-  SH: "SH",
-};
-
 /**
- * Resolves a building code & readable label from any DIU room string,
- * including prefixed lab rooms like "EMBED LAB-KT-301", "IOT LAB- KT-502",
- * "EEE-301", and "CIVIL-A (303) CHEMISTRY LAB".
+ * Resolves a raw building prefix code from any DIU room string
+ * (strictly from the PDF room code — never inventing full building names).
  */
 export function resolveRoomBuilding(roomName: string): {
   buildingCode: string;
@@ -95,7 +78,7 @@ export function resolveRoomBuilding(roomName: string): {
   const clean = roomName.trim().toUpperCase();
 
   if (clean.startsWith("CIVIL-A")) {
-    return { buildingCode: "CIVIL-A", buildingLabel: "Civil-A" };
+    return { buildingCode: "CIVIL-A", buildingLabel: "CIVIL-A" };
   }
 
   // Check for standard leading prefix e.g. "KT-515", "EEE-301", "ANX1-201", "G1-020"
@@ -104,7 +87,7 @@ export function resolveRoomBuilding(roomName: string): {
     const code = leadingMatch[1];
     return {
       buildingCode: code,
-      buildingLabel: BUILDING_LABELS[code] || code,
+      buildingLabel: code,
     };
   }
 
@@ -114,14 +97,14 @@ export function resolveRoomBuilding(roomName: string): {
     const code = embeddedMatch[1];
     return {
       buildingCode: code,
-      buildingLabel: BUILDING_LABELS[code] || code,
+      buildingLabel: code,
     };
   }
 
   const firstToken = clean.split(/[\s-]+/)[0] || "OTHER";
   return {
     buildingCode: firstToken,
-    buildingLabel: BUILDING_LABELS[firstToken] || roomName.trim(),
+    buildingLabel: firstToken,
   };
 }
 
